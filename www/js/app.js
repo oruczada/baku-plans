@@ -43,7 +43,7 @@
   const TIMES = { m: ["Daytime", "Gündüz"], e: ["Evening", "Axşam"], n: ["Late night", "Gecə"] };
   const VIBES = { romantic: ["Romantic", "Romantik"], cozy: ["Cosy", "Rahat"], view: ["Great view", "Mənzərəli"], lively: ["Lively", "Canlı"], quiet: ["Quiet", "Sakit"],
     active: ["Active", "Aktiv"], fancy: ["Fancy", "Şık"], culture: ["Culture", "Mədəni"], outdoors: ["Outdoors", "Açıq hava"], creative: ["Creative", "Yaradıcı"] };
-  const CATS = { view: ["View", "Mənzərə"], walk: ["Walk", "Gəzinti"], culture: ["Culture", "Mədəniyyət"], music: ["Live music", "Canlı musiqi"], food: ["Restaurant", "Restoran"],
+  const CATS = { view: ["View", "Mənzərə"], walk: ["Walk", "Gəzinti"], culture: ["Culture", "Mədəniyyət"], music: ["Bars & music", "Bar və musiqi"], food: ["Restaurant", "Restoran"],
     cafe: ["Café", "Kafe"], fun: ["Fun", "Əyləncə"], family: ["Family", "Ailəvi"], trip: ["Out of town", "Şəhərdən kənar"], active: ["Sport", "İdman"] };
   const CAT_STYLE = { view: ["#DDF1F0", "#0F7A80"], walk: ["#E3F3DF", "#2F7D32"], culture: ["#ECE6FA", "#6247AA"], music: ["#E5E9FB", "#3949AB"], food: ["#FFE6DC", "#C43A17"],
     cafe: ["#F3E7DA", "#8A5A2B"], fun: ["#FCE4EF", "#B0306A"], family: ["#FFF1D2", "#A86A00"], trip: ["#DDEFF7", "#1C6E8C"], active: ["#E3F3DF", "#2F7D32"] };
@@ -329,13 +329,71 @@
     quit: ["Start smaller than feels useful, and if you miss a day, never miss two in a row.", "Lazım olduğundan da kiçik başla. Bir gün buraxsan, ikinci günü buraxma."],
     shy: ["Start with something where the activity does the talking: a class, a sport or a game. Conversations happen on their own, and going two or three times makes it much easier.", "Elə bir şeydən başla ki, söhbəti fəaliyyətin özü yaratsın: dərs, idman və ya oyun. Söhbət öz-özünə alınır, 2–3 dəfə gedəndən sonra isə xeyli rahat olur."]
   };
+  // One-line "result" at the top of each results page, picked from the answers. [title, line] in [EN, AZ]
+  const P_ = (te, ta, le, la) => [[te, ta], [le, la]];
+  const PERSONA = {
+    night: P_("So you're a night owl", "Deməli, sən gecə quşusan", "Baku's best meetups start after dark. Here's where to go.", "Bakının ən maraqlı tanışlıqları axşamdan sonra başlayır. Bax, hara gedə bilərsən."),
+    shy: P_("A quiet starter", "Sakit başlayanlardansan", "No pressure: in these places the activity breaks the ice for you.", "Narahat olma: bu yerlərdə buzu fəaliyyətin özü sındırır."),
+    sport: P_("A true team player", "Əsl komanda oyunçususan", "Friendships come easy when you sweat together. Start here.", "Birlikdə tər tökəndə dostluq asan yaranır. Buradan başla."),
+    talk: P_("A natural talker", "Söhbətin ustasısan", "Games and good conversation are your thing, and these places have both.", "Oyun və xoş söhbət sənlikdir. Bu yerlərdə ikisi də var."),
+    create: P_("A maker at heart", "Ürəkdən yaradıcısan", "Making something side by side is the easiest way to click with people.", "Yan-yana nəsə yaratmaq insanlarla yaxınlaşmağın ən asan yoludur."),
+    learn: P_("A curious mind", "Öyrənməyi sevənlərdənsən", "You'll meet people who love learning as much as you do.", "Sənin kimi öyrənməyi sevən insanlarla tanış olacaqsan."),
+    help: P_("A big heart", "Böyük ürəyin var", "Helping others is one of the best ways to make real friends.", "Başqalarına kömək etmək əsl dost qazanmağın ən yaxşı yollarından biridir."),
+    hNight: P_("So you're a night owl", "Deməli, sən gecə quşusan", "Here are hobbies that come alive in the evening.", "Bunlar axşamlar canlanan hobbilərdir."),
+    thrill: P_("An adrenaline seeker", "Adrenalin həvəskarısan", "You want to push your limits, and these will keep up with you.", "Özünü sınamaq istəyirsən. Bunlar sənin tempinə uyğundur."),
+    creative: P_("A creative soul", "Yaradıcı ruhsan", "Here's where you can make something of your own.", "Burada öz əlinlə nəsə yarada bilərsən."),
+    social: P_("A social butterfly", "Kompaniyanın canısan", "Hobbies are better with people, and these come with a crowd.", "Hobbi insanlarla daha maraqlıdır. Bunlarda kompaniya hazırdır."),
+    outdoor: P_("An outdoor type", "Açıq havanı sevirsən", "Fresh air and open sky. Here's what suits you.", "Təmiz hava və açıq səma. Sənə uyğun olanlar bunlardır."),
+    match: P_("Here's your match", "Budur, sənə uyğun olanlar", "Picked from your answers. Start with the first one.", "Cavablarına görə seçdik. Birincidən başla."),
+    gems: P_("A hidden-corner hunter", "Gizli guşələrin ovçususan", "Skip the crowds: these are spots most people walk straight past.", "Kütləni burax: bunlar çoxunun yanından keçib getdiyi yerlərdir."),
+    history: P_("A history buff", "Tarix həvəskarısan", "Baku has centuries of stories. Start here.", "Bakının əsrlik hekayələri var. Buradan başla."),
+    food: P_("A true foodie", "Əsl dadbilənsən", "Bazaars, tandir bread and cosy tables. Let's eat.", "Bazarlar, təndir çörəyi və rahat süfrələr. Gəl, dadına baxaq."),
+    nature: P_("A view hunter", "Mənzərə ovçususan", "Sea, hills and sunsets: the best views in and around Baku.", "Dəniz, təpələr və gün batımı: Bakının ən gözəl mənzərələri."),
+    xthrill: P_("A thrill seeker", "Həyəcan axtaransan", "Here's where Baku gets your heart racing.", "Bakıda ürəyini döyündürəcək yerlər bunlardır."),
+    arts: P_("An art lover", "İncəsənət vurğunusan", "Galleries, stages and studios worth your evening.", "Axşamına dəyən qalereyalar, səhnələr və emalatxanalar."),
+    sleep: P_("Ready for better nights", "Daha rahat gecələrə hazırsan", "Good sleep starts with small evening habits. Here's your list.", "Yaxşı yuxu kiçik axşam vərdişləri ilə başlayır. Budur siyahın."),
+    fit: P_("An energy builder", "Enerjini artırmaq istəyirsən", "Small daily moves add up fast.", "Kiçik gündəlik addımlar tez nəticə verir."),
+    focus: P_("Focus mode: on", "Diqqət rejimi: aktiv", "Clear head, clear day. Start with one of these.", "Aydın düşüncə, aydın gün. Bunlardan biri ilə başla."),
+    relax: P_("A calm seeker", "Sakitlik axtarırsan", "Less stress, one small habit at a time.", "Hər dəfə bir kiçik vərdişlə daha az stress."),
+    skill: P_("A lifelong learner", "Daim öyrənənlərdənsən", "A few minutes a day is how skills are built.", "Bacarıq gündə bir neçə dəqiqə ilə qurulur."),
+    friends: P_("A people person", "İnsanları sevənlərdənsən", "Staying close takes small, regular steps.", "Yaxın qalmaq kiçik, müntəzəm addımlar istəyir."),
+    gNight: P_("Night owl mode", "Gecə quşu rejimi", "The city's still awake. Here's your plan.", "Şəhər hələ oyaqdır. Budur planın."),
+    gd: P_("Date night, sorted", "Görüş planın hazırdır", "A plan to impress, step by step.", "Təsir bağışlayacaq plan, addım-addım."),
+    gf: P_("The squad's going out", "Dostlarla çıxırsınız", "Fun for the whole group, step by step.", "Bütün kompaniya üçün əyləncə, addım-addım."),
+    gs: P_("Me-time, done right", "Özünə vaxt ayırmaq vaxtıdır", "A relaxed plan just for you.", "Yalnız sənin üçün rahat plan."),
+    gk: P_("Family day out", "Ailəvi gəzinti", "Something everyone will enjoy.", "Hamının xoşuna gələcək plan.")
+  };
+  function personaKey(intent, a) {
+    if (intent === "people") {
+      const st = a.styles || [];
+      if (a.free === "n" || st.includes("night")) return "night";
+      if (a.comfort === "shy") return "shy";
+      return st[0] || "talk";
+    }
+    if (intent === "hobby") {
+      if (a.chrono === "e") return "hNight";
+      if (a.energy >= 3) return "thrill";
+      if ((a.interests || []).some((x) => x === "create" || x === "arts")) return "creative";
+      if (a.social === "g") return "social";
+      if (a.setting === "o") return "outdoor";
+      return "match";
+    }
+    if (intent === "explore") { const k = a.kinds || []; return ["gems", "history", "food", "nature", "arts"].find((x) => k.includes(x)) || (k.includes("thrill") ? "xthrill" : "match"); }
+    if (intent === "habit") return a.goal || "match";
+    if (intent === "goout") return a.time === "n" ? "gNight" : "g" + (a.occ || "f");
+    return "match";
+  }
+  function personaBox(intent, a) {
+    const x = PERSONA[personaKey(intent, a || {})] || PERSONA.match;
+    return '<div class="persona"><b>' + esc(tx(x[0])) + "</b><span>" + esc(tx(x[1])) + "</span></div>";
+  }
   function tipBox(tip) { return tip ? '<div class="tip-box"><b>' + t("tipTitle") + "</b>" + esc(tx(tip)) + "</div>" : ""; }
   function vResults(intent) {
     const it = INTENTS.find((x) => x.id === intent);
     const have = { hobby: S.profile, people: S.people, explore: S.explore, habit: S.habitPrefs }[intent];
     if (!it || !have) { go("#/foryou", true); return ""; }
     topbar(esc(tx(it.name)), { back: true });
-    let h = '<p class="muted small" style="margin:0 2px 12px">' + t("basedOn") + "</p>", items = "";
+    let h = personaBox(intent, have), items = "";
     if (intent === "hobby" || intent === "people") items = rankActivities(have, intent === "people").slice(0, 8).map(actItem).join("");
     if (intent === "explore") items = rankExplore(have).slice(0, 12).map((r) => placeItem(r.p, r.why)).join("");
     if (intent === "habit") items = tipBox(TIPS[have.block]) + rankHabits().slice(0, 6).map(habitCard).join("");
@@ -390,7 +448,7 @@
   function vGoOut() {
     topbar(t("tabGoOut"));
     const g = S.go;
-    let h = '<div class="filter-label" style="margin-top:2px">' + t("occasion") + '</div><div class="occasions">' + Object.keys(OCC).map((k) => '<button class="' + (g.occ === k ? "on" : "") + '" data-act="go-occ" data-v="' + k + '">' + icon(k) + esc(tx(OCC[k])) + "</button>").join("") + "</div>";
+    let h = (g.fromQuiz ? personaBox("goout", g) : "") + '<div class="filter-label" style="margin-top:2px">' + t("occasion") + '</div><div class="occasions">' + Object.keys(OCC).map((k) => '<button class="' + (g.occ === k ? "on" : "") + '" data-act="go-occ" data-v="' + k + '">' + icon(k) + esc(tx(OCC[k])) + "</button>").join("") + "</div>";
     h += '<div class="filter-label">' + t("budget") + '</div><div class="chips scroll">' + [[3, t("any")], [0, price(0)], [1, price(1)], [2, t("midUnder")]].map(([v, l]) => '<button class="chip' + (g.budget === v ? " on" : "") + '" data-act="go-budget" data-v="' + v + '">' + esc(l) + "</button>").join("") + "</div>";
     h += '<div class="filter-label">' + t("when") + '</div><div class="chips scroll">' + [["any", t("anyTime")]].concat(Object.keys(TIMES).map((k) => [k, tx(TIMES[k])])).map(([v, l]) => '<button class="chip' + (g.time === v ? " on" : "") + '" data-act="go-time" data-v="' + v + '">' + esc(l) + "</button>").join("") + "</div>";
     h += '<div class="filter-label">' + t("vibe") + '</div><div class="chips scroll">' + Object.keys(VIBES).map((v) => '<button class="chip' + (g.vibes.includes(v) ? " on" : "") + '" data-act="go-vibe" data-v="' + v + '">' + esc(tx(VIBES[v])) + "</button>").join("") + "</div>";
@@ -488,10 +546,10 @@
       case "save-a": ev.preventDefault(); ev.stopPropagation(); toggleSave("a", d.id); break;
       case "save-p": ev.stopPropagation(); toggleSave("p", d.id); if ($(".sheet")) placeSheet(getPlace(d.id)); break;
       case "place": placeSheet(getPlace(d.id)); break;
-      case "go-occ": S.go.occ = d.v; currentPlan = null; save(); rerender(); break;
-      case "go-budget": S.go.budget = +d.v; currentPlan = null; save(); rerender(); break;
-      case "go-time": S.go.time = d.v; currentPlan = null; save(); rerender(); break;
-      case "go-vibe": { const a = S.go.vibes, i = a.indexOf(d.v); if (i >= 0) a.splice(i, 1); else a.push(d.v); currentPlan = null; save(); rerender(); break; }
+      case "go-occ": S.go.occ = d.v; delete S.go.fromQuiz; currentPlan = null; save(); rerender(); break;
+      case "go-budget": S.go.budget = +d.v; delete S.go.fromQuiz; currentPlan = null; save(); rerender(); break;
+      case "go-time": S.go.time = d.v; delete S.go.fromQuiz; currentPlan = null; save(); rerender(); break;
+      case "go-vibe": { delete S.go.fromQuiz; const a = S.go.vibes, i = a.indexOf(d.v); if (i >= 0) a.splice(i, 1); else a.push(d.v); currentPlan = null; save(); rerender(); break; }
       case "shuffle-plan": currentPlan = buildPlan(); rerender(); break;
       case "surprise": { const l = filterPlaces(S.go); const pool = l.length ? l : filterPlaces(S.go, 1).length ? filterPlaces(S.go, 1) : filterPlaces(S.go, 2); if (pool.length) placeSheet(pool[Math.floor(Math.random() * pool.length)]); break; }
       case "grow-tab": growTab = d.v; rerender(); break;
@@ -519,7 +577,7 @@
     if (quizStep < Q.length - 1) { quizStep++; render(); window.scrollTo(0, 0); return; }
     S.onboarded = true;
     if (quizIntent === "goout") {
-      S.go = { occ: A.occ, budget: A.budget, time: A.time, vibes: A.vibes || [] }; currentPlan = null; save(); go("#/goout", true); return;
+      S.go = { occ: A.occ, budget: A.budget, time: A.time, vibes: A.vibes || [], fromQuiz: true }; currentPlan = null; save(); go("#/goout", true); return;
     }
     if (quizIntent === "hobby") S.profile = { social: A.social, energy: A.energy, setting: A.setting, interests: A.interests || [], budget: A.budget, time: A.time, goal: A.goal, chrono: A.chrono };
     if (quizIntent === "people") {

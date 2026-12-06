@@ -153,6 +153,9 @@ ol.plan-steps { margin: 8px 0 0; padding-left: 20px; line-height: 1.55; }
 ol.plan-steps li + li { margin-top: 6px; }
 
 /* In-app map */
+.persona { background: linear-gradient(120deg, #FFF0E8, #FFF8F2); border: 1px solid #F7CDBB; border-radius: 18px; padding: 14px 16px; margin: 0 0 14px; }
+.persona b { display: block; font-size: 20px; font-weight: 800; letter-spacing: -0.3px; color: #C43A17; line-height: 1.2; }
+.persona span { display: block; margin-top: 4px; font-size: 14.5px; color: var(--ink); line-height: 1.4; }
 .tip-box { background: #FFF4DC; border: 1px solid #F3D79A; color: #5C4208; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; font-size: 14.5px; line-height: 1.45; }
 .tip-box b { display: block; margin-bottom: 3px; color: #8A5A00; }
 .ph-tile { object-fit: cover; padding: 0; background: var(--surface-2); }

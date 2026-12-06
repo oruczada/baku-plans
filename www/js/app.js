@@ -31,7 +31,7 @@
     whyHabit: ["Why it helps", "Nə xeyri var"], morning: ["Morning", "Səhər"], evening: ["Evening", "Axşam"], anyDay: ["Any time", "İstənilən vaxt"],
     soloOk: ["Great solo", "Tək də olar"], smallOk: ["Good for 1–2 people", "1–2 nəfərlə ideal"], groupOk: ["Great in a group", "Kompaniya ilə əla"],
     outdoors: ["Outdoors", "Açıq hava"], indoors: ["Indoors", "Qapalı yer"], lowCost: ["Low cost", "Ucuz"],
-    directions: ["Directions", "Yol tarifi"], whatToDo: ["What do you want to do?", "Nə etmək istəyirsən?"], letsGo: ["Let's start", "Başlayaq"],
+    directions: ["Directions", "Yol tarifi"], photo: ["Photo", "Foto"], whatToDo: ["What do you want to do?", "Nə etmək istəyirsən?"], letsGo: ["Let's start", "Başlayaq"],
     hobbyPicks: ["Hobbies for you", "Sənə uyğun hobbilər"], peoplePicks: ["To meet new people", "Yeni tanışlıqlar üçün"], answerAgain: ["Answer again", "Yenidən cavabla"],
     basedOn: ["Based on your answers", "Cavablarına əsasən"], seeAllPlaces: ["See all places", "Bütün məkanlara bax"], meetPeople: ["Great for meeting people", "Tanış olmaq üçün ideal"],
     eveningOk: ["Happens in the evenings", "Axşamlar olur"], nightOk: ["Good for night owls", "Gecə quşları üçün"], morningOk: ["Good in the mornings", "Səhərlər üçün uyğun"],
@@ -320,14 +320,25 @@
   function placeItem(p, why) {
     if (!Array.isArray(why)) why = null;
     const st = CAT_STYLE[p.cat], saved = S.saved.p.includes(p.id);
-    return '<div class="item" data-act="place" data-id="' + p.id + '" role="button" tabindex="0"><div class="tile" style="background:' + st[0] + ";color:" + st[1] + '">' + icon(p.cat) + '</div><div class="grow-1"><h3>' + esc(tx(p.name)) + '</h3><div class="meta">' +
+    return '<div class="item" data-act="place" data-id="' + p.id + '" role="button" tabindex="0">' + placeTile(p) + '<div class="grow-1"><h3>' + esc(tx(p.name)) + '</h3><div class="meta">' +
       esc(tx(CATS[p.cat])) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + seasonTag(p) + '</div><div class="why">' + esc(tx(p.why)) + "</div>" +
       ((why && why.length) || p.gem ? '<div class="chips">' + (p.gem ? '<span class="tag flame">' + t("gemTag") + "</span>" : "") + (why || []).slice(0, 2).map((w) => '<span class="tag sea">' + esc(w) + "</span>").join("") + "</div>" : "") + '</div><button class="heart' + (saved ? " on" : "") + '" data-act="save-p" data-id="' + p.id + '" aria-label="' + t("save") + '">' + icon("heart") + "</button></div>";
+  }
+  // Photos: bundled, freely licensed (Wikimedia Commons). window.PHOTOS[id] = {a: author, l: licence, u: source page}
+  const PH = window.PHOTOS || {};
+  function placeTile(p) {
+    const st = CAT_STYLE[p.cat];
+    return PH[p.id] ? '<img class="tile ph-tile" src="img/places/' + p.id + '-s.jpg" alt="" loading="lazy">'
+      : '<div class="tile" style="background:' + st[0] + ";color:" + st[1] + '">' + icon(p.cat) + "</div>";
+  }
+  function placePhoto(p) {
+    const x = PH[p.id]; if (!x) return "";
+    return '<figure class="ph-hero"><img src="img/places/' + p.id + '.jpg" alt="' + esc(tx(p.name)) + '"><figcaption>' + t("photo") + ": " + esc(x.a) + " · " + '<a href="' + esc(x.u) + '">' + esc(x.l) + "</a></figcaption></figure>";
   }
   function seasonTag(p) { return p.season ? ' · <b style="color:#C43A17">' + t(p.season === "summer" ? "summerOnly" : "winterOnly") + "</b>" : ""; }
   function placeSheet(p) {
     const st = CAT_STYLE[p.cat], saved = S.saved.p.includes(p.id);
-    openSheet('<div class="detail-head"><div class="tile" style="background:' + st[0] + ";color:" + st[1] + '">' + icon(p.cat) + "</div><div><h2>" + esc(tx(p.name)) + '</h2><div class="muted small" style="margin-top:3px">' + esc(tx(CATS[p.cat])) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + "</div></div></div>" +
+    openSheet(placePhoto(p) + '<div class="detail-head"><div class="tile" style="background:' + st[0] + ";color:" + st[1] + '">' + icon(p.cat) + "</div><div><h2>" + esc(tx(p.name)) + '</h2><div class="muted small" style="margin-top:3px">' + esc(tx(CATS[p.cat])) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + "</div></div></div>" +
       '<p style="font-size:16.5px;line-height:1.5">' + esc(tx(p.why)) + '</p><div class="chips" style="margin-top:12px">' + p.occ.split("").map((o) => '<span class="tag flame">' + esc(tx(OCC[o])) + "</span>").join("") + p.vibes.map((v) => '<span class="tag">' + esc(tx(VIBES[v])) + "</span>").join("") + "</div>" +
       (MAPS_KEY ? '<div class="map-frame"><div class="loading">' + t(navigator.onLine === false ? "mapOffline" : "loadingMap") + '</div><iframe src="' + esc(embedUrl(placeQuery(p))) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="' + esc(tx(p.name)) + '"></iframe></div>' : "") +
       '<div class="actions"><a class="btn sea" href="' + (MAPS_KEY ? directionsUrl(placeQuery(p)) : mapsUrl(placeQuery(p))) + '">' + icon("pin") + (MAPS_KEY ? t("directions") : t("openMap")) + '</a><button class="btn ghost" data-act="save-p" data-id="' + p.id + '">' + icon("heart", saved ? ' style="fill:#F2542D;stroke:#F2542D"' : "") + (saved ? t("saved") : t("save")) + "</button></div>" +

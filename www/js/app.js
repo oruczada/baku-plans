@@ -31,7 +31,7 @@
     whyHabit: ["Why it helps", "Nə xeyri var"], morning: ["Morning", "Səhər"], evening: ["Evening", "Axşam"], anyDay: ["Any time", "İstənilən vaxt"],
     soloOk: ["Great solo", "Tək də olar"], smallOk: ["Good for 1–2 people", "1–2 nəfərlə ideal"], groupOk: ["Great in a group", "Kompaniya ilə əla"],
     outdoors: ["Outdoors", "Açıq hava"], indoors: ["Indoors", "Qapalı yer"], lowCost: ["Low cost", "Ucuz"],
-    directions: ["Directions", "Yol tarifi"], loadingMap: ["Loading map…", "Xəritə yüklənir…"], mapOffline: ["Map needs internet", "Xəritə üçün internet lazımdır"],
+    directions: ["Directions", "Yol tarifi"], moreOnMap: ["More options in Baku", "Bakıda başqa variantlar"], moreOnMapSub: ["Live results from Google Maps", "Google Maps-dən canlı nəticələr"], loadingMap: ["Loading map…", "Xəritə yüklənir…"], mapOffline: ["Map needs internet", "Xəritə üçün internet lazımdır"],
     summerOnly: ["Summer", "Yayda"], winterOnly: ["Winter", "Qışda"], midUnder: ["Mid-range & under", "Orta və ucuz"]
   };
   const OCC = { d: ["Date", "Görüş"], f: ["Friends", "Dostlar"], s: ["Solo", "Tək"], k: ["Family", "Ailə"] };
@@ -93,6 +93,7 @@
   const actTile = (a, cls) => { const c = actCat(a), st = CAT_STYLE[c]; return '<div class="tile"' + (cls || "") + ' style="background:' + st[0] + ";color:" + st[1] + '">' + icon(c) + "</div>"; };
   const MAPS_KEY = (window.APP_CONFIG && window.APP_CONFIG.mapsEmbedKey) || "";
   const embedUrl = (q) => "https://www.google.com/maps/embed/v1/place?key=" + encodeURIComponent(MAPS_KEY) + "&q=" + encodeURIComponent(q) + "&language=" + S.lang;
+  const embedSearchUrl = (q) => "https://www.google.com/maps/embed/v1/search?key=" + encodeURIComponent(MAPS_KEY) + "&q=" + encodeURIComponent(q) + "&language=" + S.lang;
   const directionsUrl = (q) => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q);
   const mapsUrl = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
   const placeQuery = (p) => p.q || p.name[0].replace(/\s*\(.*\)$/, "") + ", Baku";
@@ -255,6 +256,7 @@
     h += '<div class="howto"><b>' + t("howToStart") + "</b>" + esc(tx(a.tip)) + "</div>";
     h += '<div class="actions"><a class="btn sea" href="' + mapsUrl(a.q) + '">' + icon("pin") + t("findNearMe") + '</a><button class="btn ghost" data-act="save-a" data-id="' + a.id + '">' + icon("heart", saved ? ' style="fill:#F2542D;stroke:#F2542D"' : "") + (saved ? t("saved") : t("save")) + "</button></div>";
     if (a.p && a.p.length) h += '<div class="section-title">' + t("relatedPlaces") + "</div>" + a.p.map(getPlace).filter(Boolean).map(placeItem).join("");
+    if (MAPS_KEY) h += '<div class="section-title">' + t("moreOnMap") + '</div><div class="muted small" style="margin:-4px 2px 0">' + t("moreOnMapSub") + '</div><div class="map-frame" style="height:300px"><div class="loading">' + t(navigator.onLine === false ? "mapOffline" : "loadingMap") + '</div><iframe src="' + esc(embedSearchUrl(a.q)) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="' + esc(tx(a.name)) + '"></iframe></div>';
     return h;
   }
 

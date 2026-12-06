@@ -138,7 +138,7 @@ window.ACTIVITIES = [
     name: ["Start going to the gym", "İdman zalına yazıl"],
     desc: ["Strength training 2–3 times a week changes how you look, feel and sleep.", "Həftədə 2–3 dəfə güc məşqi görünüşünü, əhvalını və yuxunu dəyişir."],
     tip: ["Follow a simple beginner plan instead of improvising. Consistency beats intensity.", "Gəlişigözəl məşq etmə, sadə başlanğıc proqramı ilə get. Ardıcıllıq gücdən önəmlidir."] },
-  { id: "boxing", soc: 1, when: "en", s: "mg", e: 3, o: "i", c: 2, t: 2, i: ["compete"], g: ["fit", "focus"], q: "boxing club Baku", p: ["knockout-boxing", "demir-yumruq-boxing"],
+  { id: "boxing", soc: 1, when: "en", s: "mg", e: 3, o: "i", c: 2, t: 2, i: ["compete"], g: ["fit", "focus"], q: "boxing club Baku", p: ["demir-yumruq-yb", "knockout-boxing", "demir-yumruq-boxing"],
     name: ["Boxing or kickboxing", "Boks və ya kikboksinq"],
     desc: ["Intense, a great stress release, and it builds real confidence.", "Ağır, amma stresi ən yaxşı çıxaran idman. Özünə inamı da artırır."],
     tip: ["Try a beginner class first. Nobody makes you spar at the start.", "Əvvəlcə başlanğıc qrupuna get. İlk vaxtlar heç kim səni sparrinqə məcbur etmir."] },

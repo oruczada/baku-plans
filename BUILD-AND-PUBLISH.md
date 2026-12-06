@@ -1,0 +1,27 @@
+# Nə Edək? — build and publish guide
+
+The project is already on GitHub (oruczada/baku-plans), and every change builds automatically.
+
+## 1. Test on your phone (free)
+1. Open the **Actions** tab of the repository and the latest **Build Android app** run.
+2. Under **Artifacts**, download **needek-test-apk**, unzip it and install `app-debug.apk` on your Android phone (allow "install unknown apps").
+
+## 2. Check the places list (important)
+Open `www/js/places.js` (or ask Claude). It's a **draft** made from web research. Remove places that have closed or aren't good, and add your favourites. Your local knowledge is what makes the app worth using.
+
+## 3. Add the signing key to GitHub (for the Play Store version)
+Open `SIGNING-KEY-SECRETS.txt` (sent separately; never put it in the repository) and add the 4 secrets in **Settings → Secrets and variables → Actions**. Run the workflow again and download **needek-play-store-aab**. That's the file you upload to Google Play.
+
+## 4. Google Play developer account
+Use the same account as Liftmark: one $25 account covers all your apps.
+
+## 5. Privacy policy link
+Replace `YOUR-EMAIL@example.com` in `docs/privacy-policy.html`, then turn on **Settings → Pages → Deploy from branch → main → /docs**. Your link will be `https://oruczada.github.io/baku-plans/privacy-policy.html`.
+
+## 6. Create the app in Play Console
+Name, descriptions, graphics and form answers are all in `store/listing.md`. Add the Azerbaijani translation of the listing too.
+
+## 7. Closed test → production
+New personal accounts need a closed test with at least 12 testers for 14 days before applying for production. Then upload the latest `.aab` to Production.
+
+App ID: `com.needek.app`. This becomes permanent after the first upload.

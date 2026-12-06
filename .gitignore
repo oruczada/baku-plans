@@ -1,0 +1,6 @@
+node_modules/
+test/shots/
+*.jks
+*.keystore
+signing/
+.DS_Store

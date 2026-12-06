@@ -1,0 +1,417 @@
+(function () {
+  "use strict";
+
+  /* ---------- Text (English, Azerbaijani) ---------- */
+  const T = {
+    tabForYou: ["For you", "Sənin üçün"], tabGoOut: ["Go out", "Çölə çıx"], tabGrow: ["Grow", "İnkişaf"], tabSaved: ["Saved", "Seçilmişlər"],
+    tagline: ["What should we do today? Activities, places in Baku and new habits, picked for you.", "Bu gün nə edək? Sənə uyğun fəaliyyətlər, Bakıda məkanlar və yeni vərdişlər."],
+    chooseLang: ["Choose your language", "Dili seçin"], startQuiz: ["Take the 1-minute quiz", "1 dəqiqəlik testə başla"], justExplore: ["Skip, just explore", "Keç, sadəcə bax"],
+    next: ["Next", "Növbəti"], back: ["Back", "Geri"], seeResults: ["See my picks", "Nəticələrə bax"], question: ["Question", "Sual"], of: ["of", "/"],
+    quizCtaTitle: ["Find what suits you", "Sənə uyğun olanı tap"], quizCtaText: ["Answer 8 quick questions and get activities, clubs and hobbies that fit you.", "8 qısa suala cavab ver, sənə uyğun fəaliyyətlər, klublar və hobbilər al."],
+    topPicks: ["Your top picks", "Ən uyğun seçimlər"], retake: ["Retake quiz", "Testi yenidən keç"], somethingNew: ["Something different", "Fərqli bir şey"],
+    matchFor: ["Picked for you because", "Sənə uyğundur, çünki"], howToStart: ["How to start", "Necə başlamalı"], findNearMe: ["Find near me", "Yaxınlıqda tap"],
+    save: ["Save", "Saxla"], saved: ["Saved", "Saxlanıb"], whereInBaku: ["Where in Baku", "Bakıda harada"], openMap: ["Map", "Xəritə"],
+    occasion: ["Who's going?", "Kiminlə?"], budget: ["Budget", "Büdcə"], when: ["When", "Nə vaxt"], vibe: ["Vibe", "Əhval"],
+    planTitle: ["Plan my outing", "Çıxışımı planla"], planSub: ["A 3-step plan based on your filters", "Filtrlərinə uyğun 3 addımlı plan"], shuffle: ["Shuffle", "Qarışdır"],
+    stepStart: ["Start", "Başla"], stepEat: ["Eat & drink", "Ye və iç"], stepEnd: ["Finish", "Bitir"],
+    results: ["Places", "Məkanlar"], noResults: ["No places match. Try fewer filters.", "Uyğun məkan yoxdur. Filtrləri azaldın."], surprise: ["Surprise me", "Məni təəccübləndir"],
+    any: ["Any", "Hamısı"], free: ["Free", "Pulsuz"], anyTime: ["Any time", "İstənilən vaxt"],
+    habits: ["Habits", "Vərdişlər"], hobbies: ["Hobbies", "Hobbilər"], tracker: ["My tracker", "İzləyicim"],
+    habitsFor: ["Habits that fit your goal", "Hədəfinə uyğun vərdişlər"], addToTracker: ["Add to tracker", "İzləyiciyə əlavə et"], added: ["In tracker", "İzləyicidədir"],
+    firstWeek: ["Your first week", "İlk həftən"], practise: ["Practise", "Məşq et:"], trackerEmpty: ["No habits yet", "Hələ vərdiş yoxdur"],
+    trackerEmptyText: ["Add habits from the Habits tab, or create your own.", "Vərdişlər bölməsindən əlavə edin və ya özünüz yaradın."], newHabit: ["New habit", "Yeni vərdiş"],
+    habitName: ["Habit name", "Vərdişin adı"], create: ["Create", "Yarat"], dayStreak: ["day streak", "gün ardıcıl"], remove: ["Remove", "Sil"],
+    savedPlaces: ["Saved places", "Saxlanılan məkanlar"], savedActs: ["Saved activities", "Saxlanılan fəaliyyətlər"], nothingSaved: ["Nothing saved yet", "Hələ heç nə saxlanmayıb"],
+    nothingSavedText: ["Tap the heart on any place or activity to keep it here.", "Burada saxlamaq üçün istənilən məkan və ya fəaliyyətdə ürəyə toxunun."],
+    settings: ["Settings", "Ayarlar"], language: ["Language", "Dil"], resetAll: ["Delete all my data", "Bütün məlumatlarımı sil"],
+    resetConfirm: ["Delete everything? Your quiz answers, saved places and habits will be erased.", "Hər şey silinsin? Test cavabları, saxlanılan məkanlar və vərdişlər silinəcək."],
+    cancel: ["Cancel", "Ləğv et"], delete: ["Delete", "Sil"],
+    about: ["Places, prices and opening hours change. Check before you go. Everything you save stays on this phone.", "Məkanlar, qiymətlər və iş saatları dəyişə bilər, getməzdən əvvəl yoxlayın. Saxladığınız hər şey yalnız bu telefonda qalır."],
+    relatedPlaces: ["Places for this", "Bunun üçün məkanlar"], goal: ["Goal", "Hədəf"], close: ["Close", "Bağla"], doneToday: ["Done today", "Bu gün edildi"],
+    whyHabit: ["Why it helps", "Niyə faydalıdır"], morning: ["Morning", "Səhər"], evening: ["Evening", "Axşam"], anyDay: ["Any time", "İstənilən vaxt"],
+    soloOk: ["Great solo", "Tək üçün əla"], smallOk: ["Good for 1–2 people", "1–2 nəfər üçün"], groupOk: ["Great in a group", "Qrup üçün əla"],
+    outdoors: ["Outdoors", "Açıq hava"], indoors: ["Indoors", "Qapalı məkan"], lowCost: ["Low cost", "Ucuz"]
+  };
+  const OCC = { d: ["Date", "Görüş"], f: ["Friends", "Dostlar"], s: ["Solo", "Tək"], k: ["Family", "Ailə"] };
+  const TIMES = { m: ["Daytime", "Gündüz"], e: ["Evening", "Axşam"], n: ["Late night", "Gecə"] };
+  const VIBES = { romantic: ["Romantic", "Romantik"], cozy: ["Cosy", "Rahat"], view: ["Great view", "Mənzərə"], lively: ["Lively", "Canlı"], quiet: ["Quiet", "Sakit"],
+    active: ["Active", "Aktiv"], fancy: ["Fancy", "Dəbdəbəli"], culture: ["Culture", "Mədəniyyət"], outdoors: ["Outdoors", "Açıq hava"], creative: ["Creative", "Yaradıcı"] };
+  const CATS = { view: ["View", "Mənzərə"], walk: ["Walk", "Gəzinti"], culture: ["Culture", "Mədəniyyət"], music: ["Live music", "Canlı musiqi"], food: ["Restaurant", "Restoran"],
+    cafe: ["Café", "Kafe"], fun: ["Fun", "Əyləncə"], family: ["Family", "Ailə"], trip: ["Day trip", "Səfər"], active: ["Active", "Aktiv"] };
+  const CAT_STYLE = { view: ["#DDF1F0", "#0F7A80"], walk: ["#E3F3DF", "#2F7D32"], culture: ["#ECE6FA", "#6247AA"], music: ["#E5E9FB", "#3949AB"], food: ["#FFE6DC", "#C43A17"],
+    cafe: ["#F3E7DA", "#8A5A2B"], fun: ["#FCE4EF", "#B0306A"], family: ["#FFF1D2", "#A86A00"], trip: ["#DDEFF7", "#1C6E8C"], active: ["#E3F3DF", "#2F7D32"] };
+  const ICONS = {
+    view: "M3 19l6-9 4 6 3-4 5 7z", walk: "M12 3l6 9h-4l4 6H6l4-6H6z M12 18v3",
+    culture: "M3 10l9-6 9 6 M5 10v8 M9.5 10v8 M14.5 10v8 M19 10v8 M3 20h18", music: "M9 18V5l11-2v13 M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M17 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+    food: "M7 3v8 M4 3v5a3 3 0 0 0 6 0V3 M7 11v10 M17 3c-2 2-3 5-3 8h3v10", cafe: "M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z M17 10h2a2 2 0 0 1 0 4h-2 M8 3v2 M12 3v2",
+    fun: "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z", family: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M8.5 14a4 4 0 0 0 7 0 M9 9.5h.01 M15 9.5h.01",
+    trip: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M15.5 8.5l-2 5-5 2 2-5z", active: "M13 2L4 14h7l-1 8 9-12h-7z",
+    act: "M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z", heart: "M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z",
+    pin: "M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z", back: "M15 18l-6-6 6-6",
+    check: "M5 12.5l4.5 4.5L19 7.5", plus: "M12 5v14M5 12h14", shuffle: "M4 7h3c5 0 5 10 10 10h3 M17 4l3 3-3 3 M4 17h3c1.6 0 2.7-1 3.6-2.3 M17 20l3-3-3-3 M13.4 9.3C14.3 8 15.4 7 17 7h3",
+    gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 10h.1a2 2 0 1 1 0 4H21a1.7 1.7 0 0 0-1.6 1z",
+    d: "M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z", f: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M2 21v-1a6 6 0 0 1 12 0v1 M16 3.1a4 4 0 0 1 0 7.8 M22 21v-1a6 6 0 0 0-4-5.7",
+    s: "M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M5 21v-1a7 7 0 0 1 14 0v1", k: "M7 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M17 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M3 21v-6a4 4 0 0 1 8 0v6 M13 21v-6a4 4 0 0 1 8 0v6 M12 21v-3"
+  };
+  const icon = (k, extra) => '<svg viewBox="0 0 24 24"' + (extra || "") + '><path d="' + ICONS[k] + '"/></svg>';
+
+  /* ---------- Storage ---------- */
+  const KEY = "needek.v1";
+  const DEFAULT = { v: 1, lang: null, onboarded: false, profile: null, saved: { p: [], a: [] }, habits: [], go: { occ: "d", budget: 3, time: "any", vibes: [] } };
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  function load() {
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (!s) return clone(DEFAULT);
+      return Object.assign(clone(DEFAULT), s, { saved: Object.assign({ p: [], a: [] }, s.saved || {}), go: Object.assign(clone(DEFAULT.go), s.go || {}) });
+    } catch (e) { return clone(DEFAULT); }
+  }
+  let S = load();
+  if (!S.lang) S.lang = /^az/i.test(navigator.language || "") ? "az" : "en";
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  /* ---------- Helpers ---------- */
+  const $ = (s, r) => (r || document).querySelector(s);
+  const L = () => (S.lang === "az" ? 1 : 0);
+  const t = (k) => (T[k] ? T[k][L()] : k);
+  const tx = (pair) => (Array.isArray(pair) ? pair[L()] : pair);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const PRICES = [["Free", "Pulsuz"], ["Cheap", "Ucuz"], ["Mid-range", "Orta"], ["Pricey", "Baha"]];
+  const price = (b) => tx(PRICES[b]);
+  function actCat(a) {
+    if (a.i.includes("food")) return "food";
+    if (a.i.includes("music") || (a.i.includes("arts") && !a.i.includes("create"))) return "music";
+    if (a.i.includes("create")) return "fun";
+    if (a.e >= 2) return "active";
+    if (a.i.includes("nature")) return "trip";
+    if (a.i.includes("learn")) return "culture";
+    if (a.i.includes("compete")) return "fun";
+    return "view";
+  }
+  const actTile = (a, cls) => { const c = actCat(a), st = CAT_STYLE[c]; return '<div class="tile"' + (cls || "") + ' style="background:' + st[0] + ";color:" + st[1] + '">' + icon(c) + "</div>"; };
+  const mapsUrl = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  const placeQuery = (p) => p.name[0].replace(/\s*\(.*\)$/, "") + ", Baku";
+  const getPlace = (id) => PLACES.find((p) => p.id === id);
+  const getAct = (id) => ACTIVITIES.find((a) => a.id === id);
+  function dayKey(d) { d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  let toastT;
+  function toast(m) { const el = $("#toast"); el.textContent = m; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (el.hidden = true), 2200); }
+  function interestLabel(k) { const q = QUIZ.find((x) => x.key === "interests"); const o = q.opts.find((x) => x[0] === k); return o ? o[1 + L()] : k; }
+  function goalLabel(k) { const q = QUIZ.find((x) => x.key === "goal"); const o = q.opts.find((x) => x[0] === k); return o ? o[1 + L()] : k; }
+
+  /* ---------- Matching ---------- */
+  function scoreActivity(a, p) {
+    let s = 0; const why = [];
+    const ints = a.i.filter((x) => p.interests.includes(x) || (x === "music" && p.interests.includes("arts")));
+    s += ints.length * 3; ints.slice(0, 2).forEach((x) => why.push(interestLabel(x === "music" ? "arts" : x)));
+    if (a.g.includes(p.goal)) { s += 4; why.unshift(goalLabel(p.goal)); }
+    if (p.social === "any") s += 1;
+    else if (a.s.includes(p.social)) { s += 2; why.push(t(p.social === "s" ? "soloOk" : p.social === "m" ? "smallOk" : "groupOk")); }
+    else s -= 2;
+    s += 2 - Math.abs(a.e - p.energy);
+    if (p.setting !== "b") { if (a.o === "b" || a.o === p.setting) s += 1; else s -= 1.5; }
+    if (a.c > p.budget) s -= 3; else if (a.c === 0) why.push(t("free"));
+    if (a.t > p.time) s -= 2;
+    return { a, s, why: [...new Set(why)].slice(0, 3) };
+  }
+  function rankActivities() {
+    const p = S.profile; const list = ACTIVITIES.map((a) => scoreActivity(a, p)).sort((x, y) => y.s - x.s);
+    const best = list[0].s || 1;
+    list.forEach((r) => (r.pct = Math.max(40, Math.min(99, Math.round(62 + (37 * r.s) / best)))));
+    return list;
+  }
+  function rankHabits() {
+    const p = S.profile;
+    return HABITS.map((h, i) => ({ h, s: (p && h.g.includes(p.goal) ? 3 : 0) + (p && (h.when === p.chrono || h.when === "a") ? 1 : 0) - i / 100 })).sort((a, b) => b.s - a.s).map((x) => x.h);
+  }
+  function rankHobbies() {
+    const p = S.profile;
+    return HOBBIES.map((h) => ({ h, s: p ? h.i.filter((x) => p.interests.includes(x)).length * 2 + (h.g.includes(p.goal) ? 3 : 0) - (h.c > p.budget ? 3 : 0) : 0 })).sort((a, b) => b.s - a.s).map((x) => x.h);
+  }
+  // mode 0: all filters; 1: keep occasion + budget only; 2: occasion only
+  function filterPlaces(g, mode) {
+    mode = mode || 0;
+    return PLACES.map((p) => {
+      if (!p.occ.includes(g.occ)) return null;
+      if (mode < 2 && p.budget > g.budget) return null;
+      if (mode === 0 && g.time !== "any" && !p.time.includes(g.time)) return null;
+      const vib = g.vibes.filter((v) => p.vibes.includes(v)).length;
+      if (mode === 0 && g.vibes.length && !vib) return null;
+      return { p, s: vib * 2 + (g.time !== "any" && p.time.includes(g.time) ? 1 : 0) + (g.occ === "d" && p.vibes.includes("romantic") ? 1 : 0) };
+    }).filter(Boolean).sort((a, b) => b.s - a.s).map((x) => x.p);
+  }
+  let currentPlan = null;
+  function buildPlan() {
+    const g = S.go, pools = [["walk", "view", "culture", "fun", "trip", "active", "family"], ["food", "cafe"], ["view", "music", "walk", "cafe"]];
+    const used = new Set(), steps = [];
+    pools.forEach((cats, kind) => {
+      let pool = filterPlaces(g).filter((p) => cats.includes(p.cat) && !used.has(p.id));
+      if (!pool.length) pool = filterPlaces(g, 1).filter((p) => cats.includes(p.cat) && !used.has(p.id));
+      if (!pool.length) return;
+      const pick = shuffle(pool.slice(0, 5))[0]; used.add(pick.id); steps.push([kind, pick.id]);
+    });
+    return steps;
+  }
+
+  /* ---------- Sheets ---------- */
+  let onConfirm = null;
+  function openSheet(html) { $("#sheet-root").innerHTML = '<div class="sheet-backdrop" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>' + html + "</div>"; }
+  function closeSheet() { const had = !!$("#sheet-root").innerHTML; $("#sheet-root").innerHTML = ""; return had; }
+  function confirmSheet(text, okLabel, fn) {
+    onConfirm = fn;
+    openSheet('<p style="font-size:17px;line-height:1.45;margin-bottom:18px">' + esc(text) + '</p><button class="btn primary block" data-act="confirm">' + esc(okLabel) + '</button><button class="btn ghost block" style="margin-top:8px" data-act="close">' + t("cancel") + "</button>");
+  }
+
+  /* ---------- Router ---------- */
+  function route() { const parts = (location.hash || "").replace(/^#\/?/, "").split("/"); return { name: parts[0] || "", arg: parts[1] ? decodeURIComponent(parts[1]) : null }; }
+  function go(h, replace) { if (replace) location.replace(h); else location.hash = h; }
+
+  function topbar(title, opts) {
+    opts = opts || {};
+    $("#topbar").innerHTML = (opts.back ? '<button class="icon-btn" data-act="back" aria-label="' + t("back") + '">' + icon("back") + "</button>" : "") +
+      "<h1>" + title + "</h1>" + (opts.right || "") +
+      (opts.noLang ? "" : '<button class="lang-btn" data-act="lang" aria-label="' + t("language") + '">' + (S.lang === "az" ? "EN" : "AZ") + "</button>");
+    $("#topbar").hidden = !!opts.hide;
+  }
+
+  function render() {
+    document.documentElement.lang = S.lang;
+    document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
+    let r = route();
+    if (!S.onboarded && r.name !== "quiz") r = { name: "welcome" };
+    if (!r.name || r.name === "welcome") r = S.onboarded ? { name: "foryou" } : { name: "welcome" };
+    const views = { welcome: vWelcome, quiz: vQuiz, foryou: vForYou, act: vActivity, goout: vGoOut, grow: vGrow, saved: vSaved };
+    const fn = views[r.name] || vForYou;
+    document.body.classList.toggle("no-tabs", r.name === "welcome" || r.name === "quiz");
+    const tab = { foryou: "foryou", act: "foryou", goout: "goout", grow: "grow", saved: "saved" }[r.name];
+    document.querySelectorAll(".tabbar a").forEach((a) => a.classList.toggle("active", a.dataset.tab === tab));
+    $("#view").innerHTML = fn(r.arg) || "";
+  }
+
+  /* ---------- Views ---------- */
+  const SKYLINE = '<svg class="welcome-art" viewBox="0 0 360 190" aria-hidden="true"><defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A4D"/><stop offset="1" stop-color="#F2542D"/></linearGradient></defs>' +
+    '<circle cx="282" cy="62" r="34" fill="#F5B740"/>' +
+    '<path d="M60 150V96h34v54z" fill="#D9C7AE"/><path d="M56 96h42l-4-10H60z" fill="#C9B497"/>' +
+    '<path d="M150 150c-2-40 4-78 20-108 10 26 14 64 12 108z" fill="url(#fl)"/><path d="M186 150c0-50 8-86 26-118 12 34 14 76 10 118z" fill="url(#fl)"/><path d="M228 150c-2-34 4-62 18-86 10 22 12 54 8 86z" fill="url(#fl)"/>' +
+    '<path d="M0 150c30-10 60 10 90 0s60 10 90 0 60 10 90 0 60 10 90 0v40H0z" fill="#0F7A80"/><path d="M0 166c30-8 60 8 90 0s60 8 90 0 60 8 90 0 60 8 90 0v24H0z" fill="#3FB8B2" opacity=".7"/></svg>';
+
+  function vWelcome() {
+    topbar("", { hide: true });
+    return '<div class="welcome">' + SKYLINE + "<h1>Nə Edək?</h1><p>" + t("tagline") + '</p><div class="small muted" style="font-weight:700;margin-bottom:8px">' + t("chooseLang") +
+      '</div><div class="lang-pick"><button class="' + (S.lang === "en" ? "on" : "") + '" data-act="set-lang" data-l="en">English</button><button class="' + (S.lang === "az" ? "on" : "") + '" data-act="set-lang" data-l="az">Azərbaycanca</button></div>' +
+      '<button class="btn primary block" data-act="go" data-to="#/quiz">' + t("startQuiz") + '</button><button class="btn block" style="margin-top:8px;background:transparent" data-act="skip-onboard">' + t("justExplore") + "</button></div>";
+  }
+
+  let quizStep = 0, quizAns = {};
+  function vQuiz() {
+    const q = QUIZ[quizStep], n = QUIZ.length;
+    topbar(t("question") + " " + (quizStep + 1) + " " + t("of") + " " + n, { back: true });
+    const cur = quizAns[q.key];
+    let h = '<div class="progress"><i style="width:' + ((quizStep + 1) / n) * 100 + '%"></i></div><div class="quiz-q">' + tx(q.q) + "</div>";
+    h += q.opts.map((o) => {
+      const on = q.multi ? (cur || []).includes(o[0]) : cur === o[0];
+      return '<button class="opt' + (q.multi ? " multi" : "") + (on ? " on" : "") + '" data-act="quiz-opt" data-v="' + esc(JSON.stringify(o[0])) + '"><span class="dot"></span>' + esc(o[1 + L()]) + "</button>";
+    }).join("");
+    if (q.multi) h += '<button class="btn primary block" style="margin-top:8px" data-act="quiz-next"' + (cur && cur.length ? "" : " disabled") + ">" + (quizStep === n - 1 ? t("seeResults") : t("next")) + "</button>";
+    return h;
+  }
+
+  function actItem(r) {
+    const a = r.a || r, saved = S.saved.a.includes(a.id);
+    return '<a class="item" href="#/act/' + a.id + '">' + actTile(a) + '<div class="grow-1"><h3>' + esc(tx(a.name)) + '</h3><div class="why">' + esc(tx(a.desc)) + "</div>" +
+      (r.why && r.why.length ? '<div class="chips">' + r.why.map((w) => '<span class="tag sea">' + esc(w) + "</span>").join("") + "</div>" : "") + "</div>" +
+      (r.pct ? '<span class="match">' + r.pct + "%</span>" : '<button class="heart' + (saved ? " on" : "") + '" data-act="save-a" data-id="' + a.id + '" aria-label="' + t("save") + '">' + icon("heart") + "</button>") + "</a>";
+  }
+
+  function vForYou() {
+    topbar(t("tabForYou"), { right: '<button class="icon-btn" data-act="go" data-to="#/saved" aria-label="' + t("settings") + '">' + icon("gear") + "</button>" });
+    if (!S.profile) {
+      return '<div class="hero"><svg class="deco" viewBox="0 0 24 24" fill="#fff"><path d="' + ICONS.act + '"/></svg><h2>' + t("quizCtaTitle") + "</h2><p>" + t("quizCtaText") + '</p><button class="btn block" data-act="start-quiz">' + t("startQuiz") + "</button></div>" +
+        '<div class="section-title">' + t("somethingNew") + "</div>" + shuffle(ACTIVITIES).slice(0, 6).map((a) => actItem({ a })).join("");
+    }
+    const ranked = rankActivities();
+    const p = S.profile;
+    let h = '<div class="chips" style="margin-bottom:4px"><span class="tag flame">' + t("goal") + ": " + esc(goalLabel(p.goal)) + "</span>" + p.interests.map((i) => '<span class="tag">' + esc(interestLabel(i)) + "</span>").join("") + "</div>";
+    h += '<div class="section-title">' + t("topPicks") + '<button class="link" data-act="start-quiz">' + t("retake") + "</button></div>";
+    h += ranked.slice(0, 7).map(actItem).join("");
+    const wild = ranked.slice(10);
+    if (wild.length) { h += '<div class="section-title">' + t("somethingNew") + "</div>" + actItem(wild[Math.floor(Math.random() * wild.length)]); }
+    return h;
+  }
+
+  function vActivity(id) {
+    const a = getAct(id); if (!a) { go("#/foryou", true); return ""; }
+    topbar("", { back: true });
+    const r = S.profile ? scoreActivity(a, S.profile) : null, saved = S.saved.a.includes(a.id);
+    let h = '<div class="detail-head">' + actTile(a) + '<h2 style="font-size:25px;font-weight:800;letter-spacing:-0.015em">' + esc(tx(a.name)) + "</h2></div>";
+    h += '<p style="font-size:16.5px;line-height:1.5;margin-bottom:14px">' + esc(tx(a.desc)) + "</p>";
+    if (r && r.why.length) h += '<div class="small muted" style="font-weight:700;margin-bottom:7px">' + t("matchFor") + '</div><div class="chips" style="margin-bottom:16px">' + r.why.map((w) => '<span class="tag sea">' + esc(w) + "</span>").join("") + "</div>";
+    h += '<div class="howto"><b>' + t("howToStart") + "</b>" + esc(tx(a.tip)) + "</div>";
+    h += '<div class="actions"><a class="btn sea" href="' + mapsUrl(a.q) + '">' + icon("pin") + t("findNearMe") + '</a><button class="btn ghost" data-act="save-a" data-id="' + a.id + '">' + icon("heart", saved ? ' style="fill:#F2542D;stroke:#F2542D"' : "") + (saved ? t("saved") : t("save")) + "</button></div>";
+    if (a.p && a.p.length) h += '<div class="section-title">' + t("relatedPlaces") + "</div>" + a.p.map(getPlace).filter(Boolean).map(placeItem).join("");
+    return h;
+  }
+
+  function placeItem(p) {
+    const st = CAT_STYLE[p.cat], saved = S.saved.p.includes(p.id);
+    return '<div class="item" data-act="place" data-id="' + p.id + '" role="button" tabindex="0"><div class="tile" style="background:' + st[0] + ";color:" + st[1] + '">' + icon(p.cat) + '</div><div class="grow-1"><h3>' + esc(tx(p.name)) + '</h3><div class="meta">' +
+      esc(tx(CATS[p.cat])) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + '</div><div class="why">' + esc(tx(p.why)) + '</div></div><button class="heart' + (saved ? " on" : "") + '" data-act="save-p" data-id="' + p.id + '" aria-label="' + t("save") + '">' + icon("heart") + "</button></div>";
+  }
+  function placeSheet(p) {
+    const st = CAT_STYLE[p.cat], saved = S.saved.p.includes(p.id);
+    openSheet('<div class="detail-head"><div class="tile" style="background:' + st[0] + ";color:" + st[1] + '">' + icon(p.cat) + "</div><div><h2>" + esc(tx(p.name)) + '</h2><div class="muted small" style="margin-top:3px">' + esc(tx(CATS[p.cat])) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + "</div></div></div>" +
+      '<p style="font-size:16.5px;line-height:1.5">' + esc(tx(p.why)) + '</p><div class="chips" style="margin-top:12px">' + p.occ.split("").map((o) => '<span class="tag flame">' + esc(tx(OCC[o])) + "</span>").join("") + p.vibes.map((v) => '<span class="tag">' + esc(tx(VIBES[v])) + "</span>").join("") + "</div>" +
+      '<div class="actions"><a class="btn sea" href="' + mapsUrl(placeQuery(p)) + '">' + icon("pin") + t("openMap") + '</a><button class="btn ghost" data-act="save-p" data-id="' + p.id + '">' + icon("heart", saved ? ' style="fill:#F2542D;stroke:#F2542D"' : "") + (saved ? t("saved") : t("save")) + "</button></div>" +
+      '<p class="note">' + t("about") + "</p>");
+  }
+
+  function vGoOut() {
+    topbar(t("tabGoOut"));
+    const g = S.go;
+    let h = '<div class="filter-label" style="margin-top:2px">' + t("occasion") + '</div><div class="occasions">' + Object.keys(OCC).map((k) => '<button class="' + (g.occ === k ? "on" : "") + '" data-act="go-occ" data-v="' + k + '">' + icon(k) + esc(tx(OCC[k])) + "</button>").join("") + "</div>";
+    h += '<div class="filter-label">' + t("budget") + '</div><div class="chips scroll">' + [[3, t("any")], [0, price(0)], [1, price(1)], [2, (L() ? "Orta və ucuz" : "Mid-range & under")]].map(([v, l]) => '<button class="chip' + (g.budget === v ? " on" : "") + '" data-act="go-budget" data-v="' + v + '">' + esc(l) + "</button>").join("") + "</div>";
+    h += '<div class="filter-label">' + t("when") + '</div><div class="chips scroll">' + [["any", t("anyTime")]].concat(Object.keys(TIMES).map((k) => [k, tx(TIMES[k])])).map(([v, l]) => '<button class="chip' + (g.time === v ? " on" : "") + '" data-act="go-time" data-v="' + v + '">' + esc(l) + "</button>").join("") + "</div>";
+    h += '<div class="filter-label">' + t("vibe") + '</div><div class="chips scroll">' + Object.keys(VIBES).map((v) => '<button class="chip' + (g.vibes.includes(v) ? " on" : "") + '" data-act="go-vibe" data-v="' + v + '">' + esc(tx(VIBES[v])) + "</button>").join("") + "</div>";
+    // Plan
+    if (!currentPlan) currentPlan = buildPlan();
+    h += '<div class="section-title">' + t("planTitle") + '<button class="link" data-act="shuffle-plan">' + t("shuffle") + "</button></div>";
+    if (currentPlan.length) {
+      const labels = [t("stepStart"), t("stepEat"), t("stepEnd")], colors = ["#0F7A80", "#F2542D", "#F5B740"];
+      h += '<div class="plan">' + currentPlan.map(([kind, id], i) => { const p = getPlace(id); return '<div class="step" data-act="place" data-id="' + id + '" role="button"><div class="num" style="background:' + colors[kind] + '">' + (i + 1) + '</div><div class="grow-1"><div class="lbl">' + labels[kind] + "</div><h4>" + esc(tx(p.name)) + '</h4><div class="muted small">' + esc(tx(p.area)) + " · " + price(p.budget) + "</div></div></div>"; }).join("") + "</div>";
+    }
+    const list = filterPlaces(g);
+    h += '<div class="section-title">' + t("results") + " · " + list.length + '<button class="link" data-act="surprise">' + t("surprise") + "</button></div>";
+    h += list.length ? list.map(placeItem).join("") : '<div class="empty"><b>🙂</b>' + t("noResults") + "</div>";
+    return h;
+  }
+
+  let growTab = "habits";
+  function vGrow(tab) {
+    if (tab) growTab = tab;
+    topbar(t("tabGrow"));
+    let h = '<div class="seg" style="margin-bottom:6px">' + [["habits", t("habits")], ["hobbies", t("hobbies")], ["tracker", t("tracker")]].map(([k, l]) => '<button class="' + (growTab === k ? "on" : "") + '" data-act="grow-tab" data-v="' + k + '">' + l + "</button>").join("") + "</div>";
+    const inTracker = (id) => S.habits.some((x) => x.id === id);
+    if (growTab === "habits") {
+      h += '<div class="section-title">' + (S.profile ? t("habitsFor") : t("habits")) + "</div>";
+      h += rankHabits().map((x) => '<div class="item"><div class="tile" style="background:#DDF1F0;color:#0F7A80">' + icon("check") + '</div><div class="grow-1"><h3>' + esc(tx(x.name)) + '</h3><div class="meta">' + t(x.when === "m" ? "morning" : x.when === "e" ? "evening" : "anyDay") + '</div><div class="why">' + esc(tx(x.why)) + "</div>" +
+        '<div style="margin-top:10px">' + (inTracker(x.id) ? '<span class="tag sea">✓ ' + t("added") + "</span>" : '<button class="btn sm ghost" data-act="add-habit" data-id="' + x.id + '">' + icon("plus") + t("addToTracker") + "</button>") + "</div></div></div>").join("");
+    } else if (growTab === "hobbies") {
+      h += '<div style="height:10px"></div>' + rankHobbies().map((x) => '<div class="item"><div class="tile" style="background:#FFF1D2;color:#A86A00">' + icon("act") + '</div><div class="grow-1"><h3>' + esc(tx(x.name)) + " · " + price(x.c) + '</h3><div class="why" style="-webkit-line-clamp:3">' + esc(tx(x.desc)) + "</div>" +
+        '<details style="margin-top:8px"><summary style="font-weight:700;color:var(--sea);cursor:pointer">' + t("firstWeek") + '</summary><ol class="plan-steps">' + x.plan[L()].map((s) => "<li>" + esc(s) + "</li>").join("") + "</ol></details>" +
+        '<div style="margin-top:10px">' + (inTracker("hobby-" + x.id) ? '<span class="tag sea">✓ ' + t("added") + "</span>" : '<button class="btn sm ghost" data-act="add-hobby" data-id="' + x.id + '">' + icon("plus") + t("addToTracker") + "</button>") + "</div></div></div>").join("");
+    } else {
+      h += '<div style="height:10px"></div>';
+      if (!S.habits.length) h += '<div class="empty"><b>' + t("trackerEmpty") + "</b>" + t("trackerEmptyText") + "</div>";
+      const today = dayKey();
+      h += S.habits.map((x, i) => {
+        const done = !!x.log[today], days = [];
+        for (let k = 6; k >= 0; k--) { const d = new Date(); d.setDate(d.getDate() - k); days.push(!!x.log[dayKey(d)]); }
+        return '<div class="habit"><button class="check' + (done ? " on" : "") + '" data-act="toggle-habit" data-i="' + i + '" aria-label="' + t("doneToday") + '">' + icon("check") + '</button><div class="grow-1"><b>' + esc(habitName(x)) + '</b><div class="week-dots">' + days.map((d) => "<i" + (d ? ' class="on"' : "") + "></i>").join("") + "</div></div>" +
+          '<div style="text-align:right"><div class="streak">' + streak(x) + " 🔥</div><button class=\"link small\" style=\"background:none;border:0;color:var(--muted);padding:4px 0\" data-act=\"remove-habit\" data-i=\"" + i + '">' + t("remove") + "</button></div></div>";
+      }).join("");
+      h += '<button class="btn ghost block" style="margin-top:14px" data-act="new-habit">' + icon("plus") + t("newHabit") + "</button>";
+    }
+    return h;
+  }
+  function habitName(x) {
+    if (x.custom) return x.custom;
+    if (x.id.startsWith("hobby-")) { const hb = HOBBIES.find((h) => "hobby-" + h.id === x.id); return hb ? t("practise") + " " + tx(hb.name).toLowerCase() : x.id; }
+    const hb = HABITS.find((h) => h.id === x.id); return hb ? tx(hb.name) : x.id;
+  }
+  function streak(x) {
+    let n = 0; const d = new Date();
+    if (!x.log[dayKey(d)]) d.setDate(d.getDate() - 1);
+    while (x.log[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+
+  function vSaved() {
+    topbar(t("tabSaved"));
+    const ps = S.saved.p.map(getPlace).filter(Boolean), as = S.saved.a.map(getAct).filter(Boolean);
+    let h = "";
+    if (!ps.length && !as.length) h += '<div class="empty"><b>' + t("nothingSaved") + "</b>" + t("nothingSavedText") + "</div>";
+    if (ps.length) h += '<div class="section-title">' + t("savedPlaces") + "</div>" + ps.map(placeItem).join("");
+    if (as.length) h += '<div class="section-title">' + t("savedActs") + "</div>" + as.map((a) => actItem({ a })).join("");
+    h += '<div class="section-title">' + t("settings") + '</div><div class="card"><div class="kv"><span>' + t("language") + '</span><div class="seg" style="width:190px"><button class="' + (S.lang === "en" ? "on" : "") + '" data-act="set-lang" data-l="en">EN</button><button class="' + (S.lang === "az" ? "on" : "") + '" data-act="set-lang" data-l="az">AZ</button></div></div>' +
+      '<div class="kv"><span>' + t("retake") + '</span><button class="btn sm ghost" data-act="start-quiz">→</button></div></div>' +
+      '<button class="btn block" style="margin-top:14px;background:#FDECEC;color:#B3261E" data-act="reset">' + t("resetAll") + "</button>" +
+      '<p class="note">' + t("about") + "<br>Nə Edək? 1.0</p>";
+    return h;
+  }
+
+  /* ---------- Events ---------- */
+  function rerender() { const y = window.scrollY; render(); window.scrollTo(0, y); }
+  document.addEventListener("click", (ev) => {
+    const el = ev.target.closest("[data-act]"); if (!el) return;
+    const d = el.dataset;
+    switch (d.act) {
+      case "go": go(d.to); break;
+      case "back": if (route().name === "quiz" && quizStep > 0) { quizStep--; render(); } else if (history.length > 1) history.back(); else go("#/foryou", true); break;
+      case "close": closeSheet(); break;
+      case "confirm": { const f = onConfirm; onConfirm = null; closeSheet(); if (f) f(); break; }
+      case "lang": S.lang = S.lang === "az" ? "en" : "az"; save(); rerender(); break;
+      case "set-lang": S.lang = d.l; save(); rerender(); break;
+      case "skip-onboard": S.onboarded = true; save(); go("#/goout", true); render(); break;
+      case "start-quiz": quizStep = 0; quizAns = S.profile ? clone(S.profile) : {}; go("#/quiz"); break;
+      case "quiz-opt": {
+        const q = QUIZ[quizStep], v = JSON.parse(d.v);
+        if (q.multi) {
+          const arr = quizAns[q.key] || (quizAns[q.key] = []); const i = arr.indexOf(v);
+          if (i >= 0) arr.splice(i, 1); else { if (arr.length >= q.multi) arr.shift(); arr.push(v); }
+          render();
+        } else { quizAns[q.key] = v; render(); setTimeout(quizNext, 180); }
+        break;
+      }
+      case "quiz-next": quizNext(); break;
+      case "save-a": ev.preventDefault(); ev.stopPropagation(); toggleSave("a", d.id); break;
+      case "save-p": ev.stopPropagation(); toggleSave("p", d.id); if ($(".sheet")) placeSheet(getPlace(d.id)); break;
+      case "place": placeSheet(getPlace(d.id)); break;
+      case "go-occ": S.go.occ = d.v; currentPlan = null; save(); rerender(); break;
+      case "go-budget": S.go.budget = +d.v; currentPlan = null; save(); rerender(); break;
+      case "go-time": S.go.time = d.v; currentPlan = null; save(); rerender(); break;
+      case "go-vibe": { const a = S.go.vibes, i = a.indexOf(d.v); if (i >= 0) a.splice(i, 1); else a.push(d.v); currentPlan = null; save(); rerender(); break; }
+      case "shuffle-plan": currentPlan = buildPlan(); rerender(); break;
+      case "surprise": { const l = filterPlaces(S.go); const pool = l.length ? l : filterPlaces(S.go, 1).length ? filterPlaces(S.go, 1) : filterPlaces(S.go, 2); if (pool.length) placeSheet(pool[Math.floor(Math.random() * pool.length)]); break; }
+      case "grow-tab": growTab = d.v; rerender(); break;
+      case "add-habit": S.habits.push({ id: d.id, log: {} }); save(); toast("✓ " + t("added")); rerender(); break;
+      case "add-hobby": S.habits.push({ id: "hobby-" + d.id, log: {} }); save(); toast("✓ " + t("added")); rerender(); break;
+      case "toggle-habit": { const x = S.habits[+d.i], k = dayKey(); if (x.log[k]) delete x.log[k]; else x.log[k] = 1; save(); rerender(); break; }
+      case "remove-habit": S.habits.splice(+d.i, 1); save(); rerender(); break;
+      case "new-habit":
+        openSheet("<h2>" + t("newHabit") + '</h2><input class="field" id="hb-name" maxlength="50" placeholder="' + t("habitName") + '" style="margin:14px 0"><button class="btn primary block" data-act="create-habit">' + t("create") + "</button>");
+        setTimeout(() => $("#hb-name") && $("#hb-name").focus(), 60); break;
+      case "create-habit": { const v = ($("#hb-name").value || "").trim(); if (!v) break; S.habits.push({ id: "c-" + Date.now(), custom: v, log: {} }); save(); closeSheet(); rerender(); break; }
+      case "reset": confirmSheet(t("resetConfirm"), t("delete"), () => { const lang = S.lang; S = clone(DEFAULT); S.lang = lang; save(); currentPlan = null; go("#/welcome", true); render(); }); break;
+    }
+  });
+  document.addEventListener("keydown", (ev) => { if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches('[role="button"][data-act]')) { ev.preventDefault(); ev.target.click(); } });
+
+  function quizNext() {
+    const q = QUIZ[quizStep];
+    if (quizAns[q.key] == null || (q.multi && !quizAns[q.key].length)) return;
+    if (quizStep < QUIZ.length - 1) { quizStep++; render(); window.scrollTo(0, 0); return; }
+    S.profile = { social: quizAns.social, energy: quizAns.energy, setting: quizAns.setting, interests: quizAns.interests || [], budget: quizAns.budget, time: quizAns.time, goal: quizAns.goal, chrono: quizAns.chrono };
+    S.onboarded = true; save(); go("#/foryou", true);
+  }
+  function toggleSave(kind, id) {
+    const arr = S.saved[kind], i = arr.indexOf(id);
+    if (i >= 0) arr.splice(i, 1); else { arr.push(id); toast("♥ " + t("saved")); }
+    save(); rerender();
+  }
+
+  window.addEventListener("hashchange", () => { closeSheet(); render(); window.scrollTo(0, 0); });
+  try {
+    const App = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (App) App.addListener("backButton", () => {
+      if (closeSheet()) return;
+      const r = route().name;
+      if (r === "quiz" && quizStep > 0) { quizStep--; render(); return; }
+      if (["foryou", "welcome", ""].includes(r)) { App.exitApp(); return; }
+      if (["goout", "grow", "saved"].includes(r)) { go("#/foryou", true); return; }
+      history.back();
+    });
+  } catch (e) {}
+
+  render();
+})();

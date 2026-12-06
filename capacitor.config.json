@@ -1,0 +1,10 @@
+{
+  "appId": "com.needek.app",
+  "appName": "Nə Edək?",
+  "webDir": "www",
+  "backgroundColor": "#FBF6EF",
+  "android": { "backgroundColor": "#FBF6EF" },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "native", "initialViewportFitValueHint": "cover", "style": "LIGHT" }
+  }
+}

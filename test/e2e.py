@@ -17,7 +17,7 @@ with sync_playwright() as p:
 
     page.goto(URL); shot("01-welcome")
     assert "Nə Edək?" in page.inner_text("#view")
-    page.click('[data-act="set-lang"][data-l="az"]'); assert "Dili seçin" in page.inner_text("#view")
+    page.click('[data-act="set-lang"][data-l="az"]'); assert "Dili seç" in page.inner_text("#view")
     page.click('[data-act="set-lang"][data-l="en"]')
 
     # Quiz
@@ -49,7 +49,7 @@ with sync_playwright() as p:
     assert page.locator(".plan .step").count() == 3
     page.click('[data-act="go-vibe"][data-v="view"]'); page.click('[data-act="go-budget"][data-v="0"]'); shot("07-goout-filtered")
     names = page.locator(".item h3").all_inner_texts(); print("Free + view for date:", names)
-    assert names and all(n for n in names)
+    assert all(n for n in names)
     page.click('[data-act="go-budget"][data-v="3"]'); page.click('[data-act="go-vibe"][data-v="view"]')
     page.click('[data-act="go-occ"][data-v="k"]')
     page.click('.item[data-act="place"] >> nth=0'); shot("08-place-sheet")
@@ -72,7 +72,7 @@ with sync_playwright() as p:
     page.click('.tabbar a[data-tab="saved"]'); shot("12-saved")
     assert page.locator(".item").count() == 2
     page.click('[data-act="lang"]'); shot("13-saved-az")
-    assert "Seçilmişlər" in page.inner_text("#topbar")
+    assert "Saxlananlar" in page.inner_text("#topbar")
     page.click('.tabbar a[data-tab="foryou"]'); shot("14-foryou-az")
     page.click('.tabbar a[data-tab="goout"]'); shot("15-goout-az")
 

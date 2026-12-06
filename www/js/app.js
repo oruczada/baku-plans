@@ -3,41 +3,42 @@
 
   /* ---------- Text (English, Azerbaijani) ---------- */
   const T = {
-    tabForYou: ["For you", "Sənin üçün"], tabGoOut: ["Go out", "Çölə çıx"], tabGrow: ["Grow", "İnkişaf"], tabSaved: ["Saved", "Seçilmişlər"],
-    tagline: ["What should we do today? Activities, places in Baku and new habits, picked for you.", "Bu gün nə edək? Sənə uyğun fəaliyyətlər, Bakıda məkanlar və yeni vərdişlər."],
-    chooseLang: ["Choose your language", "Dili seçin"], startQuiz: ["Take the 1-minute quiz", "1 dəqiqəlik testə başla"], justExplore: ["Skip, just explore", "Keç, sadəcə bax"],
-    next: ["Next", "Növbəti"], back: ["Back", "Geri"], seeResults: ["See my picks", "Nəticələrə bax"], question: ["Question", "Sual"], of: ["of", "/"],
-    quizCtaTitle: ["Find what suits you", "Sənə uyğun olanı tap"], quizCtaText: ["Answer 8 quick questions and get activities, clubs and hobbies that fit you.", "8 qısa suala cavab ver, sənə uyğun fəaliyyətlər, klublar və hobbilər al."],
-    topPicks: ["Your top picks", "Ən uyğun seçimlər"], retake: ["Retake quiz", "Testi yenidən keç"], somethingNew: ["Something different", "Fərqli bir şey"],
-    matchFor: ["Picked for you because", "Sənə uyğundur, çünki"], howToStart: ["How to start", "Necə başlamalı"], findNearMe: ["Find near me", "Yaxınlıqda tap"],
-    save: ["Save", "Saxla"], saved: ["Saved", "Saxlanıb"], whereInBaku: ["Where in Baku", "Bakıda harada"], openMap: ["Map", "Xəritə"],
-    occasion: ["Who's going?", "Kiminlə?"], budget: ["Budget", "Büdcə"], when: ["When", "Nə vaxt"], vibe: ["Vibe", "Əhval"],
-    planTitle: ["Plan my outing", "Çıxışımı planla"], planSub: ["A 3-step plan based on your filters", "Filtrlərinə uyğun 3 addımlı plan"], shuffle: ["Shuffle", "Qarışdır"],
-    stepStart: ["Start", "Başla"], stepEat: ["Eat & drink", "Ye və iç"], stepEnd: ["Finish", "Bitir"],
-    results: ["Places", "Məkanlar"], noResults: ["No places match. Try fewer filters.", "Uyğun məkan yoxdur. Filtrləri azaldın."], surprise: ["Surprise me", "Məni təəccübləndir"],
-    any: ["Any", "Hamısı"], free: ["Free", "Pulsuz"], anyTime: ["Any time", "İstənilən vaxt"],
-    habits: ["Habits", "Vərdişlər"], hobbies: ["Hobbies", "Hobbilər"], tracker: ["My tracker", "İzləyicim"],
-    habitsFor: ["Habits that fit your goal", "Hədəfinə uyğun vərdişlər"], addToTracker: ["Add to tracker", "İzləyiciyə əlavə et"], added: ["In tracker", "İzləyicidədir"],
-    firstWeek: ["Your first week", "İlk həftən"], practise: ["Practise", "Məşq et:"], trackerEmpty: ["No habits yet", "Hələ vərdiş yoxdur"],
-    trackerEmptyText: ["Add habits from the Habits tab, or create your own.", "Vərdişlər bölməsindən əlavə edin və ya özünüz yaradın."], newHabit: ["New habit", "Yeni vərdiş"],
-    habitName: ["Habit name", "Vərdişin adı"], create: ["Create", "Yarat"], dayStreak: ["day streak", "gün ardıcıl"], remove: ["Remove", "Sil"],
-    savedPlaces: ["Saved places", "Saxlanılan məkanlar"], savedActs: ["Saved activities", "Saxlanılan fəaliyyətlər"], nothingSaved: ["Nothing saved yet", "Hələ heç nə saxlanmayıb"],
-    nothingSavedText: ["Tap the heart on any place or activity to keep it here.", "Burada saxlamaq üçün istənilən məkan və ya fəaliyyətdə ürəyə toxunun."],
+    tabForYou: ["For you", "Sənin üçün"], tabGoOut: ["Go out", "Hara gedək?"], tabGrow: ["Grow", "İnkişaf"], tabSaved: ["Saved", "Saxlananlar"],
+    tagline: ["What should we do today? Activities, places in Baku and new habits, picked for you.", "Bu gün nə edək? Sənə uyğun məşğuliyyətlər, Bakıda gedəsi yerlər və yeni vərdişlər bir yerdə."],
+    chooseLang: ["Choose your language", "Dili seç"], startQuiz: ["Take the 1-minute quiz", "1 dəqiqəlik testi keç"], justExplore: ["Skip, just explore", "Keç, sadəcə baxım"],
+    next: ["Next", "Davam"], back: ["Back", "Geri"], seeResults: ["See my picks", "Nəticəyə bax"], question: ["Question", "Sual"], of: ["of", "/"],
+    quizCtaTitle: ["Find what suits you", "Sənə nə uyğundur?"], quizCtaText: ["Answer 8 quick questions and get activities, clubs and hobbies that fit you.", "8 qısa suala cavab ver, sənə uyğun məşğuliyyətləri, klubları və hobbiləri göstərək."],
+    topPicks: ["Your top picks", "Sənə ən uyğun olanlar"], retake: ["Retake quiz", "Testi yenidən keç"], somethingNew: ["Something different", "Bəlkə bunu yoxlayasan?"],
+    matchFor: ["Picked for you because", "Niyə sənə uyğundur"], howToStart: ["How to start", "Haradan başlamalı"], findNearMe: ["Find near me", "Yaxınlıqda tap"],
+    save: ["Save", "Yadda saxla"], saved: ["Saved", "Saxlanıb"], whereInBaku: ["Where in Baku", "Bakıda harada"], openMap: ["Map", "Xəritədə aç"],
+    occasion: ["Who's going?", "Kimlə gedirsən?"], budget: ["Budget", "Büdcə"], when: ["When", "Nə vaxt?"], vibe: ["Vibe", "Ab-hava"],
+    planTitle: ["Plan my outing", "Mənə plan qur"], planSub: ["A 3-step plan based on your filters", "Seçimlərinə uyğun 3 addımlı plan"], shuffle: ["Shuffle", "Başqa variant"],
+    stepStart: ["Start", "Başla"], stepEat: ["Eat & drink", "Yeyib-iç"], stepEnd: ["Finish", "Sonda"],
+    results: ["Places", "Məkanlar"], noResults: ["No places match. Try removing a filter or two.", "Uyğun yer tapılmadı. Bir-iki filtri götür."], surprise: ["Surprise me", "Təsadüfi seç"],
+    any: ["Any", "Fərqi yoxdur"], free: ["Free", "Pulsuz"], anyTime: ["Any time", "Fərqi yoxdur"],
+    habits: ["Habits", "Vərdişlər"], hobbies: ["Hobbies", "Hobbilər"], tracker: ["My tracker", "İzləyici"],
+    habitsFor: ["Habits that fit your goal", "Hədəfinə uyğun vərdişlər"], addToTracker: ["Add to tracker", "İzləməyə başla"], added: ["In tracker", "İzlənilir"],
+    firstWeek: ["Your first week", "İlk həftə planı"], practise: ["Practise", ""], trackerEmpty: ["No habits yet", "Hələ vərdiş əlavə etməmisən"],
+    trackerEmptyText: ["Add habits from the Habits tab, or create your own.", "Vərdişlər bölməsindən seç, ya da özün yarat."], newHabit: ["New habit", "Yeni vərdiş"],
+    habitName: ["Habit name", "Vərdişin adı"], create: ["Create", "Əlavə et"], dayStreak: ["day streak", "gün ardıcıl"], remove: ["Remove", "Sil"],
+    savedPlaces: ["Saved places", "Saxladığın yerlər"], savedActs: ["Saved activities", "Saxladığın məşğuliyyətlər"], nothingSaved: ["Nothing saved yet", "Hələ heç nə saxlamamısan"],
+    nothingSavedText: ["Tap the heart on any place or activity to keep it here.", "Bəyəndiyin yerdə və ya məşğuliyyətdə ürəyə toxun, burada görünəcək."],
     settings: ["Settings", "Ayarlar"], language: ["Language", "Dil"], resetAll: ["Delete all my data", "Bütün məlumatlarımı sil"],
-    resetConfirm: ["Delete everything? Your quiz answers, saved places and habits will be erased.", "Hər şey silinsin? Test cavabları, saxlanılan məkanlar və vərdişlər silinəcək."],
+    resetConfirm: ["Delete everything? Your quiz answers, saved places and habits will be erased.", "Hamısı silinsin? Test cavabların, saxladığın yerlər və vərdişlər silinəcək."],
     cancel: ["Cancel", "Ləğv et"], delete: ["Delete", "Sil"],
-    about: ["Places, prices and opening hours change. Check before you go. Everything you save stays on this phone.", "Məkanlar, qiymətlər və iş saatları dəyişə bilər, getməzdən əvvəl yoxlayın. Saxladığınız hər şey yalnız bu telefonda qalır."],
-    relatedPlaces: ["Places for this", "Bunun üçün məkanlar"], goal: ["Goal", "Hədəf"], close: ["Close", "Bağla"], doneToday: ["Done today", "Bu gün edildi"],
-    whyHabit: ["Why it helps", "Niyə faydalıdır"], morning: ["Morning", "Səhər"], evening: ["Evening", "Axşam"], anyDay: ["Any time", "İstənilən vaxt"],
-    soloOk: ["Great solo", "Tək üçün əla"], smallOk: ["Good for 1–2 people", "1–2 nəfər üçün"], groupOk: ["Great in a group", "Qrup üçün əla"],
-    outdoors: ["Outdoors", "Açıq hava"], indoors: ["Indoors", "Qapalı məkan"], lowCost: ["Low cost", "Ucuz"]
+    about: ["Places, prices and opening hours change. Check before you go. Everything you save stays on this phone.", "Məkanlar, qiymətlər və iş saatları dəyişə bilər, getməzdən əvvəl yoxla. Saxladığın hər şey yalnız bu telefonda qalır."],
+    relatedPlaces: ["Places for this", "Harada etmək olar"], goal: ["Goal", "Hədəf"], close: ["Close", "Bağla"], doneToday: ["Done today", "Bu gün etdim"],
+    whyHabit: ["Why it helps", "Nə xeyri var"], morning: ["Morning", "Səhər"], evening: ["Evening", "Axşam"], anyDay: ["Any time", "İstənilən vaxt"],
+    soloOk: ["Great solo", "Tək də olar"], smallOk: ["Good for 1–2 people", "1–2 nəfərlə ideal"], groupOk: ["Great in a group", "Kompaniya ilə əla"],
+    outdoors: ["Outdoors", "Açıq hava"], indoors: ["Indoors", "Qapalı yer"], lowCost: ["Low cost", "Ucuz"],
+    summerOnly: ["Summer", "Yayda"], winterOnly: ["Winter", "Qışda"], midUnder: ["Mid-range & under", "Orta və ucuz"]
   };
   const OCC = { d: ["Date", "Görüş"], f: ["Friends", "Dostlar"], s: ["Solo", "Tək"], k: ["Family", "Ailə"] };
   const TIMES = { m: ["Daytime", "Gündüz"], e: ["Evening", "Axşam"], n: ["Late night", "Gecə"] };
-  const VIBES = { romantic: ["Romantic", "Romantik"], cozy: ["Cosy", "Rahat"], view: ["Great view", "Mənzərə"], lively: ["Lively", "Canlı"], quiet: ["Quiet", "Sakit"],
-    active: ["Active", "Aktiv"], fancy: ["Fancy", "Dəbdəbəli"], culture: ["Culture", "Mədəniyyət"], outdoors: ["Outdoors", "Açıq hava"], creative: ["Creative", "Yaradıcı"] };
+  const VIBES = { romantic: ["Romantic", "Romantik"], cozy: ["Cosy", "Rahat"], view: ["Great view", "Mənzərəli"], lively: ["Lively", "Canlı"], quiet: ["Quiet", "Sakit"],
+    active: ["Active", "Aktiv"], fancy: ["Fancy", "Şık"], culture: ["Culture", "Mədəni"], outdoors: ["Outdoors", "Açıq hava"], creative: ["Creative", "Yaradıcı"] };
   const CATS = { view: ["View", "Mənzərə"], walk: ["Walk", "Gəzinti"], culture: ["Culture", "Mədəniyyət"], music: ["Live music", "Canlı musiqi"], food: ["Restaurant", "Restoran"],
-    cafe: ["Café", "Kafe"], fun: ["Fun", "Əyləncə"], family: ["Family", "Ailə"], trip: ["Day trip", "Səfər"], active: ["Active", "Aktiv"] };
+    cafe: ["Café", "Kafe"], fun: ["Fun", "Əyləncə"], family: ["Family", "Ailəvi"], trip: ["Out of town", "Şəhərdən kənar"], active: ["Sport", "İdman"] };
   const CAT_STYLE = { view: ["#DDF1F0", "#0F7A80"], walk: ["#E3F3DF", "#2F7D32"], culture: ["#ECE6FA", "#6247AA"], music: ["#E5E9FB", "#3949AB"], food: ["#FFE6DC", "#C43A17"],
     cafe: ["#F3E7DA", "#8A5A2B"], fun: ["#FCE4EF", "#B0306A"], family: ["#FFF1D2", "#A86A00"], trip: ["#DDEFF7", "#1C6E8C"], active: ["#E3F3DF", "#2F7D32"] };
   const ICONS = {
@@ -90,7 +91,7 @@
   }
   const actTile = (a, cls) => { const c = actCat(a), st = CAT_STYLE[c]; return '<div class="tile"' + (cls || "") + ' style="background:' + st[0] + ";color:" + st[1] + '">' + icon(c) + "</div>"; };
   const mapsUrl = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
-  const placeQuery = (p) => p.name[0].replace(/\s*\(.*\)$/, "") + ", Baku";
+  const placeQuery = (p) => p.q || p.name[0].replace(/\s*\(.*\)$/, "") + ", Baku";
   const getPlace = (id) => PLACES.find((p) => p.id === id);
   const getAct = (id) => ACTIVITIES.find((a) => a.id === id);
   function dayKey(d) { d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
@@ -256,8 +257,9 @@
   function placeItem(p) {
     const st = CAT_STYLE[p.cat], saved = S.saved.p.includes(p.id);
     return '<div class="item" data-act="place" data-id="' + p.id + '" role="button" tabindex="0"><div class="tile" style="background:' + st[0] + ";color:" + st[1] + '">' + icon(p.cat) + '</div><div class="grow-1"><h3>' + esc(tx(p.name)) + '</h3><div class="meta">' +
-      esc(tx(CATS[p.cat])) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + '</div><div class="why">' + esc(tx(p.why)) + '</div></div><button class="heart' + (saved ? " on" : "") + '" data-act="save-p" data-id="' + p.id + '" aria-label="' + t("save") + '">' + icon("heart") + "</button></div>";
+      esc(tx(CATS[p.cat])) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + seasonTag(p) + '</div><div class="why">' + esc(tx(p.why)) + '</div></div><button class="heart' + (saved ? " on" : "") + '" data-act="save-p" data-id="' + p.id + '" aria-label="' + t("save") + '">' + icon("heart") + "</button></div>";
   }
+  function seasonTag(p) { return p.season ? ' · <b style="color:#C43A17">' + t(p.season === "summer" ? "summerOnly" : "winterOnly") + "</b>" : ""; }
   function placeSheet(p) {
     const st = CAT_STYLE[p.cat], saved = S.saved.p.includes(p.id);
     openSheet('<div class="detail-head"><div class="tile" style="background:' + st[0] + ";color:" + st[1] + '">' + icon(p.cat) + "</div><div><h2>" + esc(tx(p.name)) + '</h2><div class="muted small" style="margin-top:3px">' + esc(tx(CATS[p.cat])) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + "</div></div></div>" +
@@ -270,7 +272,7 @@
     topbar(t("tabGoOut"));
     const g = S.go;
     let h = '<div class="filter-label" style="margin-top:2px">' + t("occasion") + '</div><div class="occasions">' + Object.keys(OCC).map((k) => '<button class="' + (g.occ === k ? "on" : "") + '" data-act="go-occ" data-v="' + k + '">' + icon(k) + esc(tx(OCC[k])) + "</button>").join("") + "</div>";
-    h += '<div class="filter-label">' + t("budget") + '</div><div class="chips scroll">' + [[3, t("any")], [0, price(0)], [1, price(1)], [2, (L() ? "Orta və ucuz" : "Mid-range & under")]].map(([v, l]) => '<button class="chip' + (g.budget === v ? " on" : "") + '" data-act="go-budget" data-v="' + v + '">' + esc(l) + "</button>").join("") + "</div>";
+    h += '<div class="filter-label">' + t("budget") + '</div><div class="chips scroll">' + [[3, t("any")], [0, price(0)], [1, price(1)], [2, t("midUnder")]].map(([v, l]) => '<button class="chip' + (g.budget === v ? " on" : "") + '" data-act="go-budget" data-v="' + v + '">' + esc(l) + "</button>").join("") + "</div>";
     h += '<div class="filter-label">' + t("when") + '</div><div class="chips scroll">' + [["any", t("anyTime")]].concat(Object.keys(TIMES).map((k) => [k, tx(TIMES[k])])).map(([v, l]) => '<button class="chip' + (g.time === v ? " on" : "") + '" data-act="go-time" data-v="' + v + '">' + esc(l) + "</button>").join("") + "</div>";
     h += '<div class="filter-label">' + t("vibe") + '</div><div class="chips scroll">' + Object.keys(VIBES).map((v) => '<button class="chip' + (g.vibes.includes(v) ? " on" : "") + '" data-act="go-vibe" data-v="' + v + '">' + esc(tx(VIBES[v])) + "</button>").join("") + "</div>";
     // Plan
@@ -316,7 +318,7 @@
   }
   function habitName(x) {
     if (x.custom) return x.custom;
-    if (x.id.startsWith("hobby-")) { const hb = HOBBIES.find((h) => "hobby-" + h.id === x.id); return hb ? t("practise") + " " + tx(hb.name).toLowerCase() : x.id; }
+    if (x.id.startsWith("hobby-")) { const hb = HOBBIES.find((h) => "hobby-" + h.id === x.id); return hb ? (L() ? tx(hb.name) + " məşqi" : "Practise " + tx(hb.name).toLowerCase()) : x.id; }
     const hb = HABITS.find((h) => h.id === x.id); return hb ? tx(hb.name) : x.id;
   }
   function streak(x) {

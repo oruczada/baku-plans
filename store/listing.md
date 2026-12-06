@@ -8,16 +8,16 @@ Add both languages in Play Console → Grow users → Store presence → Main st
 
 ## Short description (max 80)
 - EN: Find things to do, places in Baku for dates & friends, and new habits.
-- AZ: Bakıda görüş və dostlar üçün məkanlar, yeni fəaliyyətlər və vərdişlər.
+- AZ: Bakıda görüş və dostlarla gedəsi yerlər, yeni məşğuliyyətlər və vərdişlər.
 
 ## Full description — English
 Don't know what to do this weekend, or where to take your date? Nə Edək? ("What shall we do?") helps you decide.
 
 FOR YOU
-Answer 8 quick questions and get activities that really fit you: running clubs, book clubs, climbing, pottery, live jazz, volunteering and 30+ more. Each comes with a simple "how to start" and a button to find it near you.
+Answer 8 quick questions and get activities that really fit you, from 40+ ideas: running clubs, book clubs, karting, tennis, wrestling and jiu-jitsu, horse riding, pottery, live jazz, windsurfing and more. Each comes with a simple "how to start" and a button to find it near you.
 
 GO OUT IN BAKU
-Choose who's going (date, friends, solo or family), your budget, the time and the vibe, and get hand-picked places in Baku: viewpoints, the Old City, live music, cafés, restaurants with a view, escape rooms and day trips.
+Choose who's going (date, friends, solo or family), your budget, the time and the vibe, and get 70 hand-picked places in Baku: viewpoints, the Old City, local favourites like Sehrli Təndir and Sumakh, bazaars, live music, escape rooms, karting, paintball, ice skating, Absheron castles and beaches.
 Tap "Plan my outing" for a ready 3-step plan: somewhere to start, somewhere to eat, somewhere to finish.
 
 GROW
@@ -31,24 +31,24 @@ SIMPLE AND PRIVATE
 Places and opening hours change. Always check before you go.
 
 ## Full description — Azərbaycanca
-Bu həftəsonu nə edəcəyinizi və ya sevgilinizi hara aparacağınızı bilmirsiniz? Nə Edək? qərar verməyə kömək edir.
+Bu həftəsonu nə edəcəyini, sevgilini hara aparacağını bilmirsən? Nə Edək? qərar verməyə kömək edir.
 
 SƏNİN ÜÇÜN
-8 qısa suala cavab verin və sizə həqiqətən uyğun fəaliyyətlər alın: qaçış klubları, kitab klubları, dırmanma, dulusçuluq, canlı caz, könüllülük və 30-dan çox başqa. Hər birində sadə "necə başlamalı" və yaxınlıqda tapmaq üçün düymə var.
+8 qısa suala cavab ver, 40-dan çox ideyanın arasından sənə uyğun olanları göstərək: qaçış və kitab klubları, kartinq, tennis, güləş və jiu-jitsu, at çapmaq, dulusçuluq, canlı caz, windsörfinq və s. Hər birində "haradan başlamalı" məsləhəti və yaxınlıqda tapmaq üçün düymə var.
 
-BAKIDA ÇÖLƏ ÇIX
-Kiminlə gedirsiniz (görüş, dostlar, tək və ya ailə), büdcə, vaxt və əhval seçin və Bakıda seçilmiş məkanlar alın: mənzərə nöqtələri, İçərişəhər, canlı musiqi, kafelər, mənzərəli restoranlar, qaçış otaqları və günlük səfərlər.
-"Çıxışımı planla" ilə hazır 3 addımlı plan alın: başlamaq, yemək və bitirmək üçün yer.
+HARA GEDƏK?
+Kimlə gedirsən (görüş, dostlar, tək və ya ailə), büdcəni, vaxtı və ab-havanı seç, Bakıda 70 seçilmiş yer gör: mənzərə nöqtələri, İçərişəhər, Sehrli Təndir və Sumaq kimi yerlilərin sevdiyi yerlər, bazarlar, canlı musiqi, kvest otaqları, kartinq, peyntbol, konki, Abşeron qalaları və çimərlikləri.
+"Mənə plan qur" düyməsi ilə hazır 3 addımlı plan al: harada başlayasan, harada yeyəsən, harada bitirəsən.
 
 İNKİŞAF
-Hədəfinizə uyğun yeni vərdişlər və hobbilər, hər birində ilk həftə planı, həmçinin ardıcıllığı göstərən sadə izləyici.
+Hədəfinə uyğun yeni vərdişlər və hobbilər, hər birinə ilk həftə planı, üstəlik ardıcıllığı göstərən sadə izləyici.
 
 SADƏ VƏ MƏXFİ
-• Hesab yoxdur, reklam yoxdur
+• Qeydiyyat yoxdur, reklam yoxdur
 • İngilis və Azərbaycan dilində
-• Saxladığınız hər şey telefonunuzda qalır
+• Saxladığın hər şey yalnız telefonunda qalır
 
-Məkanlar və iş saatları dəyişə bilər. Getməzdən əvvəl yoxlayın.
+Məkanlar və iş saatları dəyişə bilər. Getməzdən əvvəl yoxla.
 
 ## Category: Lifestyle  ·  Tags: Things to do, Travel & local, Habit tracker
 

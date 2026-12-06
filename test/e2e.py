@@ -34,7 +34,7 @@ with sync_playwright() as p:
 
     # 1) Meet new people: night owl, talks & games, some energy, cheap
     page.click('[data-act="start-intent"][data-i="people"]'); shot("03-people-q1")
-    answer(page, ["talk", 1, "e", 1]); shot("04-people-results")
+    answer(page, [["talk"], "easy", "any", "any", "e", 1]); shot("04-people-results")
     top = page.locator(".item h3").all_inner_texts()[:5]; print("Meet people (night owl, talks):", top)
     assert "Go to a book club" not in top[:2], top
     assert any(x in " ".join(top[:3]) for x in ["quiz night", "Language exchange", "meetups", "Board game"]), top
@@ -53,7 +53,8 @@ with sync_playwright() as p:
 
     # 4) Habit
     page.click('.tabbar a[data-tab="foryou"]'); page.click('[data-act="start-intent"][data-i="habit"]')
-    answer(page, ["relax", "e"]); shot("07-habit-results")
+    answer(page, ["relax", 15, "e", "h", "forget"]); shot("07-habit-results")
+    assert "Tip for you" in page.inner_text("#view")
     page.click('[data-act="add-habit"] >> nth=0'); assert len(st()["habits"]) == 1
 
     # 5) Go somewhere -> Go out tab with the filters set and a plan

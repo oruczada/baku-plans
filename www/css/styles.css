@@ -153,6 +153,8 @@ ol.plan-steps { margin: 8px 0 0; padding-left: 20px; line-height: 1.55; }
 ol.plan-steps li + li { margin-top: 6px; }
 
 /* In-app map */
+.tip-box { background: #FFF4DC; border: 1px solid #F3D79A; color: #5C4208; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; font-size: 14.5px; line-height: 1.45; }
+.tip-box b { display: block; margin-bottom: 3px; color: #8A5A00; }
 .ph-tile { object-fit: cover; padding: 0; background: var(--surface-2); }
 .ph-hero { margin: 4px 0 14px; }
 .ph-hero img { display: block; width: 100%; height: 200px; object-fit: cover; border-radius: 16px; background: var(--surface-2); }

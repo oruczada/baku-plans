@@ -31,7 +31,8 @@
     whyHabit: ["Why it helps", "Nə xeyri var"], morning: ["Morning", "Səhər"], evening: ["Evening", "Axşam"], anyDay: ["Any time", "İstənilən vaxt"],
     soloOk: ["Great solo", "Tək də olar"], smallOk: ["Good for 1–2 people", "1–2 nəfərlə ideal"], groupOk: ["Great in a group", "Kompaniya ilə əla"],
     outdoors: ["Outdoors", "Açıq hava"], indoors: ["Indoors", "Qapalı yer"], lowCost: ["Low cost", "Ucuz"],
-    directions: ["Directions", "Yol tarifi"], photo: ["Photo", "Foto"], whatToDo: ["What do you want to do?", "Nə etmək istəyirsən?"], letsGo: ["Let's start", "Başlayaq"],
+    directions: ["Directions", "Yol tarifi"], photo: ["Photo", "Foto"], tipTitle: ["Tip for you", "Sənə məsləhət"], shyOk: ["Easy to join if you're shy", "Utancaqlar üçün də rahat"],
+    sameFaces: ["Same faces every week", "Hər həftə eyni simalar"], noCommit: ["No commitment", "Öhdəlik yoxdur"], whatToDo: ["What do you want to do?", "Nə etmək istəyirsən?"], letsGo: ["Let's start", "Başlayaq"],
     hobbyPicks: ["Hobbies for you", "Sənə uyğun hobbilər"], peoplePicks: ["To meet new people", "Yeni tanışlıqlar üçün"], answerAgain: ["Answer again", "Yenidən cavabla"],
     basedOn: ["Based on your answers", "Cavablarına əsasən"], seeAllPlaces: ["See all places", "Bütün məkanlara bax"], meetPeople: ["Great for meeting people", "Tanış olmaq üçün ideal"],
     eveningOk: ["Happens in the evenings", "Axşamlar olur"], nightOk: ["Good for night owls", "Gecə quşları üçün"], morningOk: ["Good in the mornings", "Səhərlər üçün uyğun"],
@@ -111,16 +112,23 @@
   function goalLabel(k) { const q = QUIZ.find((x) => x.key === "goal"); const o = q.opts.find((x) => x[0] === k); return o ? o[1 + L()] : k; }
 
   /* ---------- Matching ---------- */
+  const STYLE_INTERESTS = { talk: ["social", "compete"], sport: ["compete", "nature"], create: ["create", "arts", "food"], learn: ["learn"], night: ["music", "social"], help: ["help"] };
+  const STYLE_ENERGY = { talk: [0, 1], learn: [0, 1], sport: [2, 3], create: [0, 2], night: [0, 2], help: [0, 3] };
   // p = profile from the hobby or "meet people" quiz; people = true weights meeting strangers much more
   function scoreActivity(a, p, people) {
     let s = 0; const why = [];
     const ints = a.i.filter((x) => p.interests.includes(x) || (x === "music" && p.interests.includes("arts")));
-    s += ints.length * 3; if (!people) ints.slice(0, 2).forEach((x) => why.push(interestLabel(x === "music" ? "arts" : x)));
+    s += ints.length * (people ? 4 : 3); if (!people) ints.slice(0, 2).forEach((x) => why.push(interestLabel(x === "music" ? "arts" : x)));
+    if (people && !ints.length) s -= 5;  // not the kind of thing they want to do with people
+    if (people && p.styles && p.styles.length) {  // each choice also implies how active it is
+      const ok = p.styles.some((x) => { const r = STYLE_ENERGY[x] || [0, 3]; return a.e >= r[0] && a.e <= r[1]; });
+      if (!ok) s -= 4;
+    }
     if (a.g.includes(p.goal)) { s += 3; if (!people) why.unshift(goalLabel(p.goal)); }
     const soc = a.soc || 0;
     if (people || p.goal === "friends" || p.interests.includes("social")) {
-      s += soc * (people ? 3 : 2) - (soc === 0 ? 3 : 0);
-      if (soc >= 3) why.unshift(t("meetPeople"));
+      s += soc * 2 - (soc === 0 ? 3 : 0);
+      if (soc >= 3) why.unshift(t("meetPeople")); else if (people && soc >= 2) why.push(t("meetPeople"));
     }
     if (p.social && p.social !== "any") {
       if (a.s.includes(p.social)) { s += 2; if (!people) why.push(t(p.social === "s" ? "soloOk" : p.social === "m" ? "smallOk" : "groupOk")); }
@@ -135,6 +143,20 @@
         if (a.when.includes("m")) { s += 2; why.push(t("morningOk")); } else s -= 2;
       }
     }
+    if (p.free && a.when) {  // "When are you usually free?" (meet-people quiz)
+      if (a.when.includes(p.free)) { s += 2.5; why.push(t(p.free === "n" ? "nightOk" : p.free === "e" ? "eveningOk" : "morningOk")); }
+      else s -= p.free === "m" ? 2 : 3;
+    }
+    if (p.comfort) {  // how easy talking to strangers is
+      const talk = a.talk || 0;
+      if (p.comfort === "shy") { if (talk === 0 && soc >= 1) { s += 2.5; why.push(t("shyOk")); } else if (talk === 2) s -= 4; else if (talk === 1) s -= 0.5; }
+      else if (p.comfort === "mid") { if (talk === 2) s -= 1; else s += 1; }
+      else if (talk === 2) s += 1.5;
+    }
+    if (p.format && p.format !== "any") {  // weekly club or drop-in
+      if (p.format === "club") { if (a.club) { s += 2.5; why.push(t("sameFaces")); } else s -= 1.5; }
+      else { if (!a.club) { s += 2; why.push(t("noCommit")); } else s -= 1; }
+    }
     if (p.budget != null) { if (a.c > p.budget) s -= 3; else if (a.c === 0) why.push(t("free")); }
     if (p.time && a.t > p.time) s -= 2;
     return { a, s, why: [...new Set(why)].slice(0, 3) };
@@ -144,14 +166,25 @@
     p = p || S.profile;
     const list = ACTIVITIES.map((a) => scoreActivity(a, p, people)).sort((x, y) => y.s - x.s);
     const top = [], rest = [], per = {};
-    list.forEach((r) => { const c = actCat(r.a); if (top.length < 8 && (per[c] || 0) < 2) { top.push(r); per[c] = (per[c] || 0) + 1; } else rest.push(r); });
+    list.forEach((r) => { const c = actCat(r.a); if (top.length < 8 && (per[c] || 0) < (people ? 4 : 2)) { top.push(r); per[c] = (per[c] || 0) + 1; } else rest.push(r); });
     const out = top.concat(rest), best = out[0].s > 0 ? out[0].s : 1;
     out.forEach((r) => (r.pct = Math.max(40, Math.min(99, Math.round(62 + (37 * r.s) / best)))));
     return out;
   }
   function rankHabits() {
     const p = S.habitPrefs || S.profile;
-    return HABITS.map((h, i) => ({ h, s: (p && h.g.includes(p.goal) ? 3 : 0) + (p && (h.when === p.chrono || h.when === "a") ? 1 : 0) - i / 100 })).sort((a, b) => b.s - a.s).map((x) => x.h);
+    return HABITS.map((h, i) => {
+      let s = -i / 100;
+      if (p) {
+        if (h.g.includes(p.goal)) s += 4;
+        const when = p.when || p.chrono;
+        if (when) s += h.when === when ? 2 : h.when === "a" ? 1 : -1;
+        if (p.mins) s += (h.min || 5) <= p.mins ? 1.5 : -3;
+        if (p.at && p.at !== "a") s += h.at === p.at || h.at === "a" ? 1 : -2;
+        if ((p.block === "quit" || p.block === "time") && (h.min || 5) <= 5) s += 1;
+      }
+      return { h, s };
+    }).sort((a, b) => b.s - a.s).map((x) => x.h);
   }
   // Explore the city: score places by the kinds of things the person wants to discover
   const KIND_CATS = { history: ["culture"], nature: ["view", "walk", "trip"], food: ["food", "cafe"], gems: [], thrill: ["fun", "active"], arts: ["music"] };
@@ -289,6 +322,14 @@
     return '<div class="item"><div class="tile" style="background:#DDF1F0;color:#0F7A80">' + icon("check") + '</div><div class="grow-1"><h3>' + esc(tx(x.name)) + '</h3><div class="meta">' + t(x.when === "m" ? "morning" : x.when === "e" ? "evening" : "anyDay") + '</div><div class="why">' + esc(tx(x.why)) + "</div>" +
       '<div style="margin-top:10px">' + (inT ? '<span class="tag sea">✓ ' + t("added") + "</span>" : '<button class="btn sm ghost" data-act="add-habit" data-id="' + x.id + '">' + icon("plus") + t("addToTracker") + "</button>") + "</div></div></div>";
   }
+  const TIPS = {
+    forget: ["Tie it to something you already do: right after brushing your teeth or your morning tea. Add it to the Tracker so you see it every day.", "Onu artıq etdiyin bir işə bağla: dişlərini fırçalayandan və ya səhər çayından dərhal sonra. Hər gün görmək üçün İzləməyə əlavə et."],
+    motivation: ["Track it and tell a friend. Seeing your streak grow is motivation by itself, and a tiny version still counts.", "Qeyd et və bir dostuna da de. Ardıcıllığın böyüdüyünü görmək özü motivasiyadır. Kiçik variant da sayılır."],
+    time: ["Start with the 2-minute version. A little every day beats a lot once a week.", "2 dəqiqəlik variantla başla. Hər gün az-az, həftədə bir dəfə çoxdan yaxşıdır."],
+    quit: ["Start smaller than feels useful, and if you miss a day, never miss two in a row.", "Lazım olduğundan da kiçik başla. Bir gün buraxsan, ikinci günü buraxma."],
+    shy: ["Start with something where the activity does the talking: a class, a sport or a game. Conversations happen on their own, and going two or three times makes it much easier.", "Elə bir şeydən başla ki, söhbəti fəaliyyətin özü yaratsın: dərs, idman və ya oyun. Söhbət öz-özünə alınır, 2–3 dəfə gedəndən sonra isə xeyli rahat olur."]
+  };
+  function tipBox(tip) { return tip ? '<div class="tip-box"><b>' + t("tipTitle") + "</b>" + esc(tx(tip)) + "</div>" : ""; }
   function vResults(intent) {
     const it = INTENTS.find((x) => x.id === intent);
     const have = { hobby: S.profile, people: S.people, explore: S.explore, habit: S.habitPrefs }[intent];
@@ -297,7 +338,8 @@
     let h = '<p class="muted small" style="margin:0 2px 12px">' + t("basedOn") + "</p>", items = "";
     if (intent === "hobby" || intent === "people") items = rankActivities(have, intent === "people").slice(0, 8).map(actItem).join("");
     if (intent === "explore") items = rankExplore(have).slice(0, 12).map((r) => placeItem(r.p, r.why)).join("");
-    if (intent === "habit") items = rankHabits().slice(0, 6).map(habitCard).join("");
+    if (intent === "habit") items = tipBox(TIPS[have.block]) + rankHabits().slice(0, 6).map(habitCard).join("");
+    if (intent === "people" && have.comfort === "shy") items = tipBox(TIPS.shy) + items;
     h += items || '<div class="empty">' + t("noMatches") + "</div>";
     h += '<button class="btn ghost block" style="margin-top:16px" data-act="start-intent" data-i="' + intent + '">' + t("answerAgain") + "</button>";
     return h;
@@ -470,7 +512,7 @@
     quizIntent = id; quizStep = 0; quizAns = {};
     if (route().name === "quiz") { go("#/quiz/" + id, true); render(); } else go("#/quiz/" + id);
   }
-  const STYLE_INTERESTS = { talk: ["social", "learn"], sport: ["compete", "nature"], create: ["create", "arts", "food"], night: ["music", "social"], help: ["help", "social"] };
+  
   function quizNext() {
     const Q = curQuiz(), q = Q[quizStep], A = quizAns;
     if (A[q.key] == null || (q.multi && !A[q.key].length)) return;
@@ -480,9 +522,12 @@
       S.go = { occ: A.occ, budget: A.budget, time: A.time, vibes: A.vibes || [] }; currentPlan = null; save(); go("#/goout", true); return;
     }
     if (quizIntent === "hobby") S.profile = { social: A.social, energy: A.energy, setting: A.setting, interests: A.interests || [], budget: A.budget, time: A.time, goal: A.goal, chrono: A.chrono };
-    if (quizIntent === "people") S.people = { social: "g", energy: A.energy, setting: "b", interests: STYLE_INTERESTS[A.style] || ["social"], style: A.style, budget: A.budget, time: 3, goal: "friends", chrono: A.chrono };
+    if (quizIntent === "people") {
+      const ints = [...new Set((A.styles || []).flatMap((x) => STYLE_INTERESTS[x] || []))];
+      S.people = { social: A.size || "any", setting: "b", interests: ints.length ? ints : ["social"], styles: A.styles, comfort: A.comfort, format: A.format, free: A.free, budget: A.budget, time: 3, goal: "friends" };
+    }
     if (quizIntent === "explore") S.explore = { kinds: A.kinds || [], occ: A.occ, budget: A.budget };
-    if (quizIntent === "habit") S.habitPrefs = { goal: A.goal, chrono: A.chrono };
+    if (quizIntent === "habit") S.habitPrefs = { goal: A.goal, mins: A.mins, when: A.when, at: A.at, block: A.block };
     save(); go("#/results/" + quizIntent, true);
   }
   function toggleSave(kind, id) {

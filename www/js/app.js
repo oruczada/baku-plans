@@ -5,18 +5,18 @@
   const T = {
     tabForYou: ["For you", "Sənin üçün"], tabGoOut: ["Go out", "Hara gedək?"], tabGrow: ["Grow", "İnkişaf"], tabSaved: ["Saved", "Saxlananlar"],
     tagline: ["What should we do today? Activities, places in Baku and new habits, picked for you.", "Bu gün nə edək? Sənə uyğun məşğuliyyətlər, Bakıda gedəsi yerlər və yeni vərdişlər bir yerdə."],
-    chooseLang: ["Choose your language", "Dili seç"], startQuiz: ["Take the 1-minute quiz", "1 dəqiqəlik testi keç"], justExplore: ["Skip, just explore", "Keç, sadəcə baxım"],
+    chooseLang: ["Choose your language", "Dili seç"], startQuiz: ["Take the 1-minute quiz", "1 dəqiqəlik testi keç"], justExplore: ["Skip, just explore", "Keç, sadəcə baxacağam"],
     next: ["Next", "Davam"], back: ["Back", "Geri"], seeResults: ["See my picks", "Nəticəyə bax"], seeAll: ["See all", "Hamısı"], question: ["Question", "Sual"], of: ["of", "/"],
     quizCtaTitle: ["Find what suits you", "Sənə nə uyğundur?"], quizCtaText: ["Answer 8 quick questions and get activities, clubs and hobbies that fit you.", "8 qısa suala cavab ver, sənə uyğun məşğuliyyətləri, klubları və hobbiləri göstərək."],
-    topPicks: ["Your top picks", "Sənə ən uyğun olanlar"], retake: ["Retake quiz", "Testi yenidən keç"], somethingNew: ["Something different", "Bəlkə bunu yoxlayasan?"],
+    topPicks: ["Your top picks", "Sənə ən uyğun olanlar"], retake: ["Retake quiz", "Testi yenidən keç"], somethingNew: ["Something different", "Bəlkə bunları sınayasan?"],
     matchFor: ["Picked for you because", "Niyə sənə uyğundur"], howToStart: ["How to start", "Haradan başlamalı"], findNearMe: ["Find near me", "Yaxınlıqda tap"],
     save: ["Save", "Yadda saxla"], saved: ["Saved", "Saxlanıb"], whereInBaku: ["Where in Baku", "Bakıda harada"], openMap: ["Map", "Xəritədə aç"],
     occasion: ["Who's going?", "Kimlə gedirsən?"], budget: ["Budget", "Büdcə"], when: ["When", "Nə vaxt?"], vibe: ["Vibe", "Ab-hava"],
-    planTitle: ["Plan my outing", "Mənə plan qur"], planSub: ["A 3-step plan based on your filters", "Seçimlərinə uyğun 3 addımlı plan"], shuffle: ["Shuffle", "Başqa variant"],
-    stepStart: ["Start", "Başla"], stepEat: ["Eat & drink", "Yeyib-iç"], stepEnd: ["Finish", "Sonda"],
-    results: ["Places", "Məkanlar"], noResults: ["No places match. Try removing a filter or two.", "Uyğun yer tapılmadı. Bir-iki filtri götür."], surprise: ["Surprise me", "Təsadüfi seç"],
+    planTitle: ["Plan my outing", "Mənə plan hazırla"], planSub: ["A 3-step plan based on your filters", "Seçimlərinə uyğun 3 addımlı plan"], shuffle: ["Shuffle", "Başqa variant"],
+    stepStart: ["Start", "Başla"], stepEat: ["Eat & drink", "Yemək"], stepEnd: ["Finish", "Sonda"],
+    results: ["Places", "Məkanlar"], noResults: ["No places match. Try removing a filter or two.", "Uyğun yer tapılmadı. Bir-iki filtri söndür."], surprise: ["Surprise me", "Təsadüfi seç"],
     any: ["Any", "Fərqi yoxdur"], free: ["Free", "Pulsuz"], anyTime: ["Any time", "Fərqi yoxdur"],
-    habits: ["Habits", "Vərdişlər"], hobbies: ["Hobbies", "Hobbilər"], tracker: ["My tracker", "İzləyici"],
+    habits: ["Habits", "Vərdişlər"], hobbies: ["Hobbies", "Hobbilər"], tracker: ["My tracker", "İzləmə"],
     habitsFor: ["Habits that fit your goal", "Hədəfinə uyğun vərdişlər"], addToTracker: ["Add to tracker", "İzləməyə başla"], added: ["In tracker", "İzlənilir"],
     firstWeek: ["Your first week", "İlk həftə planı"], practise: ["Practise", ""], trackerEmpty: ["No habits yet", "Hələ vərdiş əlavə etməmisən"],
     trackerEmptyText: ["Add habits from the Habits tab, or create your own.", "Vərdişlər bölməsindən seç, ya da özün yarat."], newHabit: ["New habit", "Yeni vərdiş"],
@@ -31,18 +31,18 @@
     whyHabit: ["Why it helps", "Nə xeyri var"], morning: ["Morning", "Səhər"], evening: ["Evening", "Axşam"], anyDay: ["Any time", "İstənilən vaxt"],
     soloOk: ["Great solo", "Tək də olar"], smallOk: ["Good for 1–2 people", "1–2 nəfərlə ideal"], groupOk: ["Great in a group", "Kompaniya ilə əla"],
     outdoors: ["Outdoors", "Açıq hava"], indoors: ["Indoors", "Qapalı yer"], lowCost: ["Low cost", "Ucuz"],
-    directions: ["Directions", "Yol tarifi"], photo: ["Photo", "Foto"], tipTitle: ["Tip for you", "Sənə məsləhət"], shyOk: ["Easy to join if you're shy", "Utancaqlar üçün də rahat"],
-    sameFaces: ["Same faces every week", "Hər həftə eyni simalar"], noCommit: ["No commitment", "Öhdəlik yoxdur"], whatToDo: ["What do you want to do?", "Nə etmək istəyirsən?"], letsGo: ["Let's start", "Başlayaq"],
+    directions: ["Directions", "Marşrut"], photo: ["Photo", "Foto"], thrillTag: ["Adrenaline", "Adrenalin"], chillTag: ["Calm and easy", "Sakit və rahat"], createTag: ["Creative", "Yaradıcı"], tipTitle: ["Tip for you", "Sənə məsləhət"], shyOk: ["Easy to join if you're shy", "Utancaqlar üçün də rahat"],
+    sameFaces: ["Same faces every week", "Hər həftə eyni simalar"], noCommit: ["No commitment", "Öhdəliksiz"], whatToDo: ["What do you want to do?", "Nə etmək istəyirsən?"], letsGo: ["Let's start", "Başlayaq"],
     hobbyPicks: ["Hobbies for you", "Sənə uyğun hobbilər"], peoplePicks: ["To meet new people", "Yeni tanışlıqlar üçün"], answerAgain: ["Answer again", "Yenidən cavabla"],
     basedOn: ["Based on your answers", "Cavablarına əsasən"], seeAllPlaces: ["See all places", "Bütün məkanlara bax"], meetPeople: ["Great for meeting people", "Tanış olmaq üçün ideal"],
-    eveningOk: ["Happens in the evenings", "Axşamlar olur"], nightOk: ["Good for night owls", "Gecə quşları üçün"], morningOk: ["Good in the mornings", "Səhərlər üçün uyğun"],
+    eveningOk: ["Happens in the evenings", "Axşamlar keçirilir"], nightOk: ["Good for night owls", "Gecə quşları üçün"], morningOk: ["Good in the mornings", "Səhər saatlarına uyğun"],
     gemTag: ["Lesser-known", "Az bilinən"], noMatches: ["Nothing matched. Try answering a bit differently.", "Uyğun bir şey tapılmadı. Bir az fərqli cavabla."], moreOnMap: ["More options in Baku", "Bakıda başqa variantlar"], moreOnMapSub: ["Live results from Google Maps", "Google Maps-dən canlı nəticələr"], loadingMap: ["Loading map…", "Xəritə yüklənir…"], mapOffline: ["Map needs internet", "Xəritə üçün internet lazımdır"],
     summerOnly: ["Summer", "Yayda"], winterOnly: ["Winter", "Qışda"], midUnder: ["Mid-range & under", "Orta və ucuz"]
   };
   const OCC = { d: ["Date", "Görüş"], f: ["Friends", "Dostlar"], s: ["Solo", "Tək"], k: ["Family", "Ailə"] };
   const TIMES = { m: ["Daytime", "Gündüz"], e: ["Evening", "Axşam"], n: ["Late night", "Gecə"] };
   const VIBES = { romantic: ["Romantic", "Romantik"], cozy: ["Cosy", "Rahat"], view: ["Great view", "Mənzərəli"], lively: ["Lively", "Canlı"], quiet: ["Quiet", "Sakit"],
-    active: ["Active", "Aktiv"], fancy: ["Fancy", "Şık"], culture: ["Culture", "Mədəni"], outdoors: ["Outdoors", "Açıq hava"], creative: ["Creative", "Yaradıcı"] };
+    active: ["Active", "Aktiv"], fancy: ["Fancy", "Dəbdəbəli"], culture: ["Culture", "Mədəni"], outdoors: ["Outdoors", "Açıq hava"], creative: ["Creative", "Yaradıcı"] };
   const CATS = { view: ["View", "Mənzərə"], walk: ["Walk", "Gəzinti"], culture: ["Culture", "Mədəniyyət"], music: ["Bars & music", "Bar və musiqi"], food: ["Restaurant", "Restoran"],
     cafe: ["Café", "Kafe"], fun: ["Fun", "Əyləncə"], family: ["Family", "Ailəvi"], trip: ["Out of town", "Şəhərdən kənar"], active: ["Sport", "İdman"] };
   const CAT_STYLE = { view: ["#DDF1F0", "#0F7A80"], walk: ["#E3F3DF", "#2F7D32"], culture: ["#ECE6FA", "#6247AA"], music: ["#E5E9FB", "#3949AB"], food: ["#FFE6DC", "#C43A17"],
@@ -112,7 +112,7 @@
   function goalLabel(k) { const q = QUIZ.find((x) => x.key === "goal"); const o = q.opts.find((x) => x[0] === k); return o ? o[1 + L()] : k; }
 
   /* ---------- Matching ---------- */
-  const STYLE_INTERESTS = { talk: ["social", "compete"], sport: ["compete", "nature"], create: ["create", "arts", "food"], learn: ["learn"], night: ["music", "social"], help: ["help"] };
+  const STYLE_INTERESTS = { talk: ["social", "compete"], sport: ["sport", "compete"], create: ["create", "arts", "food"], learn: ["learn"], night: ["music", "social"], help: ["help"] };
   const STYLE_ENERGY = { talk: [0, 1], learn: [0, 1], sport: [2, 3], create: [0, 2], night: [0, 2], help: [0, 3] };
   // p = profile from the hobby or "meet people" quiz; people = true weights meeting strangers much more
   function scoreActivity(a, p, people) {
@@ -164,9 +164,16 @@
   // Rank and keep the top of the list varied: at most 2 of the same kind in the first 8
   function rankActivities(p, people) {
     p = p || S.profile;
-    const list = ACTIVITIES.map((a) => scoreActivity(a, p, people)).sort((x, y) => y.s - x.s);
+    // Each activity belongs to Hobbies (h), Meet new people (p), both, or one-off fun (x, shown in neither)
+    const grp = people ? "p" : "h";
+    const list = ACTIVITIES.filter((a) => (a.grp || "hp").includes(grp)).map((a) => scoreActivity(a, p, people)).sort((x, y) => y.s - x.s);
     const top = [], rest = [], per = {};
-    list.forEach((r) => { const c = actCat(r.a); if (top.length < 8 && (per[c] || 0) < (people ? 4 : 2)) { top.push(r); per[c] = (per[c] || 0) + 1; } else rest.push(r); });
+    // variety rule: at most 2 of a kind near the top, unless it matches an interest the person picked
+    const picked = (p.interests || []).filter((x) => !["social", "learn", "compete"].includes(x));
+    list.forEach((r) => {
+      const c = actCat(r.a), wanted = r.a.i.some((x) => picked.includes(x));
+      if (top.length < 8 && (wanted || (per[c] || 0) < (people ? 4 : 2))) { top.push(r); per[c] = (per[c] || 0) + 1; } else rest.push(r);
+    });
     const out = top.concat(rest), best = out[0].s > 0 ? out[0].s : 1;
     out.forEach((r) => (r.pct = Math.max(40, Math.min(99, Math.round(62 + (37 * r.s) / best)))));
     return out;
@@ -305,7 +312,7 @@
   }
 
   function intentGrid() {
-    const colors = { goout: ["#FFE6DC", "#C43A17"], people: ["#E5E9FB", "#3949AB"], hobby: ["#FFF1D2", "#A86A00"], explore: ["#DDF1F0", "#0F7A80"], habit: ["#E3F3DF", "#2F7D32"] };
+    const colors = { fun: ["#FCE4EF", "#B0306A"], goout: ["#FFE6DC", "#C43A17"], people: ["#E5E9FB", "#3949AB"], hobby: ["#FFF1D2", "#A86A00"], explore: ["#DDF1F0", "#0F7A80"], habit: ["#E3F3DF", "#2F7D32"] };
     return '<div class="intents">' + INTENTS.map((it, i) => '<button class="intent" data-act="start-intent" data-i="' + it.id + '"><span class="tile" style="background:' + colors[it.id][0] + ";color:" + colors[it.id][1] + '">' + icon(it.icon) + "</span>" +
       (i === 0 ? '<span class="txt"><b>' + esc(tx(it.name)) + '</b><span class="muted small">' + esc(tx(it.sub)) + "</span></span>" : "<b>" + esc(tx(it.name)) + "</b><span>" + esc(tx(it.sub)) + "</span>") + "</button>").join("") + "</div>";
   }
@@ -326,14 +333,14 @@
     forget: ["Tie it to something you already do: right after brushing your teeth or your morning tea. Add it to the Tracker so you see it every day.", "Onu artıq etdiyin bir işə bağla: dişlərini fırçalayandan və ya səhər çayından dərhal sonra. Hər gün görmək üçün İzləməyə əlavə et."],
     motivation: ["Track it and tell a friend. Seeing your streak grow is motivation by itself, and a tiny version still counts.", "Qeyd et və bir dostuna da de. Ardıcıllığın böyüdüyünü görmək özü motivasiyadır. Kiçik variant da sayılır."],
     time: ["Start with the 2-minute version. A little every day beats a lot once a week.", "2 dəqiqəlik variantla başla. Hər gün az-az, həftədə bir dəfə çoxdan yaxşıdır."],
-    quit: ["Start smaller than feels useful, and if you miss a day, never miss two in a row.", "Lazım olduğundan da kiçik başla. Bir gün buraxsan, ikinci günü buraxma."],
+    quit: ["Start smaller than feels useful, and if you miss a day, never miss two in a row.", "Lazım bildiyindən də kiçik başla. Bir gün buraxsan, ikinci günü buraxma."],
     shy: ["Start with something where the activity does the talking: a class, a sport or a game. Conversations happen on their own, and going two or three times makes it much easier.", "Elə bir şeydən başla ki, söhbəti fəaliyyətin özü yaratsın: dərs, idman və ya oyun. Söhbət öz-özünə alınır, 2–3 dəfə gedəndən sonra isə xeyli rahat olur."]
   };
   // One-line "result" at the top of each results page, picked from the answers. [title, line] in [EN, AZ]
   const P_ = (te, ta, le, la) => [[te, ta], [le, la]];
   const PERSONA = {
     night: P_("So you're a night owl", "Deməli, sən gecə quşusan", "Baku's best meetups start after dark. Here's where to go.", "Bakının ən maraqlı tanışlıqları axşamdan sonra başlayır. Bax, hara gedə bilərsən."),
-    shy: P_("A quiet starter", "Sakit başlayanlardansan", "No pressure: in these places the activity breaks the ice for you.", "Narahat olma: bu yerlərdə buzu fəaliyyətin özü sındırır."),
+    shy: P_("Shy? No problem", "Utancaqlıq problem deyil", "No pressure: in these places the activity breaks the ice for you.", "Narahat olma: bu yerlərdə tanışlıq fəaliyyətin özü ilə, öz-özünə alınır."),
     sport: P_("A true team player", "Əsl komanda oyunçususan", "Friendships come easy when you sweat together. Start here.", "Birlikdə tər tökəndə dostluq asan yaranır. Buradan başla."),
     talk: P_("A natural talker", "Söhbətin ustasısan", "Games and good conversation are your thing, and these places have both.", "Oyun və xoş söhbət sənlikdir. Bu yerlərdə ikisi də var."),
     create: P_("A maker at heart", "Ürəkdən yaradıcısan", "Making something side by side is the easiest way to click with people.", "Yan-yana nəsə yaratmaq insanlarla yaxınlaşmağın ən asan yoludur."),
@@ -345,7 +352,7 @@
     social: P_("A social butterfly", "Kompaniyanın canısan", "Hobbies are better with people, and these come with a crowd.", "Hobbi insanlarla daha maraqlıdır. Bunlarda kompaniya hazırdır."),
     outdoor: P_("An outdoor type", "Açıq havanı sevirsən", "Fresh air and open sky. Here's what suits you.", "Təmiz hava və açıq səma. Sənə uyğun olanlar bunlardır."),
     match: P_("Here's your match", "Budur, sənə uyğun olanlar", "Picked from your answers. Start with the first one.", "Cavablarına görə seçdik. Birincidən başla."),
-    gems: P_("A hidden-corner hunter", "Gizli guşələrin ovçususan", "Skip the crowds: these are spots most people walk straight past.", "Kütləni burax: bunlar çoxunun yanından keçib getdiyi yerlərdir."),
+    gems: P_("A hidden-corner hunter", "Gizli guşələrin ovçususan", "Skip the crowds: these are spots most people walk straight past.", "İzdihamdan uzaq dur: bunlar çoxlarının fərqinə varmadan yanından keçdiyi yerlərdir."),
     history: P_("A history buff", "Tarix həvəskarısan", "Baku has centuries of stories. Start here.", "Bakının əsrlik hekayələri var. Buradan başla."),
     food: P_("A true foodie", "Əsl dadbilənsən", "Bazaars, tandir bread and cosy tables. Let's eat.", "Bazarlar, təndir çörəyi və rahat süfrələr. Gəl, dadına baxaq."),
     nature: P_("A view hunter", "Mənzərə ovçususan", "Sea, hills and sunsets: the best views in and around Baku.", "Dəniz, təpələr və gün batımı: Bakının ən gözəl mənzərələri."),
@@ -357,10 +364,12 @@
     relax: P_("A calm seeker", "Sakitlik axtarırsan", "Less stress, one small habit at a time.", "Hər dəfə bir kiçik vərdişlə daha az stress."),
     skill: P_("A lifelong learner", "Daim öyrənənlərdənsən", "A few minutes a day is how skills are built.", "Bacarıq gündə bir neçə dəqiqə ilə qurulur."),
     friends: P_("A people person", "İnsanları sevənlərdənsən", "Staying close takes small, regular steps.", "Yaxın qalmaq kiçik, müntəzəm addımlar istəyir."),
+    funDay: P_("Daytime fun, sorted", "Gündüz əyləncəsi hazırdır", "Here's how to make the most of your day.", "Günü maraqlı keçirmək üçün bunlar var."),
+    funNight: P_("Night mode: on", "Gecə rejimi: aktiv", "Here's where the city comes alive after dark.", "Axşamdan sonra şəhərin ən canlı yerləri bunlardır."),
     gNight: P_("Night owl mode", "Gecə quşu rejimi", "The city's still awake. Here's your plan.", "Şəhər hələ oyaqdır. Budur planın."),
     gd: P_("Date night, sorted", "Görüş planın hazırdır", "A plan to impress, step by step.", "Təsir bağışlayacaq plan, addım-addım."),
     gf: P_("The squad's going out", "Dostlarla çıxırsınız", "Fun for the whole group, step by step.", "Bütün kompaniya üçün əyləncə, addım-addım."),
-    gs: P_("Me-time, done right", "Özünə vaxt ayırmaq vaxtıdır", "A relaxed plan just for you.", "Yalnız sənin üçün rahat plan."),
+    gs: P_("Me-time, done right", "Özünə vaxt ayırmağın tam zamanıdır", "A relaxed plan just for you.", "Yalnız sənin üçün rahat plan."),
     gk: P_("Family day out", "Ailəvi gəzinti", "Something everyone will enjoy.", "Hamının xoşuna gələcək plan.")
   };
   function personaKey(intent, a) {
@@ -381,6 +390,7 @@
     if (intent === "explore") { const k = a.kinds || []; return ["gems", "history", "food", "nature", "arts"].find((x) => k.includes(x)) || (k.includes("thrill") ? "xthrill" : "match"); }
     if (intent === "habit") return a.goal || "match";
     if (intent === "goout") return a.time === "n" ? "gNight" : "g" + (a.occ || "f");
+    if (intent === "fun") return a.when === "n" ? "funNight" : a.mood === "thrill" ? "xthrill" : "funDay";
     return "match";
   }
   function personaBox(intent, a) {
@@ -388,14 +398,29 @@
     return '<div class="persona"><b>' + esc(tx(x[0])) + "</b><span>" + esc(tx(x[1])) + "</span></div>";
   }
   function tipBox(tip) { return tip ? '<div class="tip-box"><b>' + t("tipTitle") + "</b>" + esc(tx(tip)) + "</div>" : ""; }
+  // "Have fun": one-off activities for the day (d) or the evening/night (n)
+  function rankFun(f) {
+    const out = ACTIVITIES.filter((a) => (a.grp || "").includes(f.when)).map((a) => {
+      let s = (a.soc || 0) * 0.3; const why = [];
+      if (f.mood === "thrill") { if (a.e >= 2) { s += 4; why.push(t("thrillTag")); } else s -= 2; }
+      if (f.mood === "chill") { if (a.e <= 1) { s += 3; why.push(t("chillTag")); } else s -= 2; }
+      if (f.mood === "create") { if (a.i.some((x) => x === "create" || x === "arts" || x === "music")) { s += 4; why.push(t("createTag")); } else s -= 1; }
+      if (f.budget != null) { if (a.c > f.budget) s -= 4; else if (a.c === 0) why.push(t("free")); }
+      return { a, s, why };
+    }).sort((x, y) => y.s - x.s);
+    const best = out.length && out[0].s > 0 ? out[0].s : 1;
+    out.forEach((r) => (r.pct = Math.max(40, Math.min(99, Math.round(62 + (37 * r.s) / best)))));
+    return out;
+  }
   function vResults(intent) {
     const it = INTENTS.find((x) => x.id === intent);
-    const have = { hobby: S.profile, people: S.people, explore: S.explore, habit: S.habitPrefs }[intent];
+    const have = { hobby: S.profile, people: S.people, explore: S.explore, habit: S.habitPrefs, fun: S.fun }[intent];
     if (!it || !have) { go("#/foryou", true); return ""; }
     topbar(esc(tx(it.name)), { back: true });
     let h = personaBox(intent, have), items = "";
     if (intent === "hobby" || intent === "people") items = rankActivities(have, intent === "people").slice(0, 8).map(actItem).join("");
     if (intent === "explore") items = rankExplore(have).slice(0, 12).map((r) => placeItem(r.p, r.why)).join("");
+    if (intent === "fun") items = rankFun(have).slice(0, 8).map(actItem).join("");
     if (intent === "habit") items = tipBox(TIPS[have.block]) + rankHabits().slice(0, 6).map(habitCard).join("");
     if (intent === "people" && have.comfort === "shy") items = tipBox(TIPS.shy) + items;
     h += items || '<div class="empty">' + t("noMatches") + "</div>";
@@ -585,6 +610,7 @@
       S.people = { social: A.size || "any", setting: "b", interests: ints.length ? ints : ["social"], styles: A.styles, comfort: A.comfort, format: A.format, free: A.free, budget: A.budget, time: 3, goal: "friends" };
     }
     if (quizIntent === "explore") S.explore = { kinds: A.kinds || [], occ: A.occ, budget: A.budget };
+    if (quizIntent === "fun") S.fun = { when: A.when, mood: A.mood, budget: A.budget };
     if (quizIntent === "habit") S.habitPrefs = { goal: A.goal, mins: A.mins, when: A.when, at: A.at, block: A.block };
     save(); go("#/results/" + quizIntent, true);
   }

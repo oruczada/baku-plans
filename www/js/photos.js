@@ -119,5 +119,30 @@ window.PHOTOS = {
   "a": "Petar Milošević",
   "l": "CC BY-SA 4.0",
   "u": "https://commons.wikimedia.org/wiki/File%3ABibi-Heybat_Mosque%2C_Baku%2C_Azerbaijan_%28%D0%9C%D0%B5%D1%87%D0%B5%D1%82%D1%8C_%D0%91%D0%B8%D0%B1%D0%B8-%D0%AD%D0%B9%D0%B1%D0%B0%D1%82%2C_2026%29.jpg"
+ },
+ "nizami-museum": {
+  "a": "Sefer azeri",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File%3ANizami_Museum_of_Azerbaijan_Literature%2C_Baku%2C_2015.jpg"
+ },
+ "national-art-museum": {
+  "a": "Gulustan",
+  "l": "CC BY-SA 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File%3ANational_Art_Museum_of_Azerbaijan%2C_Baku%2C_2010.jpg"
+ },
+ "marionette-theatre": {
+  "a": "Presidential Press and Information Office",
+  "l": "CC BY 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File%3AThe_Baku_Marionette_Theatre.jpg"
+ },
+ "organ-hall": {
+  "a": "En Merker",
+  "l": "CC0",
+  "u": "https://commons.wikimedia.org/wiki/File%3ALutheran_Church_in_Baku_02.jpg"
+ },
+ "michael-church": {
+  "a": "Urek Meniashvili",
+  "l": "CC BY-SA 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File%3ASaint_Michael_Archangel_church_in_Baku_5.JPG"
  }
 };

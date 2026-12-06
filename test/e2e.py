@@ -30,7 +30,7 @@ with sync_playwright() as p:
     page.click('[data-act="set-lang"][data-l="az"]'); assert "Dili seç" in page.inner_text("#view")
     page.click('[data-act="set-lang"][data-l="en"]')
     page.click('[data-act="begin"]'); page.wait_for_timeout(300); shot("02-start")
-    assert page.locator(".intent").count() == 5 and "What do you want to do?" in page.inner_text("#view")
+    assert page.locator(".intent").count() == 6 and "What do you want to do?" in page.inner_text("#view")
 
     # 1) Meet new people: night owl, talks & games, some energy, cheap
     page.click('[data-act="start-intent"][data-i="people"]'); shot("03-people-q1")

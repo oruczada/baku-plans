@@ -12,6 +12,13 @@ Open `www/js/places.js` (or ask Claude). It's a **draft** made from web research
 ## 3. Add the signing key to GitHub (for the Play Store version)
 Open `SIGNING-KEY-SECRETS.txt` (sent separately; never put it in the repository) and add the 4 secrets in **Settings → Secrets and variables → Actions**. Run the workflow again and download **needek-play-store-aab**. That's the file you upload to Google Play.
 
+## 3b. Turn on the in-app map (free Google key)
+1. Go to console.cloud.google.com and create a project (e.g. "Ne Edek").
+2. **APIs & Services → Library**, search **Maps Embed API**, click **Enable** (Google may ask you to set up billing; the Embed API itself is free).
+3. **APIs & Services → Credentials → Create credentials → API key**. Open the new key → **API restrictions → Restrict key → Maps Embed API** → Save.
+4. Copy the key. In GitHub: **Settings → Secrets and variables → Actions → New repository secret**, name `MAPS_EMBED_KEY`, paste the key.
+5. Run **Actions → Build Android app → Run workflow**. Places now show a map inside the app. Without the key, the app falls back to opening Google Maps.
+
 ## 4. Google Play developer account
 Use the same account as Liftmark: one $25 account covers all your apps.
 

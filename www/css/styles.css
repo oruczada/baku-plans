@@ -141,6 +141,11 @@ body.no-tabs .tabbar { display: none; }
 ol.plan-steps { margin: 8px 0 0; padding-left: 20px; line-height: 1.55; }
 ol.plan-steps li + li { margin-top: 6px; }
 
+/* In-app map */
+.map-frame { position: relative; width: 100%; height: 230px; border-radius: 16px; overflow: hidden; margin: 14px 0 2px; background: var(--surface-2); border: 1px solid var(--line); }
+.map-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.map-frame .loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 14px; font-weight: 600; }
+
 /* Tracker */
 .habit { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
 .habit + .habit { margin-top: 10px; }

@@ -31,6 +31,7 @@
     whyHabit: ["Why it helps", "Nə xeyri var"], morning: ["Morning", "Səhər"], evening: ["Evening", "Axşam"], anyDay: ["Any time", "İstənilən vaxt"],
     soloOk: ["Great solo", "Tək də olar"], smallOk: ["Good for 1–2 people", "1–2 nəfərlə ideal"], groupOk: ["Great in a group", "Kompaniya ilə əla"],
     outdoors: ["Outdoors", "Açıq hava"], indoors: ["Indoors", "Qapalı yer"], lowCost: ["Low cost", "Ucuz"],
+    directions: ["Directions", "Yol tarifi"], loadingMap: ["Loading map…", "Xəritə yüklənir…"], mapOffline: ["Map needs internet", "Xəritə üçün internet lazımdır"],
     summerOnly: ["Summer", "Yayda"], winterOnly: ["Winter", "Qışda"], midUnder: ["Mid-range & under", "Orta və ucuz"]
   };
   const OCC = { d: ["Date", "Görüş"], f: ["Friends", "Dostlar"], s: ["Solo", "Tək"], k: ["Family", "Ailə"] };
@@ -90,6 +91,9 @@
     return "view";
   }
   const actTile = (a, cls) => { const c = actCat(a), st = CAT_STYLE[c]; return '<div class="tile"' + (cls || "") + ' style="background:' + st[0] + ";color:" + st[1] + '">' + icon(c) + "</div>"; };
+  const MAPS_KEY = (window.APP_CONFIG && window.APP_CONFIG.mapsEmbedKey) || "";
+  const embedUrl = (q) => "https://www.google.com/maps/embed/v1/place?key=" + encodeURIComponent(MAPS_KEY) + "&q=" + encodeURIComponent(q) + "&language=" + S.lang;
+  const directionsUrl = (q) => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q);
   const mapsUrl = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
   const placeQuery = (p) => p.q || p.name[0].replace(/\s*\(.*\)$/, "") + ", Baku";
   const getPlace = (id) => PLACES.find((p) => p.id === id);
@@ -264,7 +268,8 @@
     const st = CAT_STYLE[p.cat], saved = S.saved.p.includes(p.id);
     openSheet('<div class="detail-head"><div class="tile" style="background:' + st[0] + ";color:" + st[1] + '">' + icon(p.cat) + "</div><div><h2>" + esc(tx(p.name)) + '</h2><div class="muted small" style="margin-top:3px">' + esc(tx(CATS[p.cat])) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + "</div></div></div>" +
       '<p style="font-size:16.5px;line-height:1.5">' + esc(tx(p.why)) + '</p><div class="chips" style="margin-top:12px">' + p.occ.split("").map((o) => '<span class="tag flame">' + esc(tx(OCC[o])) + "</span>").join("") + p.vibes.map((v) => '<span class="tag">' + esc(tx(VIBES[v])) + "</span>").join("") + "</div>" +
-      '<div class="actions"><a class="btn sea" href="' + mapsUrl(placeQuery(p)) + '">' + icon("pin") + t("openMap") + '</a><button class="btn ghost" data-act="save-p" data-id="' + p.id + '">' + icon("heart", saved ? ' style="fill:#F2542D;stroke:#F2542D"' : "") + (saved ? t("saved") : t("save")) + "</button></div>" +
+      (MAPS_KEY ? '<div class="map-frame"><div class="loading">' + t(navigator.onLine === false ? "mapOffline" : "loadingMap") + '</div><iframe src="' + esc(embedUrl(placeQuery(p))) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="' + esc(tx(p.name)) + '"></iframe></div>' : "") +
+      '<div class="actions"><a class="btn sea" href="' + (MAPS_KEY ? directionsUrl(placeQuery(p)) : mapsUrl(placeQuery(p))) + '">' + icon("pin") + (MAPS_KEY ? t("directions") : t("openMap")) + '</a><button class="btn ghost" data-act="save-p" data-id="' + p.id + '">' + icon("heart", saved ? ' style="fill:#F2542D;stroke:#F2542D"' : "") + (saved ? t("saved") : t("save")) + "</button></div>" +
       '<p class="note">' + t("about") + "</p>");
   }
 

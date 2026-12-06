@@ -22,6 +22,17 @@ jobs:
           node-version: 24
           cache: npm
 
+      - name: Add the Google Maps key (from the MAPS_EMBED_KEY secret)
+        env:
+          MAPS_EMBED_KEY: ${{ secrets.MAPS_EMBED_KEY }}
+        run: |
+          if [ -n "$MAPS_EMBED_KEY" ]; then
+            printf 'window.APP_CONFIG = { mapsEmbedKey: "%s" };\n' "$MAPS_EMBED_KEY" > www/js/config.js
+            echo "Maps key added"
+          else
+            echo "No MAPS_EMBED_KEY secret yet: places will open Google Maps instead"
+          fi
+
       - name: Install and copy the app into the Android project
         run: |
           npm ci

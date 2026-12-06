@@ -157,6 +157,10 @@ ol.plan-steps li + li { margin-top: 6px; }
 .persona { background: linear-gradient(120deg, #FFF0E8, #FFF8F2); border: 1px solid #F7CDBB; border-radius: 18px; padding: 14px 16px; margin: 0 0 14px; }
 .persona b { display: block; font-size: 20px; font-weight: 800; letter-spacing: -0.3px; color: #C43A17; line-height: 1.2; }
 .persona span { display: block; margin-top: 4px; font-size: 14.5px; color: var(--ink); line-height: 1.4; }
+.route-step { position: relative; padding-left: 30px; }
+.route-step::before { content: ""; position: absolute; left: 11px; top: 30px; bottom: -14px; width: 2px; background: #CDE7E6; }
+.route-step:last-child::before { display: none; }
+.route-n { position: absolute; left: 0; top: 18px; width: 24px; height: 24px; border-radius: 50%; background: var(--sea); color: #fff; font-weight: 800; font-size: 13px; display: grid; place-items: center; }
 .tip-box { background: #FFF4DC; border: 1px solid #F3D79A; color: #5C4208; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; font-size: 14.5px; line-height: 1.45; }
 .tip-box b { display: block; margin-bottom: 3px; color: #8A5A00; }
 .ph-tile { object-fit: cover; padding: 0; background: var(--surface-2); }

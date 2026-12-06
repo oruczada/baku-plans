@@ -31,7 +31,7 @@
     whyHabit: ["Why it helps", "Nə xeyri var"], morning: ["Morning", "Səhər"], evening: ["Evening", "Axşam"], anyDay: ["Any time", "İstənilən vaxt"],
     soloOk: ["Great solo", "Tək də olar"], smallOk: ["Good for 1–2 people", "1–2 nəfərlə ideal"], groupOk: ["Great in a group", "Kompaniya ilə əla"],
     outdoors: ["Outdoors", "Açıq hava"], indoors: ["Indoors", "Qapalı yer"], lowCost: ["Low cost", "Ucuz"],
-    directions: ["Directions", "Marşrut"], photo: ["Photo", "Foto"], thrillTag: ["Adrenaline", "Adrenalin"], chillTag: ["Calm and easy", "Sakit və rahat"], createTag: ["Creative", "Yaradıcı"], tipTitle: ["Tip for you", "Sənə məsləhət"], shyOk: ["Easy to join if you're shy", "Utancaqlar üçün də rahat"],
+    directions: ["Directions", "Marşrut"], photo: ["Photo", "Foto"], routeOnMap: ["Open the whole route in Maps", "Bütün marşrutu xəritədə aç"], thrillTag: ["Adrenaline", "Adrenalin"], chillTag: ["Calm and easy", "Sakit və rahat"], createTag: ["Creative", "Yaradıcı"], tipTitle: ["Tip for you", "Sənə məsləhət"], shyOk: ["Easy to join if you're shy", "Utancaqlar üçün də rahat"],
     sameFaces: ["Same faces every week", "Hər həftə eyni simalar"], noCommit: ["No commitment", "Öhdəliksiz"], whatToDo: ["What do you want to do?", "Nə etmək istəyirsən?"], letsGo: ["Let's start", "Başlayaq"],
     hobbyPicks: ["Hobbies for you", "Sənə uyğun hobbilər"], peoplePicks: ["To meet new people", "Yeni tanışlıqlar üçün"], answerAgain: ["Answer again", "Yenidən cavabla"],
     basedOn: ["Based on your answers", "Cavablarına əsasən"], seeAllPlaces: ["See all places", "Bütün məkanlara bax"], meetPeople: ["Great for meeting people", "Tanış olmaq üçün ideal"],
@@ -312,7 +312,7 @@
   }
 
   function intentGrid() {
-    const colors = { fun: ["#FCE4EF", "#B0306A"], goout: ["#FFE6DC", "#C43A17"], people: ["#E5E9FB", "#3949AB"], hobby: ["#FFF1D2", "#A86A00"], explore: ["#DDF1F0", "#0F7A80"], habit: ["#E3F3DF", "#2F7D32"] };
+    const colors = { sights: ["#DDF1F0", "#0F7A80"], culture: ["#EAE4F7", "#6247AA"], fun: ["#FCE4EF", "#B0306A"], goout: ["#FFE6DC", "#C43A17"], people: ["#E5E9FB", "#3949AB"], hobby: ["#FFF1D2", "#A86A00"], explore: ["#DDF1F0", "#0F7A80"], habit: ["#E3F3DF", "#2F7D32"] };
     return '<div class="intents">' + INTENTS.map((it, i) => '<button class="intent" data-act="start-intent" data-i="' + it.id + '"><span class="tile" style="background:' + colors[it.id][0] + ";color:" + colors[it.id][1] + '">' + icon(it.icon) + "</span>" +
       (i === 0 ? '<span class="txt"><b>' + esc(tx(it.name)) + '</b><span class="muted small">' + esc(tx(it.sub)) + "</span></span>" : "<b>" + esc(tx(it.name)) + "</b><span>" + esc(tx(it.sub)) + "</span>") + "</button>").join("") + "</div>";
   }
@@ -364,6 +364,10 @@
     relax: P_("A calm seeker", "Sakitlik axtarırsan", "Less stress, one small habit at a time.", "Hər dəfə bir kiçik vərdişlə daha az stress."),
     skill: P_("A lifelong learner", "Daim öyrənənlərdənsən", "A few minutes a day is how skills are built.", "Bacarıq gündə bir neçə dəqiqə ilə qurulur."),
     friends: P_("A people person", "İnsanları sevənlərdənsən", "Staying close takes small, regular steps.", "Yaxın qalmaq kiçik, müntəzəm addımlar istəyir."),
+    sCity: P_("Your city route is ready", "Şəhər marşrutun hazırdır", "Follow the numbers; everything is within walking distance.", "Nömrələrə görə get: hamısı piyada məsafədədir."),
+    sOut: P_("Off to see the Absheron", "Abşeronu kəşfə çıxırsan", "Take a taxi or join a tour; here's the best order.", "Taksi götür və ya tura qoşul. Ən rahat ardıcıllıq budur."),
+    museum: P_("A museum lover", "Muzey həvəskarısan", "Collections worth an unhurried afternoon.", "Tələsmədən bir günortaya dəyən kolleksiyalar."),
+    theatre: P_("A theatre lover", "Teatrsevərsən", "Stages worth dressing up for. Book on iTicket.", "Bəzənib getməyə dəyən səhnələr. Bileti iTicket-dən al."),
     funDay: P_("Daytime fun, sorted", "Gündüz əyləncəsi hazırdır", "Here's how to make the most of your day.", "Günü maraqlı keçirmək üçün bunlar var."),
     funNight: P_("Night mode: on", "Gecə rejimi: aktiv", "Here's where the city comes alive after dark.", "Axşamdan sonra şəhərin ən canlı yerləri bunlardır."),
     gNight: P_("Night owl mode", "Gecə quşu rejimi", "The city's still awake. Here's your plan.", "Şəhər hələ oyaqdır. Budur planın."),
@@ -390,6 +394,8 @@
     if (intent === "explore") { const k = a.kinds || []; return ["gems", "history", "food", "nature", "arts"].find((x) => k.includes(x)) || (k.includes("thrill") ? "xthrill" : "match"); }
     if (intent === "habit") return a.goal || "match";
     if (intent === "goout") return a.time === "n" ? "gNight" : "g" + (a.occ || "f");
+    if (intent === "sights") return a.where === "gems" ? "gems" : a.where === "out" ? "sOut" : "sCity";
+    if (intent === "culture") { const k = (a.kinds || [])[0]; return { m: "museum", h: "history", t: "theatre", g: "arts" }[k] || "history"; }
     if (intent === "fun") return a.when === "n" ? "funNight" : a.mood === "thrill" ? "xthrill" : "funDay";
     return "match";
   }
@@ -412,15 +418,47 @@
     out.forEach((r) => (r.pct = Math.max(40, Math.min(99, Math.round(62 + (37 * r.s) / best)))));
     return out;
   }
+  // Culture: museums (m), historic buildings (h), theatres (t), galleries (g)
+  const KIND_LABEL = { m: ["Museum", "Muzey"], h: ["Historic building", "Tarixi bina"], t: ["Theatre", "Teatr"], g: ["Gallery", "Qalereya"] };
+  function rankCulture(c) {
+    return PLACES.filter((p) => p.kind && p.occ.includes(c.occ) && p.budget <= c.budget).map((p) => {
+      const hit = (c.kinds || []).filter((k) => p.kind.includes(k));
+      return { p, s: hit.length * 3 + (p.kind.includes((c.kinds || [])[0]) ? 1.5 : 0) + (p.kind[0] === hit[0] ? 0.5 : 0) + (p.gem ? 0.3 : 0), why: hit.map((k) => tx(KIND_LABEL[k])) };
+    }).filter((r) => r.s >= 3).sort((a, b) => b.s - a.s);
+  }
+  // Sightseeing: ready routes in walking (city) or driving (out of town) order
+  const ROUTES = {
+    city: { s: ["qosha-qala", "old-city", "maiden-tower", "shirvanshah-palace"],
+            m: ["qosha-qala", "maiden-tower", "shirvanshah-palace", "ismailiyya", "fountain-square", "boulevard", "little-venice"],
+            l: ["qosha-qala", "maiden-tower", "shirvanshah-palace", "ismailiyya", "fountain-square", "boulevard", "carpet-museum", "heydar-aliyev-center", "highland-park", "flame-towers"] },
+    out: { s: ["ateshgah", "yanar-dag"], m: ["bibi-heybat", "gobustan"], l: ["bibi-heybat", "gobustan", "ateshgah", "yanar-dag"] }
+  };
+  function sightsRoute(x) {
+    if (x.where === "gems") return rankExplore({ kinds: ["gems"], occ: "f", budget: 3 }).slice(0, { s: 4, m: 6, l: 8 }[x.time] || 6).map((r) => r.p);
+    return ((ROUTES[x.where] || ROUTES.city)[x.time] || []).map((id) => PLACES.find((p) => p.id === id)).filter(Boolean);
+  }
+  function routeUrl(list, walking) {
+    const q = list.map(placeQuery), enc = encodeURIComponent;
+    return "https://www.google.com/maps/dir/?api=1&origin=" + enc(q[0]) + "&destination=" + enc(q[q.length - 1]) +
+      (q.length > 2 ? "&waypoints=" + enc(q.slice(1, -1).join("|")) : "") + "&travelmode=" + (walking ? "walking" : "driving");
+  }
   function vResults(intent) {
     const it = INTENTS.find((x) => x.id === intent);
-    const have = { hobby: S.profile, people: S.people, explore: S.explore, habit: S.habitPrefs, fun: S.fun }[intent];
+    const have = { hobby: S.profile, people: S.people, explore: S.explore, habit: S.habitPrefs, fun: S.fun, sights: S.sights, culture: S.culture }[intent];
     if (!it || !have) { go("#/foryou", true); return ""; }
     topbar(esc(tx(it.name)), { back: true });
     let h = personaBox(intent, have), items = "";
     if (intent === "hobby" || intent === "people") items = rankActivities(have, intent === "people").slice(0, 8).map(actItem).join("");
     if (intent === "explore") items = rankExplore(have).slice(0, 12).map((r) => placeItem(r.p, r.why)).join("");
     if (intent === "fun") items = rankFun(have).slice(0, 8).map(actItem).join("");
+    if (intent === "culture") items = rankCulture(have).slice(0, 14).map((r) => placeItem(r.p, r.why)).join("");
+    if (intent === "sights") {
+      const list = sightsRoute(have);
+      if (list.length) {
+        if (have.where !== "gems") items += '<a class="btn sea block" style="margin-bottom:12px" href="' + routeUrl(list, have.where === "city") + '">' + icon("pin") + t("routeOnMap") + "</a>";
+        items += list.map((p, i) => '<div class="route-step"><span class="route-n">' + (i + 1) + "</span>" + placeItem(p) + "</div>").join("");
+      }
+    }
     if (intent === "habit") items = tipBox(TIPS[have.block]) + rankHabits().slice(0, 6).map(habitCard).join("");
     if (intent === "people" && have.comfort === "shy") items = tipBox(TIPS.shy) + items;
     h += items || '<div class="empty">' + t("noMatches") + "</div>";
@@ -610,6 +648,8 @@
       S.people = { social: A.size || "any", setting: "b", interests: ints.length ? ints : ["social"], styles: A.styles, comfort: A.comfort, format: A.format, free: A.free, budget: A.budget, time: 3, goal: "friends" };
     }
     if (quizIntent === "explore") S.explore = { kinds: A.kinds || [], occ: A.occ, budget: A.budget };
+    if (quizIntent === "sights") S.sights = { where: A.where, time: A.time };
+    if (quizIntent === "culture") S.culture = { kinds: A.kinds || [], occ: A.occ, budget: A.budget };
     if (quizIntent === "fun") S.fun = { when: A.when, mood: A.mood, budget: A.budget };
     if (quizIntent === "habit") S.habitPrefs = { goal: A.goal, mins: A.mins, when: A.when, at: A.at, block: A.block };
     save(); go("#/results/" + quizIntent, true);

@@ -284,7 +284,8 @@ window.INTENTS = [
   { id: "fun", icon: "fun", name: ["Have fun", "Əylənmək"], sub: ["Daytime or night-time fun", "Gündüz və ya gecə əyləncələri"] },
   { id: "people", icon: "f", name: ["Meet new people", "Yeni insanlarla tanış olmaq"], sub: ["Clubs, groups and events", "Klublar, qruplar və tədbirlər"] },
   { id: "hobby", icon: "act", name: ["Find a new hobby", "Yeni hobbi tapmaq"], sub: ["Activities that suit you", "Sənə uyğun məşğuliyyətlər"] },
-  { id: "explore", icon: "view", name: ["Explore the city", "Şəhəri kəşf etmək"], sub: ["Interesting, lesser-known spots", "Maraqlı, az bilinən guşələr"] },
+  { id: "sights", icon: "view", name: ["Sightseeing", "Görməli yerlər"], sub: ["Must-see places and a ready route", "Mütləq görməli yerlər və hazır marşrut"] },
+  { id: "culture", icon: "culture", name: ["Culture", "Mədəniyyət"], sub: ["Museums, historic buildings, theatres", "Muzeylər, tarixi binalar, teatrlar"] },
   { id: "habit", icon: "check", name: ["Build a new habit", "Yeni vərdiş qazanmaq"], sub: ["Small daily steps", "Kiçik gündəlik addımlar"] }
 ];
 (function () {
@@ -310,6 +311,12 @@ window.INTENTS = [
     hobby: window.QUIZ,
     explore: [
       { key: "kinds", multi: 3, q: ["What would you like to discover? (up to 3)", "Nəyi kəşf etmək istəyirsən? (3-ə qədər)"], opts: [["history", "History & culture", "Tarix və mədəniyyət"], ["nature", "Views & nature", "Mənzərə və təbiət"], ["food", "Local food & bazaars", "Yerli yeməklər və bazarlar"], ["gems", "Lesser-known spots", "Az bilinən yerlər"], ["thrill", "Fun & adrenaline", "Əyləncə və adrenalin"], ["arts", "Art & music", "İncəsənət və musiqi"]] },
+      OCC, BUDGET],
+    sights: [
+      { key: "where", q: ["What would you like to see?", "Nəyə baxmaq istəyirsən?"], opts: [["city", "The famous sights of Baku", "Bakının məşhur yerləri"], ["out", "Sights out of town", "Şəhərdən kənar görməli yerlər"], ["gems", "Lesser-known spots", "Az bilinən guşələr"]] },
+      { key: "time", q: ["How much time do you have?", "Nə qədər vaxtın var?"], opts: [["s", "2–3 hours", "2–3 saat"], ["m", "Half a day", "Yarım gün"], ["l", "A whole day", "Bütün gün"]] }],
+    culture: [
+      { key: "kinds", multi: 2, q: ["What would you like to visit? (up to 2)", "Nəyə getmək istəyirsən? (2-yə qədər)"], opts: [["m", "Museums", "Muzeylər"], ["h", "Historic buildings", "Tarixi binalar"], ["t", "Theatres", "Teatrlar"], ["g", "Galleries and art", "Qalereyalar və incəsənət"]] },
       OCC, BUDGET],
     habit: [
       { key: "goal", q: ["What should the habit help with?", "Vərdiş nəyə kömək etsin?"], opts: [["fit", "Health & energy", "Sağlamlıq və enerji"], ["focus", "Focus & productivity", "Diqqət və məhsuldarlıq"], ["relax", "Less stress", "Daha az stress"], ["sleep", "Better sleep", "Daha yaxşı yuxu"], ["skill", "Learning something", "Nəsə öyrənmək"], ["friends", "Staying close to people", "Yaxınlarla əlaqə"]] },

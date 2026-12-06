@@ -30,7 +30,7 @@ with sync_playwright() as p:
     page.click('[data-act="set-lang"][data-l="az"]'); assert "Dili seç" in page.inner_text("#view")
     page.click('[data-act="set-lang"][data-l="en"]')
     page.click('[data-act="begin"]'); page.wait_for_timeout(300); shot("02-start")
-    assert page.locator(".intent").count() == 6 and "What do you want to do?" in page.inner_text("#view")
+    assert page.locator(".intent").count() == 7 and "What do you want to do?" in page.inner_text("#view")
 
     # 1) Meet new people: night owl, talks & games, some energy, cheap
     page.click('[data-act="start-intent"][data-i="people"]'); shot("03-people-q1")
@@ -45,11 +45,15 @@ with sync_playwright() as p:
     top = page.locator(".item h3").all_inner_texts()[:5]; print("Hobby (night owl, friends, meeting people):", top)
     assert top[0] != "Go to a book club", top
 
-    # 3) Explore the city
-    page.click('.tabbar a[data-tab="foryou"]'); page.click('[data-act="start-intent"][data-i="explore"]')
-    answer(page, [["gems", "food"], "f", 3]); shot("06-explore-results")
-    names = page.locator(".item h3").all_inner_texts(); print("Explore (gems+food, friends):", names[:6])
-    assert len(names) >= 5
+    # 3) Sightseeing route + Culture
+    page.click('.tabbar a[data-tab="foryou"]'); page.click('[data-act="start-intent"][data-i="sights"]')
+    answer(page, ["city", "m"]); shot("06-sights-results")
+    names = page.locator(".item h3").all_inner_texts(); print("Sights (city, half day):", names)
+    assert len(names) >= 5 and page.locator('a[href*="google.com/maps/dir"]').count() == 1
+    page.click('.tabbar a[data-tab="foryou"]'); page.click('[data-act="start-intent"][data-i="culture"]')
+    answer(page, [["t", "m"], "f", 3]); shot("06b-culture-results")
+    names = page.locator(".item h3").all_inner_texts(); print("Culture (theatres+museums):", names[:8])
+    assert any("Opera" in n for n in names) and not any("Philharmonic" in n or "Mugham" in n for n in names)
 
     # 4) Habit
     page.click('.tabbar a[data-tab="foryou"]'); page.click('[data-act="start-intent"][data-i="habit"]')

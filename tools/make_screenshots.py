@@ -11,6 +11,7 @@ def state(lang):
             "profile": {"social": "m", "energy": 2, "setting": "o", "interests": ["social", "nature", "compete"], "budget": 1, "time": 2, "goal": "friends", "chrono": "e"},
             "saved": {"p": ["highland-park", "jazz-center"], "a": ["running-club"]},
             "habits": [{"id": "morning-walk", "log": log}, {"id": "read-10", "log": log2}, {"id": "hobby-guitar", "log": {}}],
+            "people": {"social": "g", "energy": 1, "setting": "b", "interests": ["social", "learn"], "style": "talk", "budget": 1, "time": 3, "goal": "friends", "chrono": "e"},
             "go": {"occ": "d", "budget": 3, "time": "e", "vibes": ["romantic"]}}
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -24,7 +25,8 @@ with sync_playwright() as p:
             if after: after(); pg.wait_for_timeout(350)
             pg.screenshot(path=os.path.join(out, name + ".png"))
         snap("#/foryou", "1-for-you")
-        snap("#/goout", "2-go-out")
+        snap("#/results/people", "2-meet-people")
+        snap("#/goout", "2b-go-out")
         snap("#/goout", "3-date-plan", lambda: pg.evaluate("document.querySelector('.plan').scrollIntoView({block:'center'})"))
         snap("#/act/running-club", "4-activity")
         snap("#/goout", "5-place", lambda: pg.click('.item[data-act="place"] >> nth=0'))

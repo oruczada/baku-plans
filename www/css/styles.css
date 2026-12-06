@@ -93,6 +93,17 @@ body.no-tabs .tabbar { display: none; }
 .opt.on .dot { border-color: var(--flame); background: var(--flame); }
 .opt.on .dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
 
+/* "What do you want to do?" */
+.intents { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.intent { color: var(--ink); display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); text-align: left; min-height: 132px; }
+.intent:first-child { grid-column: 1 / -1; min-height: 0; flex-direction: row; align-items: center; gap: 12px; background: linear-gradient(120deg, #FFF0E8, #FFFFFF 70%); border-color: #F7CDBB; }
+.intent:first-child b { display: block; }
+.intent .tile { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex: none; }
+.intent .tile svg { width: 23px; height: 23px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.intent b { font-size: 16px; line-height: 1.2; font-weight: 750; }
+.intent > span:not(.tile):not(.txt) { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.intent:active { transform: scale(0.98); }
+
 /* Hero cards */
 .hero { border-radius: 22px; padding: 20px; color: #fff; background: radial-gradient(120% 120% at 100% 0%, #FF9A4D 0%, #F2542D 45%, #B8341A 100%); position: relative; overflow: hidden; }
 .hero.sea { background: radial-gradient(120% 120% at 100% 0%, #3FB8B2 0%, #0F7A80 50%, #0A4F58 100%); }

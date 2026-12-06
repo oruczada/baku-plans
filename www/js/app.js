@@ -6,7 +6,7 @@
     tabForYou: ["For you", "Sənin üçün"], tabGoOut: ["Go out", "Hara gedək?"], tabGrow: ["Grow", "İnkişaf"], tabSaved: ["Saved", "Saxlananlar"],
     tagline: ["What should we do today? Activities, places in Baku and new habits, picked for you.", "Bu gün nə edək? Sənə uyğun məşğuliyyətlər, Bakıda gedəsi yerlər və yeni vərdişlər bir yerdə."],
     chooseLang: ["Choose your language", "Dili seç"], startQuiz: ["Take the 1-minute quiz", "1 dəqiqəlik testi keç"], justExplore: ["Skip, just explore", "Keç, sadəcə baxım"],
-    next: ["Next", "Davam"], back: ["Back", "Geri"], seeResults: ["See my picks", "Nəticəyə bax"], question: ["Question", "Sual"], of: ["of", "/"],
+    next: ["Next", "Davam"], back: ["Back", "Geri"], seeResults: ["See my picks", "Nəticəyə bax"], seeAll: ["See all", "Hamısı"], question: ["Question", "Sual"], of: ["of", "/"],
     quizCtaTitle: ["Find what suits you", "Sənə nə uyğundur?"], quizCtaText: ["Answer 8 quick questions and get activities, clubs and hobbies that fit you.", "8 qısa suala cavab ver, sənə uyğun məşğuliyyətləri, klubları və hobbiləri göstərək."],
     topPicks: ["Your top picks", "Sənə ən uyğun olanlar"], retake: ["Retake quiz", "Testi yenidən keç"], somethingNew: ["Something different", "Bəlkə bunu yoxlayasan?"],
     matchFor: ["Picked for you because", "Niyə sənə uyğundur"], howToStart: ["How to start", "Haradan başlamalı"], findNearMe: ["Find near me", "Yaxınlıqda tap"],
@@ -31,7 +31,11 @@
     whyHabit: ["Why it helps", "Nə xeyri var"], morning: ["Morning", "Səhər"], evening: ["Evening", "Axşam"], anyDay: ["Any time", "İstənilən vaxt"],
     soloOk: ["Great solo", "Tək də olar"], smallOk: ["Good for 1–2 people", "1–2 nəfərlə ideal"], groupOk: ["Great in a group", "Kompaniya ilə əla"],
     outdoors: ["Outdoors", "Açıq hava"], indoors: ["Indoors", "Qapalı yer"], lowCost: ["Low cost", "Ucuz"],
-    directions: ["Directions", "Yol tarifi"], moreOnMap: ["More options in Baku", "Bakıda başqa variantlar"], moreOnMapSub: ["Live results from Google Maps", "Google Maps-dən canlı nəticələr"], loadingMap: ["Loading map…", "Xəritə yüklənir…"], mapOffline: ["Map needs internet", "Xəritə üçün internet lazımdır"],
+    directions: ["Directions", "Yol tarifi"], whatToDo: ["What do you want to do?", "Nə etmək istəyirsən?"], letsGo: ["Let's start", "Başlayaq"],
+    hobbyPicks: ["Hobbies for you", "Sənə uyğun hobbilər"], peoplePicks: ["To meet new people", "Yeni tanışlıqlar üçün"], answerAgain: ["Answer again", "Yenidən cavabla"],
+    basedOn: ["Based on your answers", "Cavablarına əsasən"], seeAllPlaces: ["See all places", "Bütün məkanlara bax"], meetPeople: ["Great for meeting people", "Tanış olmaq üçün ideal"],
+    eveningOk: ["Happens in the evenings", "Axşamlar olur"], nightOk: ["Good for night owls", "Gecə quşları üçün"], morningOk: ["Good in the mornings", "Səhərlər üçün uyğun"],
+    gemTag: ["Lesser-known", "Az bilinən"], noMatches: ["Nothing matched. Try answering a bit differently.", "Uyğun bir şey tapılmadı. Bir az fərqli cavabla."], moreOnMap: ["More options in Baku", "Bakıda başqa variantlar"], moreOnMapSub: ["Live results from Google Maps", "Google Maps-dən canlı nəticələr"], loadingMap: ["Loading map…", "Xəritə yüklənir…"], mapOffline: ["Map needs internet", "Xəritə üçün internet lazımdır"],
     summerOnly: ["Summer", "Yayda"], winterOnly: ["Winter", "Qışda"], midUnder: ["Mid-range & under", "Orta və ucuz"]
   };
   const OCC = { d: ["Date", "Görüş"], f: ["Friends", "Dostlar"], s: ["Solo", "Tək"], k: ["Family", "Ailə"] };
@@ -107,29 +111,64 @@
   function goalLabel(k) { const q = QUIZ.find((x) => x.key === "goal"); const o = q.opts.find((x) => x[0] === k); return o ? o[1 + L()] : k; }
 
   /* ---------- Matching ---------- */
-  function scoreActivity(a, p) {
+  // p = profile from the hobby or "meet people" quiz; people = true weights meeting strangers much more
+  function scoreActivity(a, p, people) {
     let s = 0; const why = [];
     const ints = a.i.filter((x) => p.interests.includes(x) || (x === "music" && p.interests.includes("arts")));
-    s += ints.length * 3; ints.slice(0, 2).forEach((x) => why.push(interestLabel(x === "music" ? "arts" : x)));
-    if (a.g.includes(p.goal)) { s += 4; why.unshift(goalLabel(p.goal)); }
-    if (p.social === "any") s += 1;
-    else if (a.s.includes(p.social)) { s += 2; why.push(t(p.social === "s" ? "soloOk" : p.social === "m" ? "smallOk" : "groupOk")); }
-    else s -= 2;
-    s += 2 - Math.abs(a.e - p.energy);
-    if (p.setting !== "b") { if (a.o === "b" || a.o === p.setting) s += 1; else s -= 1.5; }
-    if (a.c > p.budget) s -= 3; else if (a.c === 0) why.push(t("free"));
-    if (a.t > p.time) s -= 2;
+    s += ints.length * 3; if (!people) ints.slice(0, 2).forEach((x) => why.push(interestLabel(x === "music" ? "arts" : x)));
+    if (a.g.includes(p.goal)) { s += 3; if (!people) why.unshift(goalLabel(p.goal)); }
+    const soc = a.soc || 0;
+    if (people || p.goal === "friends" || p.interests.includes("social")) {
+      s += soc * (people ? 3 : 2) - (soc === 0 ? 3 : 0);
+      if (soc >= 3) why.unshift(t("meetPeople"));
+    }
+    if (p.social && p.social !== "any") {
+      if (a.s.includes(p.social)) { s += 2; if (!people) why.push(t(p.social === "s" ? "soloOk" : p.social === "m" ? "smallOk" : "groupOk")); }
+      else s -= 2;
+    }
+    if (p.energy != null) s += 3 - 1.5 * Math.abs(a.e - p.energy);
+    if (p.setting && p.setting !== "b") { if (a.o === "b" || a.o === p.setting) s += 1; else s -= 1.5; }
+    if (p.chrono && a.when) {
+      if (p.chrono === "e") {
+        if (/[en]/.test(a.when)) { s += 2.5; why.push(t(a.when.includes("n") ? "nightOk" : "eveningOk")); } else s -= 3;
+      } else {
+        if (a.when.includes("m")) { s += 2; why.push(t("morningOk")); } else s -= 2;
+      }
+    }
+    if (p.budget != null) { if (a.c > p.budget) s -= 3; else if (a.c === 0) why.push(t("free")); }
+    if (p.time && a.t > p.time) s -= 2;
     return { a, s, why: [...new Set(why)].slice(0, 3) };
   }
-  function rankActivities() {
-    const p = S.profile; const list = ACTIVITIES.map((a) => scoreActivity(a, p)).sort((x, y) => y.s - x.s);
-    const best = list[0].s || 1;
-    list.forEach((r) => (r.pct = Math.max(40, Math.min(99, Math.round(62 + (37 * r.s) / best)))));
-    return list;
+  // Rank and keep the top of the list varied: at most 2 of the same kind in the first 8
+  function rankActivities(p, people) {
+    p = p || S.profile;
+    const list = ACTIVITIES.map((a) => scoreActivity(a, p, people)).sort((x, y) => y.s - x.s);
+    const top = [], rest = [], per = {};
+    list.forEach((r) => { const c = actCat(r.a); if (top.length < 8 && (per[c] || 0) < 2) { top.push(r); per[c] = (per[c] || 0) + 1; } else rest.push(r); });
+    const out = top.concat(rest), best = out[0].s > 0 ? out[0].s : 1;
+    out.forEach((r) => (r.pct = Math.max(40, Math.min(99, Math.round(62 + (37 * r.s) / best)))));
+    return out;
   }
   function rankHabits() {
-    const p = S.profile;
+    const p = S.habitPrefs || S.profile;
     return HABITS.map((h, i) => ({ h, s: (p && h.g.includes(p.goal) ? 3 : 0) + (p && (h.when === p.chrono || h.when === "a") ? 1 : 0) - i / 100 })).sort((a, b) => b.s - a.s).map((x) => x.h);
+  }
+  // Explore the city: score places by the kinds of things the person wants to discover
+  const KIND_CATS = { history: ["culture"], nature: ["view", "walk", "trip"], food: ["food", "cafe"], gems: [], thrill: ["fun", "active"], arts: ["music"] };
+  const KIND_IDS = { food: ["taza-bazaar", "yashil-bazaar"], arts: ["yarat", "teatr-o2", "platforma", "old-city-workshop", "gilli"], nature: ["korgoz", "absheron-park", "quiet-beaches"], history: ["gala-museum", "ramana-castle", "mardakan-castle", "ateshgah", "gobustan"] };
+  function kindLabel(k) { const q = QUIZZES.explore[0]; const o = q.opts.find((x) => x[0] === k); return o ? o[1 + L()] : k; }
+  function rankExplore(e) {
+    const scored = PLACES.filter((p) => p.occ.includes(e.occ) && p.budget <= e.budget).map((p) => {
+      let s = 0; const why = [];
+      e.kinds.forEach((k) => {
+        if ((KIND_CATS[k] || []).includes(p.cat) || (KIND_IDS[k] || []).includes(p.id) || (k === "gems" && p.gem)) { s += k === "gems" ? 4 : 3; if (k !== "gems") why.push(kindLabel(k)); }
+      });
+      if (p.gem) s += 1.5;
+      return { p, s, why };
+    }).filter((r) => r.s > 1.5).sort((a, b) => b.s - a.s);
+    const top = [], rest = [], per = {};
+    scored.forEach((r) => { if (top.length < 12 && (per[r.p.cat] || 0) < 3) { top.push(r); per[r.p.cat] = (per[r.p.cat] || 0) + 1; } else rest.push(r); });
+    return top.concat(rest);
   }
   function rankHobbies() {
     const p = S.profile;
@@ -186,11 +225,12 @@
     document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
     let r = route();
     if (!S.onboarded && r.name !== "quiz") r = { name: "welcome" };
+    if (r.name === "quiz" && r.arg && r.arg !== quizIntent && QUIZZES[r.arg]) { quizIntent = r.arg; quizStep = 0; quizAns = {}; }
     if (!r.name || r.name === "welcome") r = S.onboarded ? { name: "foryou" } : { name: "welcome" };
-    const views = { welcome: vWelcome, quiz: vQuiz, foryou: vForYou, act: vActivity, goout: vGoOut, grow: vGrow, saved: vSaved };
+    const views = { welcome: vWelcome, quiz: vQuiz, results: vResults, foryou: vForYou, act: vActivity, goout: vGoOut, grow: vGrow, saved: vSaved };
     const fn = views[r.name] || vForYou;
     document.body.classList.toggle("no-tabs", r.name === "welcome" || r.name === "quiz");
-    const tab = { foryou: "foryou", act: "foryou", goout: "goout", grow: "grow", saved: "saved" }[r.name];
+    const tab = { foryou: "foryou", results: "foryou", act: "foryou", goout: "goout", grow: "grow", saved: "saved" }[r.name];
     document.querySelectorAll(".tabbar a").forEach((a) => a.classList.toggle("active", a.dataset.tab === tab));
     $("#view").innerHTML = fn(r.arg) || "";
   }
@@ -206,12 +246,13 @@
     topbar("", { hide: true });
     return '<div class="welcome">' + SKYLINE + "<h1>Nə Edək?</h1><p>" + t("tagline") + '</p><div class="small muted" style="font-weight:700;margin-bottom:8px">' + t("chooseLang") +
       '</div><div class="lang-pick"><button class="' + (S.lang === "en" ? "on" : "") + '" data-act="set-lang" data-l="en">English</button><button class="' + (S.lang === "az" ? "on" : "") + '" data-act="set-lang" data-l="az">Azərbaycanca</button></div>' +
-      '<button class="btn primary block" data-act="go" data-to="#/quiz">' + t("startQuiz") + '</button><button class="btn block" style="margin-top:8px;background:transparent" data-act="skip-onboard">' + t("justExplore") + "</button></div>";
+      '<button class="btn primary block" data-act="begin">' + t("letsGo") + "</button></div>";
   }
 
-  let quizStep = 0, quizAns = {};
+  let quizStep = 0, quizAns = {}, quizIntent = "hobby";
+  const curQuiz = () => QUIZZES[quizIntent] || QUIZ;
   function vQuiz() {
-    const q = QUIZ[quizStep], n = QUIZ.length;
+    const Q = curQuiz(), q = Q[quizStep], n = Q.length;
     topbar(t("question") + " " + (quizStep + 1) + " " + t("of") + " " + n, { back: true });
     const cur = quizAns[q.key];
     let h = '<div class="progress"><i style="width:' + ((quizStep + 1) / n) * 100 + '%"></i></div><div class="quiz-q">' + tx(q.q) + "</div>";
@@ -230,19 +271,35 @@
       (r.pct ? '<span class="match">' + r.pct + "%</span>" : '<button class="heart' + (saved ? " on" : "") + '" data-act="save-a" data-id="' + a.id + '" aria-label="' + t("save") + '">' + icon("heart") + "</button>") + "</a>";
   }
 
+  function intentGrid() {
+    const colors = { goout: ["#FFE6DC", "#C43A17"], people: ["#E5E9FB", "#3949AB"], hobby: ["#FFF1D2", "#A86A00"], explore: ["#DDF1F0", "#0F7A80"], habit: ["#E3F3DF", "#2F7D32"] };
+    return '<div class="intents">' + INTENTS.map((it, i) => '<button class="intent" data-act="start-intent" data-i="' + it.id + '"><span class="tile" style="background:' + colors[it.id][0] + ";color:" + colors[it.id][1] + '">' + icon(it.icon) + "</span>" +
+      (i === 0 ? '<span class="txt"><b>' + esc(tx(it.name)) + '</b><span class="muted small">' + esc(tx(it.sub)) + "</span></span>" : "<b>" + esc(tx(it.name)) + "</b><span>" + esc(tx(it.sub)) + "</span>") + "</button>").join("") + "</div>";
+  }
   function vForYou() {
     topbar(t("tabForYou"), { right: '<button class="icon-btn" data-act="go" data-to="#/saved" aria-label="' + t("settings") + '">' + icon("gear") + "</button>" });
-    if (!S.profile) {
-      return '<div class="hero"><svg class="deco" viewBox="0 0 24 24" fill="#fff"><path d="' + ICONS.act + '"/></svg><h2>' + t("quizCtaTitle") + "</h2><p>" + t("quizCtaText") + '</p><button class="btn block" data-act="start-quiz">' + t("startQuiz") + "</button></div>" +
-        '<div class="section-title">' + t("somethingNew") + "</div>" + shuffle(ACTIVITIES).slice(0, 6).map((a) => actItem({ a })).join("");
-    }
-    const ranked = rankActivities();
-    const p = S.profile;
-    let h = '<div class="chips" style="margin-bottom:4px"><span class="tag flame">' + t("goal") + ": " + esc(goalLabel(p.goal)) + "</span>" + p.interests.map((i) => '<span class="tag">' + esc(interestLabel(i)) + "</span>").join("") + "</div>";
-    h += '<div class="section-title">' + t("topPicks") + '<button class="link" data-act="start-quiz">' + t("retake") + "</button></div>";
-    h += ranked.slice(0, 7).map(actItem).join("");
-    const wild = ranked.slice(10);
-    if (wild.length) { h += '<div class="section-title">' + t("somethingNew") + "</div>" + actItem(wild[Math.floor(Math.random() * wild.length)]); }
+    let h = '<div class="quiz-q" style="font-size:22px;margin:2px 2px 12px">' + t("whatToDo") + "</div>" + intentGrid();
+    if (S.people) h += '<div class="section-title">' + t("peoplePicks") + '<button class="link" data-act="go" data-to="#/results/people">' + t("seeAll") + "</button></div>" + rankActivities(S.people, true).slice(0, 3).map(actItem).join("");
+    if (S.profile) h += '<div class="section-title">' + t("hobbyPicks") + '<button class="link" data-act="go" data-to="#/results/hobby">' + t("seeAll") + "</button></div>" + rankActivities(S.profile).slice(0, 3).map(actItem).join("");
+    if (!S.profile && !S.people) h += '<div class="section-title">' + t("somethingNew") + "</div>" + shuffle(ACTIVITIES).slice(0, 4).map((a) => actItem({ a })).join("");
+    return h;
+  }
+  function habitCard(x) {
+    const inT = S.habits.some((y) => y.id === x.id);
+    return '<div class="item"><div class="tile" style="background:#DDF1F0;color:#0F7A80">' + icon("check") + '</div><div class="grow-1"><h3>' + esc(tx(x.name)) + '</h3><div class="meta">' + t(x.when === "m" ? "morning" : x.when === "e" ? "evening" : "anyDay") + '</div><div class="why">' + esc(tx(x.why)) + "</div>" +
+      '<div style="margin-top:10px">' + (inT ? '<span class="tag sea">✓ ' + t("added") + "</span>" : '<button class="btn sm ghost" data-act="add-habit" data-id="' + x.id + '">' + icon("plus") + t("addToTracker") + "</button>") + "</div></div></div>";
+  }
+  function vResults(intent) {
+    const it = INTENTS.find((x) => x.id === intent);
+    const have = { hobby: S.profile, people: S.people, explore: S.explore, habit: S.habitPrefs }[intent];
+    if (!it || !have) { go("#/foryou", true); return ""; }
+    topbar(esc(tx(it.name)), { back: true });
+    let h = '<p class="muted small" style="margin:0 2px 12px">' + t("basedOn") + "</p>", items = "";
+    if (intent === "hobby" || intent === "people") items = rankActivities(have, intent === "people").slice(0, 8).map(actItem).join("");
+    if (intent === "explore") items = rankExplore(have).slice(0, 12).map((r) => placeItem(r.p, r.why)).join("");
+    if (intent === "habit") items = rankHabits().slice(0, 6).map(habitCard).join("");
+    h += items || '<div class="empty">' + t("noMatches") + "</div>";
+    h += '<button class="btn ghost block" style="margin-top:16px" data-act="start-intent" data-i="' + intent + '">' + t("answerAgain") + "</button>";
     return h;
   }
 
@@ -260,10 +317,12 @@
     return h;
   }
 
-  function placeItem(p) {
+  function placeItem(p, why) {
+    if (!Array.isArray(why)) why = null;
     const st = CAT_STYLE[p.cat], saved = S.saved.p.includes(p.id);
     return '<div class="item" data-act="place" data-id="' + p.id + '" role="button" tabindex="0"><div class="tile" style="background:' + st[0] + ";color:" + st[1] + '">' + icon(p.cat) + '</div><div class="grow-1"><h3>' + esc(tx(p.name)) + '</h3><div class="meta">' +
-      esc(tx(CATS[p.cat])) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + seasonTag(p) + '</div><div class="why">' + esc(tx(p.why)) + '</div></div><button class="heart' + (saved ? " on" : "") + '" data-act="save-p" data-id="' + p.id + '" aria-label="' + t("save") + '">' + icon("heart") + "</button></div>";
+      esc(tx(CATS[p.cat])) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + seasonTag(p) + '</div><div class="why">' + esc(tx(p.why)) + "</div>" +
+      ((why && why.length) || p.gem ? '<div class="chips">' + (p.gem ? '<span class="tag flame">' + t("gemTag") + "</span>" : "") + (why || []).slice(0, 2).map((w) => '<span class="tag sea">' + esc(w) + "</span>").join("") + "</div>" : "") + '</div><button class="heart' + (saved ? " on" : "") + '" data-act="save-p" data-id="' + p.id + '" aria-label="' + t("save") + '">' + icon("heart") + "</button></div>";
   }
   function seasonTag(p) { return p.season ? ' · <b style="color:#C43A17">' + t(p.season === "summer" ? "summerOnly" : "winterOnly") + "</b>" : ""; }
   function placeSheet(p) {
@@ -302,9 +361,8 @@
     let h = '<div class="seg" style="margin-bottom:6px">' + [["habits", t("habits")], ["hobbies", t("hobbies")], ["tracker", t("tracker")]].map(([k, l]) => '<button class="' + (growTab === k ? "on" : "") + '" data-act="grow-tab" data-v="' + k + '">' + l + "</button>").join("") + "</div>";
     const inTracker = (id) => S.habits.some((x) => x.id === id);
     if (growTab === "habits") {
-      h += '<div class="section-title">' + (S.profile ? t("habitsFor") : t("habits")) + "</div>";
-      h += rankHabits().map((x) => '<div class="item"><div class="tile" style="background:#DDF1F0;color:#0F7A80">' + icon("check") + '</div><div class="grow-1"><h3>' + esc(tx(x.name)) + '</h3><div class="meta">' + t(x.when === "m" ? "morning" : x.when === "e" ? "evening" : "anyDay") + '</div><div class="why">' + esc(tx(x.why)) + "</div>" +
-        '<div style="margin-top:10px">' + (inTracker(x.id) ? '<span class="tag sea">✓ ' + t("added") + "</span>" : '<button class="btn sm ghost" data-act="add-habit" data-id="' + x.id + '">' + icon("plus") + t("addToTracker") + "</button>") + "</div></div></div>").join("");
+      h += '<div class="section-title">' + (S.habitPrefs || S.profile ? t("habitsFor") : t("habits")) + "</div>";
+      h += rankHabits().map(habitCard).join("");
     } else if (growTab === "hobbies") {
       h += '<div style="height:10px"></div>' + rankHobbies().map((x) => '<div class="item"><div class="tile" style="background:#FFF1D2;color:#A86A00">' + icon("act") + '</div><div class="grow-1"><h3>' + esc(tx(x.name)) + " · " + price(x.c) + '</h3><div class="why" style="-webkit-line-clamp:3">' + esc(tx(x.desc)) + "</div>" +
         '<details style="margin-top:8px"><summary style="font-weight:700;color:var(--sea);cursor:pointer">' + t("firstWeek") + '</summary><ol class="plan-steps">' + x.plan[L()].map((s) => "<li>" + esc(s) + "</li>").join("") + "</ol></details>" +
@@ -361,10 +419,11 @@
       case "confirm": { const f = onConfirm; onConfirm = null; closeSheet(); if (f) f(); break; }
       case "lang": S.lang = S.lang === "az" ? "en" : "az"; save(); rerender(); break;
       case "set-lang": S.lang = d.l; save(); rerender(); break;
-      case "skip-onboard": S.onboarded = true; save(); go("#/goout", true); render(); break;
-      case "start-quiz": quizStep = 0; quizAns = S.profile ? clone(S.profile) : {}; go("#/quiz"); break;
+      case "begin": S.onboarded = true; save(); go("#/foryou", true); render(); break;
+      case "start-quiz": startIntent("hobby"); break;
+      case "start-intent": startIntent(d.i); break;
       case "quiz-opt": {
-        const q = QUIZ[quizStep], v = JSON.parse(d.v);
+        const q = curQuiz()[quizStep], v = JSON.parse(d.v);
         if (q.multi) {
           const arr = quizAns[q.key] || (quizAns[q.key] = []); const i = arr.indexOf(v);
           if (i >= 0) arr.splice(i, 1); else { if (arr.length >= q.multi) arr.shift(); arr.push(v); }
@@ -396,12 +455,24 @@
   });
   document.addEventListener("keydown", (ev) => { if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches('[role="button"][data-act]')) { ev.preventDefault(); ev.target.click(); } });
 
+  function startIntent(id) {
+    quizIntent = id; quizStep = 0; quizAns = {};
+    if (route().name === "quiz") { go("#/quiz/" + id, true); render(); } else go("#/quiz/" + id);
+  }
+  const STYLE_INTERESTS = { talk: ["social", "learn"], sport: ["compete", "nature"], create: ["create", "arts", "food"], night: ["music", "social"], help: ["help", "social"] };
   function quizNext() {
-    const q = QUIZ[quizStep];
-    if (quizAns[q.key] == null || (q.multi && !quizAns[q.key].length)) return;
-    if (quizStep < QUIZ.length - 1) { quizStep++; render(); window.scrollTo(0, 0); return; }
-    S.profile = { social: quizAns.social, energy: quizAns.energy, setting: quizAns.setting, interests: quizAns.interests || [], budget: quizAns.budget, time: quizAns.time, goal: quizAns.goal, chrono: quizAns.chrono };
-    S.onboarded = true; save(); go("#/foryou", true);
+    const Q = curQuiz(), q = Q[quizStep], A = quizAns;
+    if (A[q.key] == null || (q.multi && !A[q.key].length)) return;
+    if (quizStep < Q.length - 1) { quizStep++; render(); window.scrollTo(0, 0); return; }
+    S.onboarded = true;
+    if (quizIntent === "goout") {
+      S.go = { occ: A.occ, budget: A.budget, time: A.time, vibes: A.vibes || [] }; currentPlan = null; save(); go("#/goout", true); return;
+    }
+    if (quizIntent === "hobby") S.profile = { social: A.social, energy: A.energy, setting: A.setting, interests: A.interests || [], budget: A.budget, time: A.time, goal: A.goal, chrono: A.chrono };
+    if (quizIntent === "people") S.people = { social: "g", energy: A.energy, setting: "b", interests: STYLE_INTERESTS[A.style] || ["social"], style: A.style, budget: A.budget, time: 3, goal: "friends", chrono: A.chrono };
+    if (quizIntent === "explore") S.explore = { kinds: A.kinds || [], occ: A.occ, budget: A.budget };
+    if (quizIntent === "habit") S.habitPrefs = { goal: A.goal, chrono: A.chrono };
+    save(); go("#/results/" + quizIntent, true);
   }
   function toggleSave(kind, id) {
     const arr = S.saved[kind], i = arr.indexOf(id);

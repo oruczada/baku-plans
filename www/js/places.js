@@ -305,6 +305,9 @@ window.PLACES = [
     why: ["Themed rooms and props made for photos. A fun one-time visit with friends or a date. Open from 12:00 to 20:00.", "Şəkil çəkmək üçün qurulmuş tematik otaqlar və rekvizitlər. Dostlarla və ya sevgilinlə bir dəfəlik əyləncəli gəzinti. 12:00-dan 20:00-a qədər açıqdır."] },
 
   // ---------- Sports venues ----------
+  { id: "alp-climbing", gem: 1, q: "ALP İdman Dırmanma Kompleksi, 61 8 Noyabr Ave, Baku", cat: "active", area: ["8 Noyabr Avenue (Khatai)", "8 Noyabr prospekti (Xətai)"], occ: "dfs", budget: 1, time: "e", vibes: ["active"],
+    name: ["ALP climbing gym", "\"ALP\" dırmanma kompleksi"],
+    why: ["An indoor climbing gym with tall rope walls and a bouldering area. Good for a first try with an instructor. Opens in the evening, from 17:00.", "Hündür kəndirli divarları və boulderinq zonası olan qapalı dırmanma zalı. Təlimatçı ilə ilk dəfə sınamaq üçün yaxşıdır. Axşam, 17:00-dan açılır."] },
   { id: "tennis-academy", q: "Baku Tennis Academy", cat: "active", area: ["8th Micro-District", "8-ci mikrorayon"], occ: "dfs", budget: 2, time: "me", vibes: ["active"],
     name: ["Baku Tennis Academy", "Bakı Tennis Akademiyası"],
     why: ["The city's main tennis venue with a dozen courts, indoor and outdoor. Book a court ahead.", "Şəhərin əsas tennis məkanı: qapalı və açıq onlarla kort. Kortu əvvəlcədən sifariş et."] },

@@ -14,7 +14,7 @@ window.ACTIVITIES = [
     name: ["Go to a book club", "Kitab klubuna get"],
     desc: ["Read one book a month and talk about it with new people over tea.", "Ayda bir kitab oxu, sonra çay başında başqaları ilə müzakirə et."],
     tip: ["\"Ali and Nino\" bookstores host book club meetings in Azerbaijani, English and Russian. Check their social pages for dates.", "\"Əli və Nino\" mağazaları Azərbaycan, ingilis və rus dillərində kitab klubu görüşləri keçirir. Tarixlərə onların səhifələrindən bax."] },
-  { id: "climbing", grp: "hd", club: 1, talk: 0, soc: 2, when: "me", s: "smg", e: 3, o: "b", c: 2, t: 2, i: ["sport", "compete", "nature"], g: ["fit", "fun"], q: "climbing Baku", p: ["korgoz"],
+  { id: "climbing", grp: "hd", club: 1, talk: 0, soc: 2, when: "me", s: "smg", e: 3, o: "b", c: 2, t: 2, i: ["sport", "compete", "nature"], g: ["fit", "fun"], q: "climbing Baku", p: ["alp-climbing", "korgoz"],
     name: ["Try climbing", "Qayaya dırmanmağı sına"],
     desc: ["A full-body workout that feels like solving puzzles with your hands.", "Bütün bədəni işlədən idman: hər marşrut əllərinlə həll etdiyin bir tapmaca kimidir."],
     tip: ["Start with a guided outing: local guides bring the helmet, harness and shoes and take beginners to easy spots near Baku.", "Bələdçi ilə başla: dəbilqəni, kəməri və ayaqqabını onlar verir, yeni başlayanları Bakının yaxınlığında asan yerlərə aparırlar."] },

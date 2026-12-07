@@ -75,7 +75,7 @@ Other scripts:
 
 ## Still open
 
-- 87 of 124 places have no photo. The owner can send photos.
+- 87 of 125 places have no photo. The owner can send photos.
 - For Play Store release:
   - the owner's email for the privacy policy
   - signing secrets in GitHub

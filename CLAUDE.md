@@ -49,7 +49,7 @@ Copy an existing entry in `places.js`. The fields are:
 
 Concerts never get `kind`. Concerts are not in Culture. Exception decided by the owner: the Church of the Saviour (organ-hall) is Culture (Historic); its text mentions the Sunday service and the concerts.
 
-Category review with the owner (7 Dec 2026): places 1–20 in `places.js` order are checked. Continue from #21, 10 at a time.
+Category review with the owner (7 Dec 2026): places 1–30 in `places.js` order are checked. Continue from #31, 10 at a time.
 
 ## Adding an activity
 

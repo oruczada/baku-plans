@@ -140,7 +140,7 @@ window.PLACES = [
 
   // ---------- Live music & nights ----------
   { id: "jazz-center", ll: [40.3671285,49.8362989], cid: "0x40307d520f5ab2d9:0x5c100b634d2a6e31", q: "JazzBaku, Baku", cat: "music", area: ["City centre", "Mərkəz"], occ: "dfs", budget: 2, time: "n", vibes: ["romantic", "cozy", "lively"],
-    name: ["Baku Jazz Center", "Bakı Caz Mərkəzi"],
+    name: ["JazzBaku", "JazzBaku"],
     why: ["Live jazz most evenings. Baku has a long jazz history, so this one is a must.", "Demək olar ki, hər axşam canlı caz. Bakının caz tarixi zəngindir, mütləq bir dəfə get."] },
   { id: "dine-bar-19", q: "Bar19, Fairmont Baku Flame Towers, 1A Mehdi Huseyn St", cat: "music", area: ["Flame Towers, 19th floor", "Alov Qüllələri, 19-cu mərtəbə"], occ: "df", budget: 3, time: "en", vibes: ["view", "fancy", "romantic"],
     name: ["Bar19", "Bar19"],

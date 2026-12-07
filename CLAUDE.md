@@ -1,0 +1,89 @@
+# Nə Edək? — notes for Claude
+
+Android app (Capacitor) that suggests things to do in Baku, in English and Azerbaijani. Owner: oruczada (based in Baku). App id `com.needek.app`.
+
+## How to work in this repo (owner's standing rules)
+
+Keep token use low. Do these **by default**, without being asked:
+
+- **Don't** download or send the APK, republish the preview artifact, or take and review screenshots. Do them only when the owner asks ("send the APK", "update the preview", "show me").
+- When a change is done: run the e2e test, `npx cap sync android`, commit, push, and stop. Pushing triggers CI, which builds the APK to the stable link below, so the owner can install it himself.
+- Don't poll CI unless asked. Commits that touch only docs get `[skip ci]` in the message.
+- Don't hunt for photos on the web unless asked. Use photos the owner sends.
+- Keep replies short: what changed and anything that needs his input.
+- Still ask first when he says "answer first" / "tell me first", or when it's unclear which category something belongs in.
+- Check that a place is open to the public before adding it.
+
+APK (latest CI build): https://github.com/oruczada/baku-plans/releases/download/test-build/needek-test.apk
+Preview artifact (only when asked): slug `9d4b3d65-8394-4ea8-82b3-c9e6316575d7`. Republish with publish_files in patch mode, sending only the changed `www/` files with their `as` path (e.g. `js/app.js`).
+
+## Layout
+
+Everything is in `www/` (vanilla JS, no build step):
+
+- `js/places.js`: `window.PLACES`, all places.
+- `js/content.js`: `ACTIVITIES`, `HABITS`, `HOBBIES`, `INTENTS`, and `QUIZZES` (the questions for each start option).
+- `js/app.js`: ranking, routes (`#/foryou`, `#/goout`, `#/grow`, `#/saved`, `#/act/<id>`, `#/quiz/<intent>`, `#/results/<intent>`), the `T` strings [EN, AZ], personas, and tips.
+- `js/photos.js`: `window.PHOTOS[id] = {a: author, l: licence, u: source url}`.
+- `img/places/<id>.jpg` (800 px wide) and `<id>-s.jpg` (144 px square).
+- `js/config.js`: stays empty in git. CI fills the Maps key from the `MAPS_EMBED_KEY` secret. **Never commit keys.** `signing/` is gitignored.
+
+The start-screen options (INTENTS) are goout, fun, people, hobby, sights, and culture, plus habit.
+
+## Adding a place
+
+Copy an existing entry in `places.js`. The fields are:
+
+- `id`
+- `name` and `desc`: [EN, AZ] pairs
+- `cat`, `area`
+- `budget`: 1–3
+- `time`, `occ`, `vibes`
+- `q`: the exact Google Maps search text
+- `gem`: optional, true for a less-known place
+- `kind`: optional, only for culture: m museum, h historic, t theatre, g gallery
+
+Concerts never get `kind`. Concerts are not in Culture.
+
+## Adding an activity
+
+Copy an existing entry in `content.js` ACTIVITIES. `grp` is the list of groups it appears in:
+
+- h = Hobbies
+- p = Meet people
+- d = Daytime fun
+- n = Night fun
+
+The owner decided these groups himself. Don't move activities between groups without asking.
+
+Other fields: `i` (interests, including sport and fight), `soc`, `talk`, `club`, `when`, `budget`.
+
+## Commands
+
+```sh
+export PATH=/home/claude/node24/node_modules/node/bin:$PATH   # if node is missing: install Node 22+
+python3 test/e2e.py                 # expect "ERRORS: none" (needs playwright)
+npx cap sync android
+git -c user.name="oruczada" -c user.email="oruczada@users.noreply.github.com" commit -m "..."
+git push
+```
+
+Other scripts:
+
+- `tools/make_assets.py`: icons, splash, store graphics.
+- `tools/make_screenshots.py`: store screenshots, only when asked.
+
+## Still open
+
+- About 80 places have no photo. The owner can send photos.
+- Selfie Museum: needs a Maps link from the owner. It isn't added yet.
+- Calipso Pub: an exact Maps pin would help.
+- For Play Store release:
+  - the owner's email for the privacy policy
+  - signing secrets in GitHub
+  - Play Console setup
+
+## Decided, don't add
+
+- St Gregory the Illuminator's Church: closed to visitors.
+- Palace of Happiness: a wedding venue with no visitor hours.

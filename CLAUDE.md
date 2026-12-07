@@ -1,6 +1,6 @@
 # Nə Edək? — notes for Claude
 
-Android app (Capacitor) that suggests things to do in Baku, in English and Azerbaijani. Owner: oruczada (based in Baku). App id `com.needek.app`.
+Android app (Capacitor) that suggests things to do in Baku, in English and Azerbaijani. Owner: oruczada (based in Baku). App id `com.needek.app`. Public contact email (privacy policy, Play Console): needek606@gmail.com.
 
 ## How to work in this repo (owner's standing rules)
 
@@ -82,7 +82,6 @@ Other scripts:
 
 - 87 of 126 places have no photo. The owner can send photos.
 - For Play Store release:
-  - the owner's email for the privacy policy
   - signing secrets in GitHub
   - Play Console setup
 

@@ -34,6 +34,7 @@
     directions: ["Directions", "Marşrut"], share: ["Share", "Paylaş"], copied: ["Copied. Paste it in a chat", "Kopyalandı. Söhbətə yapışdır"], sharePlanHead: ["My plan for today", "Bu günkü planım"], sharedVia: ["From the Nə Edək? app", "Nə Edək? tətbiqindən"],
     rightNow: ["Right now", "Hal-hazırda"], openOnly: ["Open now only", "Yalnız açıq olanlar"], nearFirst: ["Nearest first", "Ən yaxın əvvəl"], locating: ["Finding your location…", "Yerin müəyyənləşdirilir…"], noLocation: ["Couldn't get your location. Turn on location and try again.", "Yerini tapmaq olmadı. Məkanı (location) aç və yenidən yoxla."],
     openNow: ["Open now", "İndi açıqdır"], closedNow: ["Closed now", "İndi bağlıdır"], untilT: ["until {t}", "{t}-dək"], opensT: ["opens {d}{t}", "açılır: {d}{t}"], allDay: ["24 hours", "24 saat"], tomorrow: ["tomorrow ", "sabah "],
+    placesToSee: ["Places to see", "Görməli yerlər"], suggestedRoute: ["Suggested route", "Tövsiyə olunan marşrut"],
     weather: ["Weather", "Hava"], anyWeather: ["Any weather", "İstənilən hava"], indoorOnly: ["Indoor only (wind or rain)", "Yalnız qapalı (külək və ya yağış)"], photo: ["Photo", "Foto"], routeOnMap: ["Open the whole route in Maps", "Bütün marşrutu xəritədə aç"], thrillTag: ["Adrenaline", "Adrenalin"], chillTag: ["Calm and easy", "Sakit və rahat"], createTag: ["Creative", "Yaradıcı"], tipTitle: ["Tip for you", "Sənə məsləhət"], shyOk: ["Easy to join if you're shy", "Utancaqlar üçün də rahat"],
     sameFaces: ["Same faces every week", "Hər həftə eyni simalar"], noCommit: ["No commitment", "Öhdəliksiz"], whatToDo: ["What do you want to do?", "Nə etmək istəyirsən?"], letsGo: ["Let's start", "Başlayaq"],
     hobbyPicks: ["Hobbies for you", "Sənə uyğun hobbilər"], peoplePicks: ["To meet new people", "Yeni tanışlıqlar üçün"], answerAgain: ["Answer again", "Yenidən cavabla"],
@@ -496,6 +497,15 @@
     if (x.where === "gems") return rankExplore({ kinds: ["gems"], occ: "f", budget: 3 }).slice(0, { s: 4, m: 6, l: 8 }[x.time] || 6).map((r) => r.p);
     return ((ROUTES[x.where] || ROUTES.city)[x.time] || []).map((id) => PLACES.find((p) => p.id === id)).filter(Boolean);
   }
+  // All the places worth seeing for the chosen area: ready-route stops first, then other sights; gems = less-known places
+  function sightsPlaces(x) {
+    if (x.where === "gems") return rankExplore({ kinds: ["gems"], occ: "f", budget: 3 }).slice(0, 14).map((r) => r.p);
+    const ids = (w) => new Set([].concat(...Object.values(ROUTES[w])));
+    const route = ids(x.where === "out" ? "out" : "city"), outIds = ids("out"), OUT_EXTRA = ["gala-museum", "waste-to-art"];
+    const ok = x.where === "out" ? (p) => route.has(p.id) || OUT_EXTRA.includes(p.id) || (p.cat === "trip" && !p.season)
+      : (p) => !outIds.has(p.id) && !OUT_EXTRA.includes(p.id) && p.cat !== "trip" && p.cat !== "family" && (["view", "walk"].includes(p.cat) || /[hm]/.test(p.kind || ""));
+    return PLACES.filter(ok).map((p, i) => [p, (route.has(p.id) ? 0 : 1) * 1000 + (p.gem ? 500 : 0) + i]).sort((a, b) => a[1] - b[1]).slice(0, 14).map((x) => x[0]);
+  }
   function routeUrl(list, walking) {
     const q = list.map(placeQuery), enc = encodeURIComponent;
     return "https://www.google.com/maps/dir/?api=1&origin=" + enc(q[0]) + "&destination=" + enc(q[q.length - 1]) +
@@ -512,8 +522,10 @@
     if (intent === "fun") items = rankFun(have).slice(0, 8).map(actItem).join("");
     if (intent === "culture") items = rankCulture(have).slice(0, 14).map((r) => placeItem(r.p, r.why)).join("");
     if (intent === "sights") {
-      const list = sightsRoute(have);
+      const see = sightsPlaces(have), list = sightsRoute(have);
+      if (see.length) items += '<div class="section-title">' + t("placesToSee") + " · " + see.length + "</div>" + see.map((p) => placeItem(p)).join("");
       if (list.length) {
+        items += '<div class="section-title">' + t("suggestedRoute") + "</div>";
         if (have.where !== "gems") items += '<a class="btn sea block" style="margin-bottom:12px" href="' + routeUrl(list, have.where === "city") + '">' + icon("pin") + t("routeOnMap") + "</a>";
         items += list.map((p, i) => '<div class="route-step"><span class="route-n">' + (i + 1) + "</span>" + placeItem(p) + "</div>").join("");
       }

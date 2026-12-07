@@ -90,6 +90,8 @@ Other scripts:
   - Play Console setup
   - Privacy policy is live: https://oruczada.github.io/baku-plans/privacy-policy.html (GitHub Pages from main /docs)
 
+- Taza Bazaar and Green Market (Yashil Bazaar): the owner may remove them later (they don't fit any section). Left as they are for now; ask before removing.
+
 ## Decided, don't add
 
 - St Gregory the Illuminator's Church: closed to visitors.

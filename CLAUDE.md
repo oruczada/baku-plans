@@ -49,7 +49,7 @@ Copy an existing entry in `places.js`. The fields are:
 
 Concert halls (Philharmonic, Mugham Center) are Culture with `kind: "t"` (owner's decision, 7 Dec 2026; this replaces the old "concerts are not in Culture" rule). The Church of the Saviour (organ-hall) is Culture (Historic). Pubs, bars and live-music bars (JazzBaku, ETUD…) stay in Bars & music.
 
-Category review with the owner (7 Dec 2026): places 1–50 in `places.js` order are checked. Continue from #51, 10 at a time.
+Category review with the owner (7 Dec 2026): places 1–60 in `places.js` order are checked. Continue from #61, 10 at a time.
 
 ## Adding an activity
 

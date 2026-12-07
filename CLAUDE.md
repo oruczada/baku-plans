@@ -82,7 +82,7 @@ Other scripts:
 
 ## Still open
 
-- Exact location and hours: 27 of 125 places done (the ones with `ll`). The rest: look them up in batches of about 30 in the built-in browser (Maps place page → `!1s` id, `!3d`/`!4d` coordinates; click "See more hours" and read the weekday aria-labels). Ask the owner for a Maps link only for chains or vague names.
+- Exact location and hours: 57 of 125 places done (the ones with `ll`), in `places.js` order up to maiden-tower. The rest: look them up in batches of about 30 in the built-in browser (Maps place page → `!1s` id, `!3d`/`!4d` coordinates; click "See more hours" and read the weekday aria-labels). Ask the owner for a Maps link only for chains or vague names.
 
 - 87 of 125 places have no photo. The owner can send photos.
 - **Before production (not the closed test):** these photos came from Google Maps listings and must be replaced with the owner's own or removed: selfieland, calipso-pub, myrrhbearers-cathedral, united-coffee, ramana-castle (restore the Wikimedia one by Röyal Babayev from git history), gala-museum, waste-to-art, natural-history-museum, restaurant-13, alp-climbing, coffeebear.

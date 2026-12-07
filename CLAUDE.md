@@ -47,9 +47,9 @@ Copy an existing entry in `places.js`. The fields are:
 - `ll`: exact location `[lat, lng]`; `cid`: the Google Maps id `"0x…:0x…"` (the `!1s` part of a Maps place URL). A place with branches has a list of each, in the same order. With `ll` the map, directions and "Nearest first" use the exact pin; with `cid` the "open in Maps" and share links open the exact listing.
 - `h`: opening hours from Google Maps. `"09:00-22:00"` for every day, or a list Monday..Sunday where `""` is closed and `"24h"` is open all day. Closing at or before opening means past midnight. Leave `h` out when Google has no hours or they look wrong; "Open now only" then keeps the place.
 
-Concerts never get `kind`. Concerts are not in Culture. Exception decided by the owner: the Church of the Saviour (organ-hall) is Culture (Historic); its text mentions the Sunday service and the concerts.
+Concert halls (Philharmonic, Mugham Center) are Culture with `kind: "t"` (owner's decision, 7 Dec 2026; this replaces the old "concerts are not in Culture" rule). The Church of the Saviour (organ-hall) is Culture (Historic). Pubs, bars and live-music bars (JazzBaku, ETUD…) stay in Bars & music.
 
-Category review with the owner (7 Dec 2026): places 1–30 in `places.js` order are checked. Continue from #31, 10 at a time.
+Category review with the owner (7 Dec 2026): places 1–40 in `places.js` order are checked. Continue from #41, 10 at a time.
 
 ## Adding an activity
 

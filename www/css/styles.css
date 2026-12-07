@@ -148,7 +148,8 @@ body.no-tabs .tabbar { display: none; }
 .detail-head .tile svg { width: 30px; height: 30px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .howto { background: var(--sea-soft); border-radius: var(--radius); padding: 16px; color: #0B4F53; line-height: 1.5; }
 .howto b { display: block; margin-bottom: 4px; color: var(--sea); }
-.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-top: 14px; }
+.actions .btn.icon-only { width: 52px; padding: 0; }
 .actions .btn { padding: 0 10px; font-size: 15px; white-space: nowrap; }
 ol.plan-steps { margin: 8px 0 0; padding-left: 20px; line-height: 1.55; }
 ol.plan-steps li + li { margin-top: 6px; }

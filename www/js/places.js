@@ -9,7 +9,7 @@ window.PLACES = [
   { id: "farhouse-neon", gem: 1, kind: "g", q: "Farhouse Neon Art Museum, Novkhani, Baku", cat: "culture", area: ["Novkhani", "Novxanı"], occ: "dfsk", budget: 1, time: "me", vibes: ["creative", "culture"],
     name: ["Farhouse Neon Art Museum", "Farhouse Neon İncəsənət Muzeyi"],
     why: ["Artist Farid Alakbarov's two-storey house in Novkhani, painted inside and out with neon paint that glows under UV light. He still lives there; buy a ticket before you go.", "Rəssam Fərid Ələkbərovun Novxanıdakı iki mərtəbəli evi: içi də, çölü də ultrabənövşəyi işıqda parlayan neon boyalarla rənglənib. Rəssam özü də orada yaşayır; getməzdən əvvəl bilet al."] },
-  { id: "qosha-qala", kind: "h", q: "Qosha Qala Gates, Icherisheher, Baku", cat: "culture", area: ["Old City", "İçərişəhər"], occ: "dfsk", budget: 0, time: "me", vibes: ["culture"],
+  { id: "qosha-qala", out: 1, kind: "h", q: "Qosha Qala Gates, Icherisheher, Baku", cat: "culture", area: ["Old City", "İçərişəhər"], occ: "dfsk", budget: 0, time: "me", vibes: ["culture"],
     name: ["Qoşa Qala Gates", "Qoşa Qala darvazası"],
     why: ["The double gate in the old fortress wall and the classic way into the Old City. Free, and the best place to start a walk.", "Qala divarındakı qoşa darvaza, İçərişəhərə ən klassik giriş. Pulsuzdur və gəzintiyə başlamaq üçün ən yaxşı yerdir."] },
   { id: "juma-mosque", gem: 1, kind: "h", q: "Juma Mosque, Icherisheher, Baku", cat: "culture", area: ["Old City", "İçərişəhər"], occ: "dfs", budget: 0, time: "m", vibes: ["quiet", "culture"],

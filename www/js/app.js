@@ -31,7 +31,8 @@
     whyHabit: ["Why it helps", "Nə xeyri var"], morning: ["Morning", "Səhər"], evening: ["Evening", "Axşam"], anyDay: ["Any time", "İstənilən vaxt"],
     soloOk: ["Great solo", "Tək də olar"], smallOk: ["Good for 1–2 people", "1–2 nəfərlə ideal"], groupOk: ["Great in a group", "Kompaniya ilə əla"],
     outdoors: ["Outdoors", "Açıq hava"], indoors: ["Indoors", "Qapalı yer"], lowCost: ["Low cost", "Ucuz"],
-    directions: ["Directions", "Marşrut"], photo: ["Photo", "Foto"], routeOnMap: ["Open the whole route in Maps", "Bütün marşrutu xəritədə aç"], thrillTag: ["Adrenaline", "Adrenalin"], chillTag: ["Calm and easy", "Sakit və rahat"], createTag: ["Creative", "Yaradıcı"], tipTitle: ["Tip for you", "Sənə məsləhət"], shyOk: ["Easy to join if you're shy", "Utancaqlar üçün də rahat"],
+    directions: ["Directions", "Marşrut"], share: ["Share", "Paylaş"], copied: ["Copied. Paste it in a chat", "Kopyalandı. Söhbətə yapışdır"], sharePlanHead: ["My plan for today", "Bu günkü planım"], sharedVia: ["From the Nə Edək? app", "Nə Edək? tətbiqindən"],
+    weather: ["Weather", "Hava"], anyWeather: ["Any weather", "İstənilən hava"], indoorOnly: ["Indoor only (wind or rain)", "Yalnız qapalı (külək və ya yağış)"], photo: ["Photo", "Foto"], routeOnMap: ["Open the whole route in Maps", "Bütün marşrutu xəritədə aç"], thrillTag: ["Adrenaline", "Adrenalin"], chillTag: ["Calm and easy", "Sakit və rahat"], createTag: ["Creative", "Yaradıcı"], tipTitle: ["Tip for you", "Sənə məsləhət"], shyOk: ["Easy to join if you're shy", "Utancaqlar üçün də rahat"],
     sameFaces: ["Same faces every week", "Hər həftə eyni simalar"], noCommit: ["No commitment", "Öhdəliksiz"], whatToDo: ["What do you want to do?", "Nə etmək istəyirsən?"], letsGo: ["Let's start", "Başlayaq"],
     hobbyPicks: ["Hobbies for you", "Sənə uyğun hobbilər"], peoplePicks: ["To meet new people", "Yeni tanışlıqlar üçün"], answerAgain: ["Answer again", "Yenidən cavabla"],
     basedOn: ["Based on your answers", "Cavablarına əsasən"], seeAllPlaces: ["See all places", "Bütün məkanlara bax"], meetPeople: ["Great for meeting people", "Tanış olmaq üçün ideal"],
@@ -53,6 +54,7 @@
     food: "M7 3v8 M4 3v5a3 3 0 0 0 6 0V3 M7 11v10 M17 3c-2 2-3 5-3 8h3v10", cafe: "M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z M17 10h2a2 2 0 0 1 0 4h-2 M8 3v2 M12 3v2",
     fun: "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z", family: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M8.5 14a4 4 0 0 0 7 0 M9 9.5h.01 M15 9.5h.01",
     trip: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M15.5 8.5l-2 5-5 2 2-5z", active: "M13 2L4 14h7l-1 8 9-12h-7z",
+    share: "M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M8.6 13.5l6.8 4 M15.4 6.5l-6.8 4",
     act: "M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z", heart: "M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z",
     pin: "M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z", back: "M15 18l-6-6 6-6",
     check: "M5 12.5l4.5 4.5L19 7.5", plus: "M12 5v14M5 12h14", shuffle: "M4 7h3c5 0 5 10 10 10h3 M17 4l3 3-3 3 M4 17h3c1.6 0 2.7-1 3.6-2.3 M17 20l3-3-3-3 M13.4 9.3C14.3 8 15.4 7 17 7h3",
@@ -101,6 +103,23 @@
   const embedSearchUrl = (q) => "https://www.google.com/maps/embed/v1/search?key=" + encodeURIComponent(MAPS_KEY) + "&q=" + encodeURIComponent(q) + "&language=" + S.lang;
   const directionsUrl = (q) => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q);
   const mapsUrl = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  // Outdoor places are hidden by the "Indoor only" filter. Set out: 1 on a place to mark it outdoor by hand.
+  const isOutdoor = (p) => !!p.out || ["view", "walk", "trip"].includes(p.cat) || p.vibes.includes("outdoors");
+  // Share via the Android share sheet (WhatsApp, Telegram...); in a browser use Web Share, else copy the text.
+  function shareText(title, text) {
+    const SH = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share;
+    if (SH && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) return SH.share({ title: title, text: text, dialogTitle: t("share") }).catch(() => {});
+    if (navigator.share) return navigator.share({ title: title, text: text }).catch(() => {});
+    const done = () => toast(t("copied"));
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {}); else done();
+  }
+  const placeShareLine = (p) => tx(p.name) + " (" + tx(p.area) + ")\n" + mapsUrl(placeQuery(p));
+  function sharePlace(p) { shareText(tx(p.name), placeShareLine(p) + "\n\n" + tx(p.why) + "\n\n" + t("sharedVia")); }
+  function sharePlan() {
+    if (!currentPlan || !currentPlan.length) return;
+    const labels = [t("stepStart"), t("stepEat"), t("stepEnd")];
+    shareText(t("sharePlanHead"), t("sharePlanHead") + ":\n\n" + currentPlan.map(([kind, id], i) => (i + 1) + ". " + labels[kind] + ": " + placeShareLine(getPlace(id))).join("\n\n") + "\n\n" + t("sharedVia"));
+  }
   const placeQuery = (p) => p.q || p.name[0].replace(/\s*\(.*\)$/, "") + ", Baku";
   const getPlace = (id) => PLACES.find((p) => p.id === id);
   const getAct = (id) => ACTIVITIES.find((a) => a.id === id);
@@ -219,6 +238,7 @@
     mode = mode || 0;
     return PLACES.map((p) => {
       if (!p.occ.includes(g.occ)) return null;
+      if (g.indoor && isOutdoor(p)) return null;
       if (mode < 2 && p.budget > g.budget) return null;
       if (mode === 0 && g.time !== "any" && !p.time.includes(g.time)) return null;
       const vib = g.vibes.filter((v) => p.vibes.includes(v)).length;
@@ -504,7 +524,7 @@
     openSheet(placePhoto(p) + '<div class="detail-head"><div class="tile" style="background:' + st[0] + ";color:" + st[1] + '">' + icon(p.cat) + "</div><div><h2>" + esc(tx(p.name)) + '</h2><div class="muted small" style="margin-top:3px">' + esc(tx(CATS[p.cat])) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + "</div></div></div>" +
       '<p style="font-size:16.5px;line-height:1.5">' + esc(tx(p.why)) + '</p><div class="chips" style="margin-top:12px">' + p.occ.split("").map((o) => '<span class="tag flame">' + esc(tx(OCC[o])) + "</span>").join("") + p.vibes.map((v) => '<span class="tag">' + esc(tx(VIBES[v])) + "</span>").join("") + "</div>" +
       (MAPS_KEY ? '<div class="map-frame"><div class="loading">' + t(navigator.onLine === false ? "mapOffline" : "loadingMap") + '</div><iframe src="' + esc(embedUrl(placeQuery(p))) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="' + esc(tx(p.name)) + '"></iframe></div>' : "") +
-      '<div class="actions"><a class="btn sea" href="' + (MAPS_KEY ? directionsUrl(placeQuery(p)) : mapsUrl(placeQuery(p))) + '">' + icon("pin") + (MAPS_KEY ? t("directions") : t("openMap")) + '</a><button class="btn ghost" data-act="save-p" data-id="' + p.id + '">' + icon("heart", saved ? ' style="fill:#F2542D;stroke:#F2542D"' : "") + (saved ? t("saved") : t("save")) + "</button></div>" +
+      '<div class="actions"><a class="btn sea" href="' + (MAPS_KEY ? directionsUrl(placeQuery(p)) : mapsUrl(placeQuery(p))) + '">' + icon("pin") + (MAPS_KEY ? t("directions") : t("openMap")) + '</a><button class="btn ghost" data-act="save-p" data-id="' + p.id + '">' + icon("heart", saved ? ' style="fill:#F2542D;stroke:#F2542D"' : "") + (saved ? t("saved") : t("save")) + '</button><button class="btn ghost icon-only" data-act="share-p" data-id="' + p.id + '" aria-label="' + t("share") + '">' + icon("share") + "</button></div>" +
       '<p class="note">' + t("about") + "</p>");
   }
 
@@ -515,9 +535,10 @@
     h += '<div class="filter-label">' + t("budget") + '</div><div class="chips scroll">' + [[3, t("any")], [0, price(0)], [1, price(1)], [2, t("midUnder")]].map(([v, l]) => '<button class="chip' + (g.budget === v ? " on" : "") + '" data-act="go-budget" data-v="' + v + '">' + esc(l) + "</button>").join("") + "</div>";
     h += '<div class="filter-label">' + t("when") + '</div><div class="chips scroll">' + [["any", t("anyTime")]].concat(Object.keys(TIMES).map((k) => [k, tx(TIMES[k])])).map(([v, l]) => '<button class="chip' + (g.time === v ? " on" : "") + '" data-act="go-time" data-v="' + v + '">' + esc(l) + "</button>").join("") + "</div>";
     h += '<div class="filter-label">' + t("vibe") + '</div><div class="chips scroll">' + Object.keys(VIBES).map((v) => '<button class="chip' + (g.vibes.includes(v) ? " on" : "") + '" data-act="go-vibe" data-v="' + v + '">' + esc(tx(VIBES[v])) + "</button>").join("") + "</div>";
+    h += '<div class="filter-label">' + t("weather") + '</div><div class="chips scroll">' + [[0, t("anyWeather")], [1, t("indoorOnly")]].map(([v, l]) => '<button class="chip' + (!!g.indoor === !!v ? " on" : "") + '" data-act="go-indoor" data-v="' + v + '">' + esc(l) + "</button>").join("") + "</div>";
     // Plan
     if (!currentPlan) currentPlan = buildPlan();
-    h += '<div class="section-title">' + t("planTitle") + '<button class="link" data-act="shuffle-plan">' + t("shuffle") + "</button></div>";
+    h += '<div class="section-title">' + t("planTitle") + '<span>' + (currentPlan.length ? '<button class="link" data-act="share-plan">' + t("share") + "</button> · " : "") + '<button class="link" data-act="shuffle-plan">' + t("shuffle") + "</button></span></div>";
     if (currentPlan.length) {
       const labels = [t("stepStart"), t("stepEat"), t("stepEnd")], colors = ["#0F7A80", "#F2542D", "#F5B740"];
       h += '<div class="plan">' + currentPlan.map(([kind, id], i) => { const p = getPlace(id); return '<div class="step" data-act="place" data-id="' + id + '" role="button"><div class="num" style="background:' + colors[kind] + '">' + (i + 1) + '</div><div class="grow-1"><div class="lbl">' + labels[kind] + "</div><h4>" + esc(tx(p.name)) + '</h4><div class="muted small">' + esc(tx(p.area)) + " · " + price(p.budget) + "</div></div></div>"; }).join("") + "</div>";
@@ -614,6 +635,9 @@
       case "go-time": S.go.time = d.v; delete S.go.fromQuiz; currentPlan = null; save(); rerender(); break;
       case "go-vibe": { delete S.go.fromQuiz; const a = S.go.vibes, i = a.indexOf(d.v); if (i >= 0) a.splice(i, 1); else a.push(d.v); currentPlan = null; save(); rerender(); break; }
       case "shuffle-plan": currentPlan = buildPlan(); rerender(); break;
+      case "share-plan": sharePlan(); break;
+      case "share-p": sharePlace(getPlace(d.id)); break;
+      case "go-indoor": S.go.indoor = d.v === "1"; delete S.go.fromQuiz; currentPlan = null; save(); rerender(); break;
       case "surprise": { const l = filterPlaces(S.go); const pool = l.length ? l : filterPlaces(S.go, 1).length ? filterPlaces(S.go, 1) : filterPlaces(S.go, 2); if (pool.length) placeSheet(pool[Math.floor(Math.random() * pool.length)]); break; }
       case "grow-tab": growTab = d.v; rerender(); break;
       case "add-habit": S.habits.push({ id: d.id, log: {} }); save(); toast("✓ " + t("added")); rerender(); break;

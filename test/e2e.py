@@ -71,9 +71,13 @@ with sync_playwright() as p:
     page.click('.tabbar a[data-tab="foryou"]'); shot("09-foryou")
     v = page.inner_text("#view").lower(); assert "to meet new people" in v and "hobbies for you" in v
     page.click('[data-act="lang"]'); shot("10-foryou-az"); assert "Nə etmək istəyirsən?" in page.inner_text("#view")
-    page.click('.tabbar a[data-tab="goout"]'); page.click('.item[data-act="place"] >> nth=0'); page.click('.sheet [data-act="save-p"]')
+    page.click('.tabbar a[data-tab="goout"]'); page.click('.item[data-act="place"] >> nth=0'); page.click('.sheet [data-act="save-p"]'); page.click('.sheet [data-act="share-p"]')
     assert len(st()["saved"]["p"]) == 1
     page.click('.sheet-backdrop', position={"x": 20, "y": 20})
+    page.click('[data-act="go-indoor"][data-v="1"]'); assert st()["go"]["indoor"] is True
+    assert "Seaside Boulevard" not in page.inner_text("#view") and "Gobustan" not in page.inner_text("#view")
+    if page.query_selector('[data-act="share-plan"]'): page.click('[data-act="share-plan"]')
+    page.click('[data-act="go-indoor"][data-v="0"]'); assert st()["go"]["indoor"] is False
     page.click('.tabbar a[data-tab="grow"]'); page.click('[data-act="grow-tab"][data-v="tracker"]'); page.click('[data-act="toggle-habit"][data-i="0"]')
     assert "1 🔥" in page.inner_text(".habit >> nth=0")
     page.reload(); page.wait_for_timeout(300); assert st()["lang"] == "az"

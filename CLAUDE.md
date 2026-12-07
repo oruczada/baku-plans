@@ -42,6 +42,7 @@ Copy an existing entry in `places.js`. The fields are:
 - `q`: the exact Google Maps search text
 - `gem`: optional, true for a less-known place
 - `kind`: optional, only for culture: m museum, h historic, t theatre, g gallery
+- `out`: optional, 1 marks an outdoor place by hand. Views, walks, out-of-town trips and anything with the "outdoors" vibe already count as outdoor and are hidden by the "Indoor only" filter.
 
 Concerts never get `kind`. Concerts are not in Culture.
 

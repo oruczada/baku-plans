@@ -28,7 +28,7 @@ Everything is in `www/` (vanilla JS, no build step):
 - `img/places/<id>.jpg` (800 px wide) and `<id>-s.jpg` (144 px square).
 - `js/config.js`: stays empty in git. CI fills the Maps key from the `MAPS_EMBED_KEY` secret. **Never commit keys.** `signing/` is gitignored.
 
-The start-screen options (INTENTS) are goout, fun, people, hobby, sights, and culture, plus habit.
+The start-screen options (INTENTS) are goout, eat, fun, people, hobby, sights, and culture, plus habit. "Where to eat?" (eat) asks who, cuisine, mood, time and budget, and ranks restaurants (`cat: "food"` or `also` food) with `rankEat` in app.js.
 
 ## Adding a place
 
@@ -43,6 +43,7 @@ Copy an existing entry in `places.js`. The fields are:
 - `gem`: optional, true for a less-known place
 - `kind`: optional, only for culture: m museum, h historic, t theatre, g gallery
 - `also`: optional extra categories, e.g. Baku Book Center is `cat: "cafe", also: ["culture", "shop"]`. The card shows all of them and the day plan uses them. `shop` (Shop) exists only as an extra category so far.
+- `cuisine`: restaurants only: az Azerbaijani, it Italian, grill steak & grill, world anything else. Used by the "Where to eat?" quiz; give every new restaurant one.
 - `out`: optional, 1 marks an outdoor place by hand. Views, walks, out-of-town trips and anything with the "outdoors" vibe already count as outdoor and are hidden by the "Indoor only" filter.
 - `ll`: exact location `[lat, lng]`; `cid`: the Google Maps id `"0x…:0x…"` (the `!1s` part of a Maps place URL). A place with branches has a list of each, in the same order. With `ll` the map, directions and "Nearest first" use the exact pin; with `cid` the "open in Maps" and share links open the exact listing.
 - `h`: opening hours from Google Maps. `"09:00-22:00"` for every day, or a list Monday..Sunday where `""` is closed and `"24h"` is open all day. Closing at or before opening means past midnight. Leave `h` out when Google has no hours or they look wrong; "Open now only" then keeps the place.

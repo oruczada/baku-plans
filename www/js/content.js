@@ -281,6 +281,7 @@ window.QUIZ = [
 // "What do you want to do?" — the first question. Each intent has its own short quiz.
 window.INTENTS = [
   { id: "goout", icon: "pin", name: ["Go somewhere", "Harasa getmək"], sub: ["A place for today or this weekend", "Bu gün və ya həftəsonu üçün yer"] },
+  { id: "eat", icon: "food", name: ["Where to eat?", "Harada yeyək?"], sub: ["Can't pick a restaurant? We'll help", "Restoran seçə bilmirsən? Kömək edək"] },
   { id: "fun", icon: "fun", name: ["Have fun", "Əylənmək"], sub: ["Daytime or night-time fun", "Gündüz və ya gecə əyləncələri"] },
   { id: "people", icon: "f", name: ["Meet new people", "Yeni insanlarla tanış olmaq"], sub: ["Clubs, groups and events", "Klublar, qruplar və tədbirlər"] },
   { id: "hobby", icon: "act", name: ["Find a new hobby", "Yeni hobbi tapmaq"], sub: ["Activities that suit you", "Sənə uyğun məşğuliyyətlər"] },
@@ -308,6 +309,11 @@ window.INTENTS = [
       { key: "when", q: ["When do you want to have fun?", "Nə vaxt əylənmək istəyirsən?"], opts: [["d", "During the day", "Gündüz"], ["n", "In the evening or at night", "Axşam və ya gecə"]] },
       { key: "mood", q: ["What kind of fun?", "Necə əyləncə istəyirsən?"], opts: [["thrill", "Adrenaline", "Adrenalinli"], ["chill", "Something calm", "Sakit bir şey"], ["create", "Something creative", "Yaradıcı bir şey"], ["any", "Anything goes", "Fərqi yoxdur"]] },
       BUDGET],
+    eat: [OCC,
+      { key: "cuisine", q: ["What do you feel like eating?", "Nə yemək istəyirsən?"], opts: [["az", "Azerbaijani food", "Azərbaycan mətbəxi"], ["it", "Italian", "İtalyan"], ["grill", "Steak & grill", "Steyk və manqal"], ["world", "Something different", "Fərqli bir şey"], ["any", "Doesn't matter", "Fərqi yoxdur"]] },
+      { key: "mood", q: ["What kind of place?", "Necə yer olsun?"], opts: [["view", "With a great view", "Gözəl mənzərəli"], ["cozy", "Cosy and relaxed", "Rahat, sakit"], ["fancy", "Somewhere special", "Xüsusi bir yer"], ["lively", "Lively and fun", "Canlı, şən"], ["any", "Doesn't matter", "Fərqi yoxdur"]] },
+      { key: "time", q: ["When are you going?", "Nə vaxt gedirsən?"], opts: [["m", "Breakfast or lunch", "Səhər yeməyi və ya nahar"], ["e", "Dinner", "Şam yeməyi"], ["n", "Late at night", "Gecə"]] },
+      { key: "budget", q: ["What's your budget?", "Büdcən nə qədərdir?"], opts: [[1, "Cheap", "Ucuz"], [2, "Mid-range", "Orta"], [3, "Doesn't matter", "Fərqi yoxdur"]] }],
     hobby: window.QUIZ,
     explore: [
       { key: "kinds", multi: 3, q: ["What would you like to discover? (up to 3)", "Nəyi kəşf etmək istəyirsən? (3-ə qədər)"], opts: [["history", "History & culture", "Tarix və mədəniyyət"], ["nature", "Views & nature", "Mənzərə və təbiət"], ["food", "Local food & bazaars", "Yerli yeməklər və bazarlar"], ["gems", "Lesser-known spots", "Az bilinən yerlər"], ["thrill", "Fun & adrenaline", "Əyləncə və adrenalin"], ["arts", "Art & music", "İncəsənət və musiqi"]] },

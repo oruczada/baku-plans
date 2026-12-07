@@ -376,7 +376,7 @@
   }
 
   function intentGrid() {
-    const colors = { sights: ["#DDF1F0", "#0F7A80"], culture: ["#EAE4F7", "#6247AA"], fun: ["#FCE4EF", "#B0306A"], goout: ["#FFE6DC", "#C43A17"], people: ["#E5E9FB", "#3949AB"], hobby: ["#FFF1D2", "#A86A00"], explore: ["#DDF1F0", "#0F7A80"], habit: ["#E3F3DF", "#2F7D32"] };
+    const colors = { sights: ["#DDF1F0", "#0F7A80"], culture: ["#EAE4F7", "#6247AA"], fun: ["#FCE4EF", "#B0306A"], goout: ["#FFE6DC", "#C43A17"], people: ["#E5E9FB", "#3949AB"], hobby: ["#FFF1D2", "#A86A00"], explore: ["#DDF1F0", "#0F7A80"], habit: ["#E3F3DF", "#2F7D32"], eat: ["#FDEBD3", "#B5541B"] };
     return '<div class="intents">' + INTENTS.map((it, i) => '<button class="intent" data-act="start-intent" data-i="' + it.id + '"><span class="tile" style="background:' + colors[it.id][0] + ";color:" + colors[it.id][1] + '">' + icon(it.icon) + "</span>" +
       (i === 0 ? '<span class="txt"><b>' + esc(tx(it.name)) + '</b><span class="muted small">' + esc(tx(it.sub)) + "</span></span>" : "<b>" + esc(tx(it.name)) + "</b><span>" + esc(tx(it.sub)) + "</span>") + "</button>").join("") + "</div>";
   }
@@ -438,6 +438,10 @@
     gd: P_("Date night, sorted", "Görüş planın hazırdır", "A plan to impress, step by step.", "Təsir bağışlayacaq plan, addım-addım."),
     gf: P_("The squad's going out", "Dostlarla çıxırsınız", "Fun for the whole group, step by step.", "Bütün kompaniya üçün əyləncə, addım-addım."),
     gs: P_("Me-time, done right", "Özünə vaxt ayırmağın tam zamanıdır", "A relaxed plan just for you.", "Yalnız sənin üçün rahat plan."),
+    eAz: P_("A taste of Baku", "Bakının dadı", "Real Azerbaijani food, from təndir bread to dolma.", "Təndir çörəyindən dolmaya qədər əsl Azərbaycan mətbəxi."),
+    eIt: P_("Pasta time", "Makaron vaxtıdır", "The best Italian tables in town for you.", "Şəhərin sənə uyğun ən yaxşı italyan restoranları."),
+    eGrill: P_("A meat lover", "Ət həvəskarısan", "Steaks and grills worth the trip.", "Getməyə dəyən steyk və manqal yerləri."),
+    eWorld: P_("Up for something new", "Yeni dadlar axtarırsan", "Different cuisines, all in Baku.", "Fərqli mətbəxlər, hamısı Bakıda."),
     gk: P_("Family day out", "Ailəvi gəzinti", "Something everyone will enjoy.", "Hamının xoşuna gələcək plan.")
   };
   function personaKey(intent, a) {
@@ -460,6 +464,7 @@
     if (intent === "goout") return a.time === "n" ? "gNight" : "g" + (a.occ || "f");
     if (intent === "sights") return a.where === "gems" ? "gems" : a.where === "out" ? "sOut" : "sCity";
     if (intent === "culture") { const k = (a.kinds || [])[0]; return { m: "museum", h: "history", t: "theatre", g: "arts" }[k] || "history"; }
+    if (intent === "eat") return { az: "eAz", it: "eIt", grill: "eGrill", world: "eWorld" }[a.cuisine] || "food";
     if (intent === "fun") return a.when === "n" ? "funNight" : a.mood === "thrill" ? "xthrill" : "funDay";
     return "match";
   }
@@ -490,6 +495,22 @@
       return { p, s: hit.length * 3 + (p.kind.includes((c.kinds || [])[0]) ? 1.5 : 0) + (p.kind[0] === hit[0] ? 0.5 : 0) + (p.gem ? 0.3 : 0), why: hit.map((k) => tx(KIND_LABEL[k])) };
     }).filter((r) => r.s >= 3).sort((a, b) => b.s - a.s);
   }
+  // "Where to eat?": restaurants scored by cuisine, company, mood, time and budget
+  const CUISINE = { az: ["Azerbaijani", "Azərbaycan"], it: ["Italian", "İtalyan"], grill: ["Steak & grill", "Steyk və manqal"], world: ["International", "Beynəlxalq"] };
+  function rankEat(x) {
+    const out = PLACES.filter((p) => p.cat === "food" || (p.also || []).includes("food")).map((p) => {
+      let s = 0; const why = [];
+      if (x.cuisine && x.cuisine !== "any") { if (p.cuisine === x.cuisine) { s += 4; why.push(tx(CUISINE[p.cuisine])); } else s -= 3; } else if (p.cuisine) why.push(tx(CUISINE[p.cuisine]));
+      s += p.occ.includes(x.occ) ? 2 : -2;
+      s += p.time.includes(x.time) ? 2 : -3;
+      if (x.mood && x.mood !== "any") { if (p.vibes.includes(x.mood) || (x.mood === "fancy" && p.vibes.includes("romantic"))) { s += 3; why.push(tx(VIBES[x.mood])); } else s -= 1; }
+      if (p.budget > x.budget) s -= 5;
+      if (p.gem) s += 0.3;
+      return { p, s, why };
+    }).sort((a, b) => b.s - a.s);
+    const good = out.filter((r) => r.s > 0);
+    return good.length >= 3 ? good : out.slice(0, 3);
+  }
   // Sightseeing: ready routes in walking (city) or driving (out of town) order
   const ROUTES = {
     city: { s: ["qosha-qala", "old-city", "maiden-tower", "shirvanshah-palace"],
@@ -517,13 +538,14 @@
   }
   function vResults(intent) {
     const it = INTENTS.find((x) => x.id === intent);
-    const have = { hobby: S.profile, people: S.people, explore: S.explore, habit: S.habitPrefs, fun: S.fun, sights: S.sights, culture: S.culture }[intent];
+    const have = { hobby: S.profile, people: S.people, explore: S.explore, habit: S.habitPrefs, fun: S.fun, sights: S.sights, culture: S.culture, eat: S.eat }[intent];
     if (!it || !have) { go("#/foryou", true); return ""; }
     topbar(esc(tx(it.name)), { back: true });
     let h = personaBox(intent, have), items = "";
     if (intent === "hobby" || intent === "people") items = rankActivities(have, intent === "people").slice(0, 8).map(actItem).join("");
     if (intent === "explore") items = rankExplore(have).slice(0, 12).map((r) => placeItem(r.p, r.why)).join("");
     if (intent === "fun") items = rankFun(have).slice(0, 8).map(actItem).join("");
+    if (intent === "eat") items = rankEat(have).slice(0, 8).map((r) => placeItem(r.p, r.why)).join("");
     if (intent === "culture") items = rankCulture(have).slice(0, 14).map((r) => placeItem(r.p, r.why)).join("");
     if (intent === "sights") {
       const see = sightsPlaces(have), list = sightsRoute(have);
@@ -736,6 +758,7 @@
     if (quizIntent === "explore") S.explore = { kinds: A.kinds || [], occ: A.occ, budget: A.budget };
     if (quizIntent === "sights") S.sights = { where: A.where, time: A.time };
     if (quizIntent === "culture") S.culture = { kinds: A.kinds || [], occ: A.occ, budget: A.budget };
+    if (quizIntent === "eat") S.eat = { occ: A.occ, cuisine: A.cuisine, mood: A.mood, time: A.time, budget: A.budget };
     if (quizIntent === "fun") S.fun = { when: A.when, mood: A.mood, budget: A.budget };
     if (quizIntent === "habit") S.habitPrefs = { goal: A.goal, mins: A.mins, when: A.when, at: A.at, block: A.block };
     save(); go("#/results/" + quizIntent, true);

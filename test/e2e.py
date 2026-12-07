@@ -30,7 +30,7 @@ with sync_playwright() as p:
     page.click('[data-act="set-lang"][data-l="az"]'); assert "Dili seç" in page.inner_text("#view")
     page.click('[data-act="set-lang"][data-l="en"]')
     page.click('[data-act="begin"]'); page.wait_for_timeout(300); shot("02-start")
-    assert page.locator(".intent").count() == 7 and "What do you want to do?" in page.inner_text("#view")
+    assert page.locator(".intent").count() == 8 and "What do you want to do?" in page.inner_text("#view")
 
     # 1) Meet new people: night owl, talks & games, some energy, cheap
     page.click('[data-act="start-intent"][data-i="people"]'); shot("03-people-q1")
@@ -54,6 +54,13 @@ with sync_playwright() as p:
     answer(page, [["t", "m"], "f", 3]); shot("06b-culture-results")
     names = page.locator(".item h3").all_inner_texts(); print("Culture (theatres+museums):", names[:8])
     assert any("Opera" in n for n in names) and not any("Philharmonic" in n or "Mugham" in n for n in names)
+    page.click('.tabbar a[data-tab="foryou"]'); page.click('[data-act="start-intent"][data-i="eat"]')
+    answer(page, ["d", "it", "any", "e", 3]); shot("06c-eat-results")
+    names = page.locator(".item h3").all_inner_texts(); print("Eat (date, Italian, dinner):", names)
+    assert names and names[0] in ("Giardino", "Siena") and "Pasta time" in page.inner_text("#view")
+    page.click('.tabbar a[data-tab="foryou"]'); page.click('[data-act="start-intent"][data-i="eat"]')
+    answer(page, ["f", "az", "cozy", "m", 1]); names = page.locator(".item h3").all_inner_texts(); print("Eat (friends, Azerbaijani, cheap lunch):", names)
+    assert names and names[0] == "Sehrli Təndir"
 
     # 4) Habit
     page.click('.tabbar a[data-tab="foryou"]'); page.click('[data-act="start-intent"][data-i="habit"]')

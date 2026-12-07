@@ -61,6 +61,7 @@ with sync_playwright() as p:
     page.click('.tabbar a[data-tab="foryou"]'); page.click('[data-act="start-intent"][data-i="eat"]')
     answer(page, ["f", "az", "cozy", "m", 1]); names = page.locator(".item h3").all_inner_texts(); print("Eat (friends, Azerbaijani, cheap lunch):", names)
     assert names and names[0] == "Sehrli Təndir"
+    assert not any(n in names for n in ["Teleqüllə Restaurant", "Sky Grill", "Gate 25", "13 Restaurant", "Sumakh"]), names
 
     # 4) Habit
     page.click('.tabbar a[data-tab="foryou"]'); page.click('[data-act="start-intent"][data-i="habit"]')

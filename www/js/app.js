@@ -498,18 +498,17 @@
   // "Where to eat?": restaurants scored by cuisine, company, mood, time and budget
   const CUISINE = { az: ["Azerbaijani", "Azərbaycan"], it: ["Italian", "İtalyan"], grill: ["Steak & grill", "Steyk və manqal"], world: ["International", "Beynəlxalq"] };
   function rankEat(x) {
-    const out = PLACES.filter((p) => p.cat === "food" || (p.also || []).includes("food")).map((p) => {
+    const out = PLACES.filter((p) => (p.cat === "food" || (p.also || []).includes("food")) && p.budget <= x.budget).map((p) => {
       let s = 0; const why = [];
       if (x.cuisine && x.cuisine !== "any") { if (p.cuisine === x.cuisine) { s += 4; why.push(tx(CUISINE[p.cuisine])); } else s -= 3; } else if (p.cuisine) why.push(tx(CUISINE[p.cuisine]));
       s += p.occ.includes(x.occ) ? 2 : -2;
       s += p.time.includes(x.time) ? 2 : -3;
       if (x.mood && x.mood !== "any") { if (p.vibes.includes(x.mood) || (x.mood === "fancy" && p.vibes.includes("romantic"))) { s += 3; why.push(tx(VIBES[x.mood])); } else s -= 1; }
-      if (p.budget > x.budget) s -= 5;
       if (p.gem) s += 0.3;
       return { p, s, why };
     }).sort((a, b) => b.s - a.s);
     const good = out.filter((r) => r.s > 0);
-    return good.length >= 3 ? good : out.slice(0, 3);
+    return good.length >= 3 ? good : out;
   }
   // Sightseeing: ready routes in walking (city) or driving (out of town) order
   const ROUTES = {

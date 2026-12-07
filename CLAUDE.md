@@ -42,11 +42,14 @@ Copy an existing entry in `places.js`. The fields are:
 - `q`: the exact Google Maps search text
 - `gem`: optional, true for a less-known place
 - `kind`: optional, only for culture: m museum, h historic, t theatre, g gallery
+- `also`: optional extra categories, e.g. Baku Book Center is `cat: "cafe", also: ["culture", "shop"]`. The card shows all of them and the day plan uses them. `shop` (Shop) exists only as an extra category so far.
 - `out`: optional, 1 marks an outdoor place by hand. Views, walks, out-of-town trips and anything with the "outdoors" vibe already count as outdoor and are hidden by the "Indoor only" filter.
 - `ll`: exact location `[lat, lng]`; `cid`: the Google Maps id `"0x…:0x…"` (the `!1s` part of a Maps place URL). A place with branches has a list of each, in the same order. With `ll` the map, directions and "Nearest first" use the exact pin; with `cid` the "open in Maps" and share links open the exact listing.
 - `h`: opening hours from Google Maps. `"09:00-22:00"` for every day, or a list Monday..Sunday where `""` is closed and `"24h"` is open all day. Closing at or before opening means past midnight. Leave `h` out when Google has no hours or they look wrong; "Open now only" then keeps the place.
 
-Concerts never get `kind`. Concerts are not in Culture.
+Concerts never get `kind`. Concerts are not in Culture. Exception decided by the owner: the Church of the Saviour (organ-hall) is Culture (Historic); its text mentions the Sunday service and the concerts.
+
+Category review with the owner (7 Dec 2026): places 1–20 in `places.js` order are checked. Continue from #21, 10 at a time.
 
 ## Adding an activity
 

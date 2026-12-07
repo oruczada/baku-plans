@@ -48,15 +48,16 @@
   const VIBES = { romantic: ["Romantic", "Romantik"], cozy: ["Cosy", "Rahat"], view: ["Great view", "Mənzərəli"], lively: ["Lively", "Canlı"], quiet: ["Quiet", "Sakit"],
     active: ["Active", "Aktiv"], fancy: ["Fancy", "Dəbdəbəli"], culture: ["Culture", "Mədəni"], outdoors: ["Outdoors", "Açıq hava"], creative: ["Creative", "Yaradıcı"] };
   const CATS = { view: ["View", "Mənzərə"], walk: ["Walk", "Gəzinti"], culture: ["Culture", "Mədəniyyət"], music: ["Bars & music", "Bar və musiqi"], food: ["Restaurant", "Restoran"],
-    cafe: ["Café", "Kafe"], fun: ["Fun", "Əyləncə"], family: ["Family", "Ailəvi"], trip: ["Out of town", "Şəhərdən kənar"], active: ["Sport", "İdman"] };
+    cafe: ["Café", "Kafe"], fun: ["Fun", "Əyləncə"], family: ["Family", "Ailəvi"], trip: ["Out of town", "Şəhərdən kənar"], active: ["Sport", "İdman"], shop: ["Shop", "Mağaza"] };
   const CAT_STYLE = { view: ["#DDF1F0", "#0F7A80"], walk: ["#E3F3DF", "#2F7D32"], culture: ["#ECE6FA", "#6247AA"], music: ["#E5E9FB", "#3949AB"], food: ["#FFE6DC", "#C43A17"],
-    cafe: ["#F3E7DA", "#8A5A2B"], fun: ["#FCE4EF", "#B0306A"], family: ["#FFF1D2", "#A86A00"], trip: ["#DDEFF7", "#1C6E8C"], active: ["#E3F3DF", "#2F7D32"] };
+    cafe: ["#F3E7DA", "#8A5A2B"], fun: ["#FCE4EF", "#B0306A"], family: ["#FFF1D2", "#A86A00"], trip: ["#DDEFF7", "#1C6E8C"], active: ["#E3F3DF", "#2F7D32"], shop: ["#F7E6F1", "#9C2F72"] };
   const ICONS = {
     view: "M3 19l6-9 4 6 3-4 5 7z", walk: "M12 3l6 9h-4l4 6H6l4-6H6z M12 18v3",
     culture: "M3 10l9-6 9 6 M5 10v8 M9.5 10v8 M14.5 10v8 M19 10v8 M3 20h18", music: "M9 18V5l11-2v13 M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M17 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
     food: "M7 3v8 M4 3v5a3 3 0 0 0 6 0V3 M7 11v10 M17 3c-2 2-3 5-3 8h3v10", cafe: "M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z M17 10h2a2 2 0 0 1 0 4h-2 M8 3v2 M12 3v2",
     fun: "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z", family: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M8.5 14a4 4 0 0 0 7 0 M9 9.5h.01 M15 9.5h.01",
     trip: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M15.5 8.5l-2 5-5 2 2-5z", active: "M13 2L4 14h7l-1 8 9-12h-7z",
+    shop: "M5 8h14l-1.5 12h-11z M9 8V6a3 3 0 0 1 6 0v2",
     share: "M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M8.6 13.5l6.8 4 M15.4 6.5l-6.8 4",
     act: "M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z", heart: "M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z",
     pin: "M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z", back: "M15 18l-6-6 6-6",
@@ -107,6 +108,9 @@
   const directionsUrl = (q) => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q);
   const mapsUrl = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
   // Outdoor places are hidden by the "Indoor only" filter. Set out: 1 on a place to mark it outdoor by hand.
+  // A place has one main category (cat) and can have extra ones (also), e.g. a bookshop café: cat "cafe", also ["culture", "shop"]
+  const inCat = (p, list) => list.includes(p.cat) || (p.also || []).some((c) => list.includes(c));
+  const catLabel = (p) => [p.cat].concat(p.also || []).map((c) => tx(CATS[c])).join(" / ");
   const isOutdoor = (p) => !!p.out || ["view", "walk", "trip"].includes(p.cat) || p.vibes.includes("outdoors");
   // Share via the Android share sheet (WhatsApp, Telegram...); in a browser use Web Share, else copy the text.
   function shareText(title, text) {
@@ -291,8 +295,8 @@
     const g = S.go, pools = [["walk", "view", "culture", "fun", "trip", "active", "family"], ["food", "cafe"], ["view", "music", "walk", "cafe"]];
     const used = new Set(), steps = [];
     pools.forEach((cats, kind) => {
-      let pool = filterPlaces(g).filter((p) => cats.includes(p.cat) && !used.has(p.id));
-      if (!pool.length) pool = filterPlaces(g, 1).filter((p) => cats.includes(p.cat) && !used.has(p.id));
+      let pool = filterPlaces(g).filter((p) => inCat(p, cats) && !used.has(p.id));
+      if (!pool.length) pool = filterPlaces(g, 1).filter((p) => inCat(p, cats) && !used.has(p.id));
       if (!pool.length) return;
       const pick = shuffle(pool.slice(0, 5))[0]; used.add(pick.id); steps.push([kind, pick.id]);
     });
@@ -555,7 +559,7 @@
     if (!Array.isArray(why)) why = null;
     const st = CAT_STYLE[p.cat], saved = S.saved.p.includes(p.id);
     return '<div class="item" data-act="place" data-id="' + p.id + '" role="button" tabindex="0">' + placeTile(p) + '<div class="grow-1"><h3>' + esc(tx(p.name)) + '</h3><div class="meta">' +
-      esc(tx(CATS[p.cat])) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + seasonTag(p) + placeStatus(p) + '</div><div class="why">' + esc(tx(p.why)) + "</div>" +
+      esc(catLabel(p)) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + seasonTag(p) + placeStatus(p) + '</div><div class="why">' + esc(tx(p.why)) + "</div>" +
       ((why && why.length) || p.gem ? '<div class="chips">' + (p.gem ? '<span class="tag flame">' + t("gemTag") + "</span>" : "") + (why || []).slice(0, 2).map((w) => '<span class="tag sea">' + esc(w) + "</span>").join("") + "</div>" : "") + '</div><button class="heart' + (saved ? " on" : "") + '" data-act="save-p" data-id="' + p.id + '" aria-label="' + t("save") + '">' + icon("heart") + "</button></div>";
   }
   // Photos: bundled. Wikimedia Commons ones carry a credit; owner-sent ones have an empty author and show no caption. window.PHOTOS[id] = {a: author, l: licence, u: source page}
@@ -572,7 +576,7 @@
   function seasonTag(p) { return p.season ? ' · <b style="color:#C43A17">' + t(p.season === "summer" ? "summerOnly" : "winterOnly") + "</b>" : ""; }
   function placeSheet(p) {
     const st = CAT_STYLE[p.cat], saved = S.saved.p.includes(p.id);
-    openSheet(placePhoto(p) + '<div class="detail-head"><div class="tile" style="background:' + st[0] + ";color:" + st[1] + '">' + icon(p.cat) + "</div><div><h2>" + esc(tx(p.name)) + '</h2><div class="muted small" style="margin-top:3px">' + esc(tx(CATS[p.cat])) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + placeStatus(p, true) + "</div></div></div>" +
+    openSheet(placePhoto(p) + '<div class="detail-head"><div class="tile" style="background:' + st[0] + ";color:" + st[1] + '">' + icon(p.cat) + "</div><div><h2>" + esc(tx(p.name)) + '</h2><div class="muted small" style="margin-top:3px">' + esc(catLabel(p)) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + placeStatus(p, true) + "</div></div></div>" +
       '<p style="font-size:16.5px;line-height:1.5">' + esc(tx(p.why)) + '</p><div class="chips" style="margin-top:12px">' + p.occ.split("").map((o) => '<span class="tag flame">' + esc(tx(OCC[o])) + "</span>").join("") + p.vibes.map((v) => '<span class="tag">' + esc(tx(VIBES[v])) + "</span>").join("") + "</div>" +
       (MAPS_KEY ? '<div class="map-frame"><div class="loading">' + t(navigator.onLine === false ? "mapOffline" : "loadingMap") + '</div><iframe src="' + esc(embedUrl(placeQuery(p))) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="' + esc(tx(p.name)) + '"></iframe></div>' : "") +
       '<div class="actions"><a class="btn sea" href="' + (MAPS_KEY ? directionsUrl(placeQuery(p)) : placeLink(p)) + '">' + icon("pin") + (MAPS_KEY ? t("directions") : t("openMap")) + '</a><button class="btn ghost" data-act="save-p" data-id="' + p.id + '">' + icon("heart", saved ? ' style="fill:#F2542D;stroke:#F2542D"' : "") + (saved ? t("saved") : t("save")) + '</button><button class="btn ghost icon-only" data-act="share-p" data-id="' + p.id + '" aria-label="' + t("share") + '">' + icon("share") + "</button></div>" +

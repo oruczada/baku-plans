@@ -207,6 +207,9 @@ window.PLACES = [
   { id: "old-school", cuisine: "world", ll: [40.3740014,49.8367157], cid: "0x40307dba92a2438b:0x960a1c1b71706f75", h: "10:00-02:00", gem: 1, q: "Old School Cafe, Baku", cat: "food", area: ["City centre", "Mərkəz"], occ: "f", budget: 1, time: "e", vibes: ["lively", "cozy"],
     name: ["Old School Cafe", "Old School Cafe"],
     why: ["Soviet-retro decor and an affordable menu. Fun with a group of friends.", "Sovet dövrü dizaynı və sərfəli menyu. Dostlarla getmək üçün əyləncəli yer."] },
+  { id: "ozdad-lahmacun", cuisine: "world", ll: [40.396951,49.8795362], cid: "0x40307d3717c43891:0xc4edfd7ceadd5704", h: "09:00-03:00", q: "Özdad Lahmacun, Baku", cat: "food", area: ["Narimanov", "Nərimanov"], occ: "fs", budget: 1, time: "men", vibes: ["lively"],
+    name: ["Özdad Lahmacun", "Özdad Lahmacun"],
+    why: ["Cheap, filling lahmacun and pizza, about ₼1–10 per person. A casual spot to grab a bite with friends or on your own, open until 3 AM.", "Ucuz və doyumlu lahmacun və pizza, adambaşı təxminən 1–10 ₼. Dostlarla və ya tək tez qəlyanaltı üçün sadə yer, gecə saat 3-ə qədər açıqdır."] },
 
   { id: "restaurant-13", cuisine: "az", ll: [40.3544467,49.8081649], cid: "0x40307e7e9fcf174d:0xd40abce8520d3aeb", h: "11:00-23:00", q: "13 restaurant, Baku Media Center, Mikayil Mushfig St, Baku", cat: "food", area: ["Baku Media Center (Badamdar)", "Bakı Media Mərkəzi (Badamdar)"], occ: "dfk", budget: 3, time: "me", vibes: ["fancy", "romantic"],
     name: ["13 Restaurant", "13 Restoran"],

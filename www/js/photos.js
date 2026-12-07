@@ -1,4 +1,4 @@
-// Freely licensed photos from Wikimedia Commons (author, licence, source page)
+// Photos: freely licensed from Wikimedia Commons (author, licence, source page), or sent by the owner (empty credit fields)
 window.PHOTOS = {
  "boulevard": {
   "a": "Bro2123",
@@ -101,9 +101,9 @@ window.PHOTOS = {
   "u": "https://commons.wikimedia.org/wiki/File%3AFargana_Gasimli_Gobustan.jpg"
  },
  "ramana-castle": {
-  "a": "Röyal Babayev",
-  "l": "CC BY-SA 4.0",
-  "u": "https://commons.wikimedia.org/wiki/File%3ARamana_Castle.jpg"
+  "a": "",
+  "l": "",
+  "u": ""
  },
  "mardakan-castle": {
   "a": "Xayala Mammadli",
@@ -144,5 +144,45 @@ window.PHOTOS = {
   "a": "Urek Meniashvili",
   "l": "CC BY-SA 3.0",
   "u": "https://commons.wikimedia.org/wiki/File%3ASaint_Michael_Archangel_church_in_Baku_5.JPG"
+ },
+ "selfieland": {
+  "a": "",
+  "l": "",
+  "u": ""
+ },
+ "calipso-pub": {
+  "a": "",
+  "l": "",
+  "u": ""
+ },
+ "myrrhbearers-cathedral": {
+  "a": "",
+  "l": "",
+  "u": ""
+ },
+ "united-coffee": {
+  "a": "",
+  "l": "",
+  "u": ""
+ },
+ "gala-museum": {
+  "a": "",
+  "l": "",
+  "u": ""
+ },
+ "waste-to-art": {
+  "a": "",
+  "l": "",
+  "u": ""
+ },
+ "natural-history-museum": {
+  "a": "",
+  "l": "",
+  "u": ""
+ },
+ "restaurant-13": {
+  "a": "",
+  "l": "",
+  "u": ""
  }
 };

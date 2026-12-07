@@ -54,6 +54,15 @@ window.PLACES = [
   { id: "michael-church", gem: 1, kind: "h", q: "Church of Michael the Archangel, Baku", cat: "culture", area: ["City centre", "Mərkəz"], occ: "dfs", budget: 0, time: "m", vibes: ["quiet", "culture"],
     name: ["Archangel Michael Church", "Mixail Arxangel kilsəsi"],
     why: ["The oldest surviving church in Baku, a small Russian Orthodox church hidden behind tall buildings. Visitors are welcome to look at the icons quietly; dress modestly.", "Bakının qalan ən qədim kilsəsi, hündür binaların arxasında gizlənmiş kiçik pravoslav kilsəsi. Qonaqlar ikonalara sakitcə baxa bilər; geyimin təvazökar olsun."] },
+  { id: "myrrhbearers-cathedral", gem: 1, kind: "h", q: "Russian Orthodox Church, 205 Shamil Azizbayov St, Baku", cat: "culture", area: ["Near 28 May metro", "28 May metrosunun yanı"], occ: "dfs", budget: 0, time: "m", vibes: ["quiet", "culture"],
+    name: ["Russian Orthodox Cathedral (Holy Myrrhbearers)", "Rus pravoslav kilsəsi (Müqəddəs Mürdaşıyan Zənənlər)"],
+    why: ["Baku's main Russian Orthodox church, built in 1909 and restored in 2003. The walls and ceilings are covered in bright painted icons. Come in quietly outside services; dress modestly.", "Bakının əsas rus pravoslav kilsəsi: 1909-cu ildə tikilib, 2003-cü ildə bərpa olunub. Divarları və tavanı rəngarəng ikonalarla bəzədilib. Ayin vaxtından kənar sakitcə gəl; təvazökar geyin."] },
+  { id: "natural-history-museum", gem: 1, kind: "m", q: "Təbiət Tarixi Muzeyi, Lermontov St, Baku", cat: "culture", area: ["Badamdar", "Badamdar"], occ: "dsk", budget: 0, time: "m", vibes: ["quiet", "culture"],
+    name: ["Natural History Museum", "Təbiət Tarixi Muzeyi"],
+    why: ["An old-school museum named after Hasan bey Zardabi: cases of stuffed birds and animals, fossils and minerals, including ichthyosaur teeth over 120 million years old. Free; open on weekdays 9:00 to 17:00.", "Həsən bəy Zərdabi adına köhnə üslublu muzey: müqəvva quşlar və heyvanlar, fosillər və minerallar, o cümlədən 120 milyon ildən qədim ixtiozavr dişləri. Pulsuzdur; iş günləri 9:00-dan 17:00-a qədər açıqdır."] },
+  { id: "waste-to-art", gem: 1, kind: "g", q: "From Waste to Art Museum, Sulh St, Gala, Baku", cat: "culture", area: ["Gala, Absheron", "Qala, Abşeron"], occ: "dfsk", budget: 1, time: "m", vibes: ["creative", "culture"],
+    name: ["From Waste to Art Museum", "\"Tullantıdan sənətə\" muzeyi"],
+    why: ["About 180 artworks made from rubbish: car parts, cans, bottles and scrap metal. It's inside the Gala reserve, so see both on one trip.", "Tullantıdan düzəldilmiş 180-ə yaxın sənət əsəri: maşın hissələri, qutular, butulkalar və dəmir qırıntıları. Qala qoruğunun içindədir, ikisini bir səfərdə gör."] },
   { id: "baku-book-center", q: "Baku Book Center, 5 Uzeyir Hajibeyli St, Baku", cat: "cafe", area: ["City centre (Khagani garden)", "Mərkəz (Xaqani bağı)"], occ: "dfs", budget: 0, time: "me", vibes: ["quiet", "cozy", "culture"],
     name: ["Baku Book Center", "Bakı Kitab Mərkəzi"],
     why: ["A beautiful two-storey bookshop where you can sit and read for free, with a café inside. Open every day until 22:00, and it hosts book launches and talks.", "İki mərtəbəli gözəl kitab mərkəzi: oturub pulsuz oxuya bilərsən, içində kafe də var. Hər gün 22:00-a qədər açıqdır, kitab təqdimatları və görüşlər olur."] },
@@ -148,7 +157,7 @@ window.PLACES = [
   { id: "secrets-pub", q: "Secrets Pub, Baku", cat: "music", area: ["City centre", "Mərkəz"], occ: "f", budget: 1, time: "n", vibes: ["cozy", "lively"],
     name: ["Secrets Pub", "Secrets Pub"],
     why: ["A cosy pub in an old building with stone walls and arches. Fair prices and local draft beer; open until 3 am at weekends.", "Daş divarlı, tağlı köhnə binada rahat pab. Münasib qiymətlər və yerli çəkmə pivə; həftəsonları gecə saat 3-ə qədər açıqdır."] },
-  { id: "calipso-pub", q: "Calipso Pub, Mahammad Nakhchivani St, Yasamal, Baku", cat: "music", area: ["Yasamal (6th parallel)", "Yasamal (6-cı paralel)"], occ: "f", budget: 1, time: "n", vibes: ["cozy", "lively"],
+  { id: "calipso-pub", q: "Pub Calipso, Yasamal, Baku", cat: "music", area: ["Yasamal (6th parallel)", "Yasamal (6-cı paralel)"], occ: "f", budget: 1, time: "n", vibes: ["cozy", "lively"],
     name: ["Calipso Pub", "Calipso Pub"],
     why: ["A friendly neighbourhood pub with fresh beer, good food at fair prices and a summer terrace. Open every day 12:00 to 02:00.", "Təzə pivəsi, münasib qiymətə dadlı yeməkləri və yay terrası olan səmimi məhəllə pabı. Hər gün 12:00-dan 02:00-a qədər."] },
   { id: "etud", gem: 1, q: "ETUD Baku live music bar", cat: "music", area: ["City centre", "Mərkəz"], occ: "df", budget: 2, time: "n", vibes: ["cozy", "lively"],
@@ -199,6 +208,10 @@ window.PLACES = [
     name: ["Old School Cafe", "Old School Cafe"],
     why: ["Soviet-retro decor and an affordable menu. Fun with a group of friends.", "Sovet dövrü dizaynı və sərfəli menyu. Dostlarla getmək üçün əyləncəli yer."] },
 
+  { id: "restaurant-13", q: "13 restaurant, Baku Media Center, Mikayil Mushfig St, Baku", cat: "food", area: ["Baku Media Center (Badamdar)", "Bakı Media Mərkəzi (Badamdar)"], occ: "dfk", budget: 3, time: "me", vibes: ["fancy", "romantic"],
+    name: ["13 Restaurant", "13 Restoran"],
+    why: ["Azerbaijani food inside Baku Media Center, a red-brick hall with a glass roof, iron bridges and art all around. About ₼20–80 per person; open 11:00 to 23:00.", "Bakı Media Mərkəzində Azərbaycan mətbəxi: şüşə damlı, dəmir körpülü, hər yanı sənət əsərləri olan qırmızı kərpic zal. Adambaşı təxminən 20–80 ₼; 11:00-dan 23:00-a qədər açıqdır."] },
+
   // ---------- Cafés ----------
   { id: "chay-bagi-145", gem: 1, q: "Çay Bağı 145, Baku", cat: "cafe", area: ["Old City", "İçərişəhər"], occ: "dfsk", budget: 1, time: "me", vibes: ["cozy", "culture", "quiet"],
     name: ["Chay Bagi 145", "Çay Bağı 145"],
@@ -215,7 +228,7 @@ window.PLACES = [
   { id: "baku-roasting", q: "Baku Roasting Company, Baku", cat: "cafe", area: ["Old City", "İçərişəhər"], occ: "ds", budget: 1, time: "m", vibes: ["cozy", "quiet"],
     name: ["Baku Roasting Company", "Baku Roasting Company"],
     why: ["Proper specialty coffee. Good for a slow morning on your own.", "Əsl keyfiyyətli (specialty) qəhvə. Tək, sakit səhər üçün yaxşı yerdir."] },
-  { id: "united-coffee", q: "United Coffee Beans, Baku", cat: "cafe", area: ["City centre", "Mərkəz"], occ: "s", budget: 1, time: "m", vibes: ["quiet"],
+  { id: "united-coffee", q: "United Coffee Beans, 2nd Yashil Ada St, Baku", cat: "cafe", area: ["Khatai (Yashil Ada)", "Xətai (Yaşıl Ada)"], occ: "s", budget: 1, time: "m", vibes: ["quiet"],
     name: ["United Coffee Beans", "United Coffee Beans"],
     why: ["Good coffee, Wi-Fi and a calm vibe. A favourite for working or studying.", "Yaxşı qəhvə, Wi-Fi və sakit mühit. İşləmək və dərs oxumaq üçün sevilən yerdir."] },
   { id: "gilli", gem: 1, q: "Gilli coffee pottery, Baku", cat: "cafe", area: ["City centre", "Mərkəz"], occ: "dfs", budget: 2, time: "me", vibes: ["creative", "cozy"],
@@ -287,6 +300,10 @@ window.PLACES = [
     name: ["Port Baku ice rink (winter)", "Port Baku buz meydançası (qış)"],
     why: ["A stylish seasonal rink and one of the most popular winter plans in Baku.", "Qışda açılan dəbli buz meydançası. Bakıda qışın ən sevilən planlarından biri."] },
 
+  { id: "selfieland", q: "Selfieland Museum, 77B Mahammad Khiyabani St, Baku", cat: "fun", area: ["Yasamal", "Yasamal"], occ: "dfsk", budget: 1, time: "me", vibes: ["creative", "lively"],
+    name: ["Selfieland (selfie museum)", "Selfieland (selfi muzeyi)"],
+    why: ["Themed rooms and props made for photos. A fun one-time visit with friends or a date. Open from 12:00 to 20:00.", "Şəkil çəkmək üçün qurulmuş tematik otaqlar və rekvizitlər. Dostlarla və ya sevgilinlə bir dəfəlik əyləncəli gəzinti. 12:00-dan 20:00-a qədər açıqdır."] },
+
   // ---------- Sports venues ----------
   { id: "tennis-academy", q: "Baku Tennis Academy", cat: "active", area: ["8th Micro-District", "8-ci mikrorayon"], occ: "dfs", budget: 2, time: "me", vibes: ["active"],
     name: ["Baku Tennis Academy", "Bakı Tennis Akademiyası"],
@@ -348,7 +365,7 @@ window.PLACES = [
     why: ["Kids' play centres and giant indoor slides. A lifesaver on windy days.", "Uşaq əyləncə mərkəzləri və nəhəng sürüşmələr. Küləkli günlərdə əsl xilaskar."] },
   { id: "gala-museum", gem: 1, kind: "mh", q: "Gala State Historical Ethnographic Reserve, Absheron", cat: "family", area: ["Gala, Absheron", "Qala, Abşeron"], occ: "dsk", budget: 1, time: "m", vibes: ["culture", "outdoors", "quiet"],
     name: ["Gala open-air museum", "Qala açıq səma altında muzeyi"],
-    why: ["Step into old Absheron village life: traditional houses, a blacksmith and a potter's workshop.", "Köhnə Abşeron kənd həyatına səyahət: ənənəvi evlər, dəmirçi və dulusçu emalatxanası."] },
+    why: ["Part museum, part castle: step into old Absheron village life with traditional houses, a blacksmith and a potter's workshop, inside old stone walls and towers.", "Həm muzey, həm qala: qədim daş divarlar və qüllələr arasında köhnə Abşeron kənd həyatı, ənənəvi evlər, dəmirçi və dulusçu emalatxanası."] },
 
   // ---------- Out of town ----------
   { id: "yanar-dag", q: "Yanar Dag, Absheron", cat: "trip", area: ["Absheron", "Abşeron"], occ: "dfsk", budget: 2, time: "e", vibes: ["romantic", "outdoors", "culture"],

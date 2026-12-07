@@ -487,7 +487,7 @@
       esc(tx(CATS[p.cat])) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + seasonTag(p) + '</div><div class="why">' + esc(tx(p.why)) + "</div>" +
       ((why && why.length) || p.gem ? '<div class="chips">' + (p.gem ? '<span class="tag flame">' + t("gemTag") + "</span>" : "") + (why || []).slice(0, 2).map((w) => '<span class="tag sea">' + esc(w) + "</span>").join("") + "</div>" : "") + '</div><button class="heart' + (saved ? " on" : "") + '" data-act="save-p" data-id="' + p.id + '" aria-label="' + t("save") + '">' + icon("heart") + "</button></div>";
   }
-  // Photos: bundled, freely licensed (Wikimedia Commons). window.PHOTOS[id] = {a: author, l: licence, u: source page}
+  // Photos: bundled. Wikimedia Commons ones carry a credit; owner-sent ones have an empty author and show no caption. window.PHOTOS[id] = {a: author, l: licence, u: source page}
   const PH = window.PHOTOS || {};
   function placeTile(p) {
     const st = CAT_STYLE[p.cat];
@@ -496,7 +496,7 @@
   }
   function placePhoto(p) {
     const x = PH[p.id]; if (!x) return "";
-    return '<figure class="ph-hero"><img src="img/places/' + p.id + '.jpg" alt="' + esc(tx(p.name)) + '"><figcaption>' + t("photo") + ": " + esc(x.a) + " · " + '<a href="' + esc(x.u) + '">' + esc(x.l) + "</a></figcaption></figure>";
+    return '<figure class="ph-hero"><img src="img/places/' + p.id + '.jpg" alt="' + esc(tx(p.name)) + '">' + (x.a ? "<figcaption>" + t("photo") + ": " + esc(x.a) + " · " + '<a href="' + esc(x.u) + '">' + esc(x.l) + "</a></figcaption>" : "") + "</figure>";
   }
   function seasonTag(p) { return p.season ? ' · <b style="color:#C43A17">' + t(p.season === "summer" ? "summerOnly" : "winterOnly") + "</b>" : ""; }
   function placeSheet(p) {

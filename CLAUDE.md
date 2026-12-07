@@ -24,7 +24,7 @@ Everything is in `www/` (vanilla JS, no build step):
 - `js/places.js`: `window.PLACES`, all places.
 - `js/content.js`: `ACTIVITIES`, `HABITS`, `HOBBIES`, `INTENTS`, and `QUIZZES` (the questions for each start option).
 - `js/app.js`: ranking, routes (`#/foryou`, `#/goout`, `#/grow`, `#/saved`, `#/act/<id>`, `#/quiz/<intent>`, `#/results/<intent>`), the `T` strings [EN, AZ], personas, and tips.
-- `js/photos.js`: `window.PHOTOS[id] = {a: author, l: licence, u: source url}`.
+- `js/photos.js`: `window.PHOTOS[id] = {a: author, l: licence, u: source url}`. Photos the owner sends get empty fields (no caption shown).
 - `img/places/<id>.jpg` (800 px wide) and `<id>-s.jpg` (144 px square).
 - `js/config.js`: stays empty in git. CI fills the Maps key from the `MAPS_EMBED_KEY` secret. **Never commit keys.** `signing/` is gitignored.
 
@@ -75,9 +75,7 @@ Other scripts:
 
 ## Still open
 
-- About 80 places have no photo. The owner can send photos.
-- Selfie Museum: needs a Maps link from the owner. It isn't added yet.
-- Calipso Pub: an exact Maps pin would help.
+- 87 of 124 places have no photo. The owner can send photos.
 - For Play Store release:
   - the owner's email for the privacy policy
   - signing secrets in GitHub

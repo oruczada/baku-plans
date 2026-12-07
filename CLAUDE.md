@@ -83,7 +83,7 @@ Other scripts:
 - 87 of 126 places have no photo. The owner can send photos.
 - **Before production (not the closed test):** these photos came from Google Maps listings and must be replaced with the owner's own or removed: selfieland, calipso-pub, myrrhbearers-cathedral, united-coffee, ramana-castle (restore the Wikimedia one by Röyal Babayev from git history), gala-museum, waste-to-art, natural-history-museum, restaurant-13, alp-climbing, coffeebear.
 - For Play Store release:
-  - signing secrets in GitHub
+  - Signing: upload key made 7 Dec 2026 (alias `needek-upload`); the owner keeps `needek-upload-key.jks` + `SIGNING-KEY-SECRETS.txt`; the 4 secrets are in GitHub. Each push also builds the signed `needek-play-store-aab` artifact.
   - Play Console setup
   - Privacy policy is live: https://oruczada.github.io/baku-plans/privacy-policy.html (GitHub Pages from main /docs)
 

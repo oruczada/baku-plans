@@ -10,7 +10,7 @@ The project is already on GitHub (oruczada/baku-plans), and every change builds 
 Open `www/js/places.js` (or ask Claude). It's a **draft** made from web research. Remove places that have closed or aren't good, and add your favourites. Your local knowledge is what makes the app worth using.
 
 ## 3. Add the signing key to GitHub (for the Play Store version)
-Open `SIGNING-KEY-SECRETS.txt` (sent separately; never put it in the repository) and add the 4 secrets in **Settings → Secrets and variables → Actions**. Run the workflow again and download **needek-play-store-aab**. That's the file you upload to Google Play.
+Done on 7 December 2026: the upload key `needek-upload-key.jks` and `SIGNING-KEY-SECRETS.txt` were made then and sent to the owner (never put them in the repository). The 4 secrets were taken from that file and add the 4 secrets in **Settings → Secrets and variables → Actions**. Run the workflow again and download **needek-play-store-aab**. That's the file you upload to Google Play.
 
 ## 3b. Turn on the in-app map (free Google key)
 1. Go to console.cloud.google.com and create a project (e.g. "Ne Edek").

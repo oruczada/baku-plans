@@ -18,7 +18,7 @@ window.ACTIVITIES = [
     name: ["Try climbing", "Qayaya dırmanmağı sına"],
     desc: ["A full-body workout that feels like solving puzzles with your hands.", "Bütün bədəni işlədən idman: hər marşrut əllərinlə həll etdiyin bir tapmaca kimidir."],
     tip: ["Start with a guided outing: local guides bring the helmet, harness and shoes and take beginners to easy spots near Baku.", "Bələdçi ilə başla: dəbilqəni, kəməri və ayaqqabını onlar verir, yeni başlayanları Bakının yaxınlığında asan yerlərə aparırlar."] },
-  { id: "escape-rooms", grp: "d", club: 0, talk: 0, soc: 0, when: "en", s: "m", e: 1, o: "i", c: 2, t: 1, i: ["compete", "social"], g: ["fun", "friends"], q: "escape room Baku", p: ["questomania", "phantom-quests", "portal-games"],
+  { id: "escape-rooms", grp: "d", club: 0, talk: 0, soc: 0, when: "en", s: "m", e: 1, o: "i", c: 2, t: 1, i: ["compete", "social"], g: ["fun", "friends"], q: "escape room Baku", p: ["phantom-quests", "portal-games"],
     name: ["Do an escape room", "Kvest otağına get"],
     desc: ["60 minutes of puzzles with friends or a date. Bonds any group instantly.", "Dostlarla və ya sevgilinlə 60 dəqiqəlik tapmaca. İstənilən kompaniyanı dərhal yaxınlaşdırır."],
     tip: ["Book for 2–5 people. If you want it in English, ask when booking: some rooms are AZ/RU only.", "2–5 nəfər üçün yer sifariş et. İngiliscə lazımdırsa, əvvəlcədən soruş: bəzi otaqlar yalnız AZ/RU dilindədir."] },

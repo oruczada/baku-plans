@@ -139,7 +139,7 @@ window.PLACES = [
     why: ["The place locals go for the best nuts, jams, honey, saffron and fresh produce from the regions.", "Rayonlardan gələn təzə meyvə-tərəvəz, qoz-fındıq, mürəbbə, bal və zəfəran üçün bakılıların getdiyi yer."] },
 
   // ---------- Live music & nights ----------
-  { id: "jazz-center", ll: [40.3671285,49.8362989], cid: "0x40307d520f5ab2d9:0x5c100b634d2a6e31", q: "JazzBaku, Baku", cat: "music", area: ["City centre", "Mərkəz"], occ: "dfs", budget: 2, time: "n", vibes: ["romantic", "cozy", "lively"],
+  { id: "jazz-center", ll: [40.3671285,49.8362989], cid: "0x40307d520f5ab2d9:0x5c100b634d2a6e31", h: ["11:00-01:00", "11:00-01:00", "11:00-01:00", "11:00-01:00", "11:00-01:00", "10:00-01:00", "10:00-01:00"], q: "JazzBaku, Baku", cat: "music", area: ["City centre", "Mərkəz"], occ: "dfs", budget: 2, time: "n", vibes: ["romantic", "cozy", "lively"],
     name: ["JazzBaku", "JazzBaku"],
     why: ["Live jazz most evenings. Baku has a long jazz history, so this one is a must.", "Demək olar ki, hər axşam canlı caz. Bakının caz tarixi zəngindir, mütləq bir dəfə get."] },
   { id: "dine-bar-19", q: "Bar19, Fairmont Baku Flame Towers, 1A Mehdi Huseyn St", cat: "music", area: ["Flame Towers, 19th floor", "Alov Qüllələri, 19-cu mərtəbə"], occ: "df", budget: 3, time: "en", vibes: ["view", "fancy", "romantic"],
@@ -237,7 +237,7 @@ window.PLACES = [
   { id: "gilli", ll: [40.3704176,49.8339575], cid: "0x40307dae98269fe9:0x19e3f691d0648abd", h: "08:30-23:00", gem: 1, q: "Gilli coffee pottery, Baku", cat: "cafe", area: ["City centre", "Mərkəz"], occ: "dfs", budget: 2, time: "me", vibes: ["creative", "cozy"],
     name: ["Gilli (coffee & pottery)", "Gilli (qəhvə və dulusçuluq)"],
     why: ["A coffee shop with a pottery studio: shape or paint clay together. A great date idea.", "İçində dulusçuluq studiyası olan qəhvəxana: birlikdə gildən nəsə düzəldin, ya da rəngləyin. Görüş üçün əla ideya."] },
-  { id: "le-cafe", ll: [40.3669376,49.8378101], cid: "0x40307db5b6879cf3:0xa4880122615ba44a", q: "Le Cafe, Baku", cat: "cafe", area: ["City centre", "Mərkəz"], occ: "f", budget: 1, time: "e", vibes: ["cozy", "lively"],
+  { id: "le-cafe", ll: [40.3669376,49.8378101], cid: "0x40307db5b6879cf3:0xa4880122615ba44a", h: "09:00-03:00", q: "Le Cafe, Baku", cat: "cafe", area: ["City centre", "Mərkəz"], occ: "f", budget: 1, time: "e", vibes: ["cozy", "lively"],
     name: ["Le Cafe (board games)", "Le Cafe (stolüstü oyunlar)"],
     why: ["A pile of board games and good desserts. Popular with students.", "Çoxlu stolüstü oyun və dadlı desertlər. Tələbələrin sevimli yeri."] },
   { id: "ezraider", q: "Ezraider, Yanar Dag, Baku", cat: "fun", area: ["Yanar Dag", "Yanar Dağ"], occ: "fs", budget: 2, time: "m", vibes: ["active"],
@@ -254,9 +254,6 @@ window.PLACES = [
     why: ["You pay for time, not food: games, tea and hanging out with friends.", "Burada yeməyə yox, vaxta pul verirsən: oyunlar, çay və dostlarla söhbət."] },
 
   // ---------- Fun & action ----------
-  { id: "questomania", ll: [40.3998419,49.8679459], cid: "0x40307d4673c3b125:0x4d15d4db4c906230", q: "Questomania, Baku", cat: "fun", area: ["Narimanov", "Nərimanov"], occ: "df", budget: 2, time: "e", vibes: ["lively", "active"],
-    name: ["Questomania (escape rooms)", "Questomania (kvest otaqları)"],
-    why: ["One of Baku's first and biggest escape room venues. Solve puzzles against the clock.", "Bakının ilk və ən böyük kvest məkanlarından biri. Vaxt bitməmiş tapmacaları həll et."] },
   { id: "phantom-quests", q: "Phantom Quests, 74 Hasan bey Zardabi St, Baku", cat: "fun", area: ["City centre", "Mərkəz"], occ: "df", budget: 2, time: "e", vibes: ["lively", "active"],
     name: ["Phantom Quests", "Phantom Quests"],
     why: ["Escape rooms for 2–5 players, some available in English.", "2–5 nəfərlik kvest otaqları, bəziləri ingiliscə də var."] },
@@ -290,7 +287,7 @@ window.PLACES = [
   { id: "sports-cafe", q: "Sports Cafe, Park Bulvar Mall, Baku", cat: "fun", area: ["Park Bulvar Mall", "Park Bulvar"], occ: "fk", budget: 2, time: "en", vibes: ["lively", "active"],
     name: ["Sports Cafe (Park Bulvar)", "Sports Cafe (Park Bulvar)"],
     why: ["An entertainment hub with games and activities inside the mall on the Boulevard.", "Bulvardakı ticarət mərkəzində oyunlar və əyləncələrlə dolu məkan."] },
-  { id: "bowling", ll: [40.3853725,49.8686153], cid: "0x40307d198d202b99:0x7adcdc107bbbe3f9", q: "Baku Entertainment Center, Baku", cat: "fun", area: ["Khatai", "Xətai"], occ: "fk", budget: 2, time: "en", vibes: ["lively", "active"],
+  { id: "bowling", ll: [40.3853725,49.8686153], cid: "0x40307d198d202b99:0x7adcdc107bbbe3f9", h: "11:00-00:30", q: "Baku Entertainment Center, Baku", cat: "fun", area: ["Khatai", "Xətai"], occ: "fk", budget: 2, time: "en", vibes: ["lively", "active"],
     name: ["Baku Entertainment Center (bowling)", "Baku Entertainment Center (boulinq)"],
     why: ["Bowling and more under one roof. An easy plan for a group.", "Boulinq və başqa əyləncələr bir yerdə. Kompaniya üçün asan plan."] },
   { id: "old-city-workshop", q: "Kiçik Qala küçəsi 8, Icherisheher, Baku", cat: "fun", area: ["Old City", "İçərişəhər"], occ: "dsk", budget: 2, time: "m", vibes: ["creative", "culture"],

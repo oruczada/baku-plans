@@ -78,6 +78,9 @@ with sync_playwright() as p:
     assert "Seaside Boulevard" not in page.inner_text("#view") and "Gobustan" not in page.inner_text("#view")
     if page.query_selector('[data-act="share-plan"]'): page.click('[data-act="share-plan"]')
     page.click('[data-act="go-indoor"][data-v="0"]'); assert st()["go"]["indoor"] is False
+    page.click('[data-act="go-open"]'); assert st()["go"]["openNow"] is True
+    page.click('[data-act="go-open"]'); assert st()["go"]["openNow"] is False
+    page.click('[data-act="near"]'); page.wait_for_timeout(300)
     page.click('.tabbar a[data-tab="grow"]'); page.click('[data-act="grow-tab"][data-v="tracker"]'); page.click('[data-act="toggle-habit"][data-i="0"]')
     assert "1 🔥" in page.inner_text(".habit >> nth=0")
     page.reload(); page.wait_for_timeout(300); assert st()["lang"] == "az"

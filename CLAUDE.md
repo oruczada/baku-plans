@@ -43,6 +43,8 @@ Copy an existing entry in `places.js`. The fields are:
 - `gem`: optional, true for a less-known place
 - `kind`: optional, only for culture: m museum, h historic, t theatre, g gallery
 - `out`: optional, 1 marks an outdoor place by hand. Views, walks, out-of-town trips and anything with the "outdoors" vibe already count as outdoor and are hidden by the "Indoor only" filter.
+- `ll`: exact location `[lat, lng]`; `cid`: the Google Maps id `"0x…:0x…"` (the `!1s` part of a Maps place URL). A place with branches has a list of each, in the same order. With `ll` the map, directions and "Nearest first" use the exact pin; with `cid` the "open in Maps" and share links open the exact listing.
+- `h`: opening hours from Google Maps. `"09:00-22:00"` for every day, or a list Monday..Sunday where `""` is closed and `"24h"` is open all day. Closing at or before opening means past midnight. Leave `h` out when Google has no hours or they look wrong; "Open now only" then keeps the place.
 
 Concerts never get `kind`. Concerts are not in Culture.
 
@@ -76,7 +78,9 @@ Other scripts:
 
 ## Still open
 
-- 87 of 125 places have no photo. The owner can send photos.
+- Exact location and hours: 28 of 126 places done (the ones with `ll`). The rest: look them up in batches of about 30 in the built-in browser (Maps place page → `!1s` id, `!3d`/`!4d` coordinates; click "See more hours" and read the weekday aria-labels). Ask the owner for a Maps link only for chains or vague names.
+
+- 87 of 126 places have no photo. The owner can send photos.
 - For Play Store release:
   - the owner's email for the privacy policy
   - signing secrets in GitHub

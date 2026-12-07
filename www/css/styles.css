@@ -212,3 +212,7 @@ ol.plan-steps li + li { margin-top: 6px; }
   body { background: #F1E8DB; }
   #app { background: var(--bg); }
 }
+
+.open-now { color: #2F7D32; font-weight: 750; }
+.closed-now { color: #C43A17; font-weight: 750; }
+.chip svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; vertical-align: -2px; margin-right: 4px; }

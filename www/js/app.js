@@ -32,6 +32,8 @@
     soloOk: ["Great solo", "Tək də olar"], smallOk: ["Good for 1–2 people", "1–2 nəfərlə ideal"], groupOk: ["Great in a group", "Kompaniya ilə əla"],
     outdoors: ["Outdoors", "Açıq hava"], indoors: ["Indoors", "Qapalı yer"], lowCost: ["Low cost", "Ucuz"],
     directions: ["Directions", "Marşrut"], share: ["Share", "Paylaş"], copied: ["Copied. Paste it in a chat", "Kopyalandı. Söhbətə yapışdır"], sharePlanHead: ["My plan for today", "Bu günkü planım"], sharedVia: ["From the Nə Edək? app", "Nə Edək? tətbiqindən"],
+    rightNow: ["Right now", "Hal-hazırda"], openOnly: ["Open now only", "Yalnız açıq olanlar"], nearFirst: ["Nearest first", "Ən yaxın əvvəl"], locating: ["Finding your location…", "Yerin müəyyənləşdirilir…"], noLocation: ["Couldn't get your location. Turn on location and try again.", "Yerini tapmaq olmadı. Məkanı (location) aç və yenidən yoxla."],
+    openNow: ["Open now", "İndi açıqdır"], closedNow: ["Closed now", "İndi bağlıdır"], untilT: ["until {t}", "{t}-dək"], opensT: ["opens {d}{t}", "açılır: {d}{t}"], allDay: ["24 hours", "24 saat"], tomorrow: ["tomorrow ", "sabah "],
     weather: ["Weather", "Hava"], anyWeather: ["Any weather", "İstənilən hava"], indoorOnly: ["Indoor only (wind or rain)", "Yalnız qapalı (külək və ya yağış)"], photo: ["Photo", "Foto"], routeOnMap: ["Open the whole route in Maps", "Bütün marşrutu xəritədə aç"], thrillTag: ["Adrenaline", "Adrenalin"], chillTag: ["Calm and easy", "Sakit və rahat"], createTag: ["Creative", "Yaradıcı"], tipTitle: ["Tip for you", "Sənə məsləhət"], shyOk: ["Easy to join if you're shy", "Utancaqlar üçün də rahat"],
     sameFaces: ["Same faces every week", "Hər həftə eyni simalar"], noCommit: ["No commitment", "Öhdəliksiz"], whatToDo: ["What do you want to do?", "Nə etmək istəyirsən?"], letsGo: ["Let's start", "Başlayaq"],
     hobbyPicks: ["Hobbies for you", "Sənə uyğun hobbilər"], peoplePicks: ["To meet new people", "Yeni tanışlıqlar üçün"], answerAgain: ["Answer again", "Yenidən cavabla"],
@@ -113,14 +115,49 @@
     const done = () => toast(t("copied"));
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {}); else done();
   }
-  const placeShareLine = (p) => tx(p.name) + " (" + tx(p.area) + ")\n" + mapsUrl(placeQuery(p));
+  const placeShareLine = (p) => tx(p.name) + " (" + tx(p.area) + ")\n" + placeLink(p);
   function sharePlace(p) { shareText(tx(p.name), placeShareLine(p) + "\n\n" + tx(p.why) + "\n\n" + t("sharedVia")); }
   function sharePlan() {
     if (!currentPlan || !currentPlan.length) return;
     const labels = [t("stepStart"), t("stepEat"), t("stepEnd")];
     shareText(t("sharePlanHead"), t("sharePlanHead") + ":\n\n" + currentPlan.map(([kind, id], i) => (i + 1) + ". " + labels[kind] + ": " + placeShareLine(getPlace(id))).join("\n\n") + "\n\n" + t("sharedVia"));
   }
-  const placeQuery = (p) => p.q || p.name[0].replace(/\s*\(.*\)$/, "") + ", Baku";
+  // Exact location: ll = [lat, lng] and cid = Google Maps id "0x..:0x..". A place with branches has lists of both.
+  let HERE = null, NEAR = false; // the phone's location: kept in memory only, never saved or sent
+  const pts = (p) => (!p.ll ? [] : Array.isArray(p.ll[0]) ? p.ll : [p.ll]);
+  const cids = (p) => (!p.cid ? [] : Array.isArray(p.cid) ? p.cid : [p.cid]);
+  function km(a, b) { const r = Math.PI / 180, x = Math.sin(((b[0] - a[0]) * r) / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(((b[1] - a[1]) * r) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); }
+  function nearest(p) { const l = pts(p); if (!l.length) return -1; if (!HERE) return 0; let bi = 0; l.forEach((q, i) => { if (km(HERE, q) < km(HERE, l[bi])) bi = i; }); return bi; }
+  const distKm = (p) => { const i = nearest(p); return HERE && i >= 0 ? km(HERE, pts(p)[i]) : null; };
+  const fmtKm = (d) => (d < 1 ? Math.max(50, Math.round(d * 20) * 50) + " m" : (d < 10 ? d.toFixed(1) : Math.round(d)) + " km");
+  const placeQuery = (p) => { const i = nearest(p); return i >= 0 ? pts(p)[i].join(",") : p.q || p.name[0].replace(/\s*\(.*\)$/, "") + ", Baku"; };
+  const placeLink = (p) => { const c = cids(p)[Math.max(0, nearest(p))]; try { if (c) return "https://maps.google.com/?cid=" + BigInt(c.split(":")[1]).toString(); } catch (e) {} return mapsUrl(p.q || placeQuery(p)); };
+  function locate() {
+    const opts = { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }, C = window.Capacitor;
+    const G = C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.Geolocation;
+    if (G) return G.getCurrentPosition(opts).then((x) => [x.coords.latitude, x.coords.longitude]);
+    return new Promise((res, rej) => (navigator.geolocation ? navigator.geolocation.getCurrentPosition((x) => res([x.coords.latitude, x.coords.longitude]), rej, opts) : rej()));
+  }
+  // Opening hours: h = "09:00-22:00" (every day) or a list Monday..Sunday; "" = closed, "24h" = open all day. Closing at or before opening = past midnight.
+  const dayH = (p, d) => (typeof p.h === "string" ? p.h : p.h[(d + 6) % 7]);
+  const mins = (x) => +x.slice(0, 2) * 60 + +x.slice(3, 5);
+  function openState(p, now) {
+    if (!p.h) return null;
+    now = now || new Date();
+    const d = now.getDay(), m = now.getHours() * 60 + now.getMinutes(), today = dayH(p, d), yest = dayH(p, (d + 6) % 7);
+    if (yest && yest !== "24h") { const [a, b] = yest.split("-"); if (mins(b) <= mins(a) && m < mins(b)) return { open: true, until: b }; }
+    if (today === "24h") return { open: true };
+    if (today) { const [a, b] = today.split("-"); if (m >= mins(a) && (mins(b) <= mins(a) || m < mins(b))) return { open: true, until: b }; if (m < mins(a)) return { open: false, opens: a, k: 0 }; }
+    for (let k = 1; k < 7; k++) { const x = dayH(p, (d + k) % 7); if (x) return { open: false, opens: x === "24h" ? "00:00" : x.split("-")[0], k: k, day: (d + k) % 7 }; }
+    return { open: false };
+  }
+  const WD = [["Sun", "Bazar"], ["Mon", "B.e."], ["Tue", "Ç.a."], ["Wed", "Çərşənbə"], ["Thu", "C.a."], ["Fri", "Cümə"], ["Sat", "Şənbə"]];
+  function openLabel(p, long) {
+    const o = openState(p); if (!o) return "";
+    if (o.open) return '<b class="open-now">' + t("openNow") + "</b>" + (long ? " · " + (o.until ? t("untilT").replace("{t}", o.until) : t("allDay")) : "");
+    return '<b class="closed-now">' + t("closedNow") + "</b>" + (long && o.opens ? " · " + t("opensT").replace("{d}", o.k === 1 ? t("tomorrow") : o.k > 1 ? tx(WD[o.day]) + " " : "").replace("{t}", o.opens) : "");
+  }
+  function placeStatus(p, long) { const d = distKm(p), o = openLabel(p, long); return (o ? " · " + o : "") + (d != null ? " · " + fmtKm(d) : ""); }
   const getPlace = (id) => PLACES.find((p) => p.id === id);
   const getAct = (id) => ACTIVITIES.find((a) => a.id === id);
   function dayKey(d) { d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
@@ -239,12 +276,14 @@
     return PLACES.map((p) => {
       if (!p.occ.includes(g.occ)) return null;
       if (g.indoor && isOutdoor(p)) return null;
+      if (g.openNow) { const o = openState(p); if (o && !o.open) return null; }
       if (mode < 2 && p.budget > g.budget) return null;
       if (mode === 0 && g.time !== "any" && !p.time.includes(g.time)) return null;
       const vib = g.vibes.filter((v) => p.vibes.includes(v)).length;
       if (mode === 0 && g.vibes.length && !vib) return null;
       return { p, s: vib * 2 + (g.time !== "any" && p.time.includes(g.time) ? 1 : 0) + (g.occ === "d" && p.vibes.includes("romantic") ? 1 : 0) };
-    }).filter(Boolean).sort((a, b) => b.s - a.s).map((x) => x.p);
+    }).filter(Boolean).sort((a, b) => b.s - a.s).map((x) => x.p).map((p, i) => [p, i, NEAR && HERE ? distKm(p) : null])
+      .sort((a, b) => (a[2] == null ? 1e9 : a[2]) - (b[2] == null ? 1e9 : b[2]) || a[1] - b[1]).map((x) => x[0]);
   }
   let currentPlan = null;
   function buildPlan() {
@@ -504,7 +543,7 @@
     if (!Array.isArray(why)) why = null;
     const st = CAT_STYLE[p.cat], saved = S.saved.p.includes(p.id);
     return '<div class="item" data-act="place" data-id="' + p.id + '" role="button" tabindex="0">' + placeTile(p) + '<div class="grow-1"><h3>' + esc(tx(p.name)) + '</h3><div class="meta">' +
-      esc(tx(CATS[p.cat])) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + seasonTag(p) + '</div><div class="why">' + esc(tx(p.why)) + "</div>" +
+      esc(tx(CATS[p.cat])) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + seasonTag(p) + placeStatus(p) + '</div><div class="why">' + esc(tx(p.why)) + "</div>" +
       ((why && why.length) || p.gem ? '<div class="chips">' + (p.gem ? '<span class="tag flame">' + t("gemTag") + "</span>" : "") + (why || []).slice(0, 2).map((w) => '<span class="tag sea">' + esc(w) + "</span>").join("") + "</div>" : "") + '</div><button class="heart' + (saved ? " on" : "") + '" data-act="save-p" data-id="' + p.id + '" aria-label="' + t("save") + '">' + icon("heart") + "</button></div>";
   }
   // Photos: bundled. Wikimedia Commons ones carry a credit; owner-sent ones have an empty author and show no caption. window.PHOTOS[id] = {a: author, l: licence, u: source page}
@@ -521,10 +560,10 @@
   function seasonTag(p) { return p.season ? ' · <b style="color:#C43A17">' + t(p.season === "summer" ? "summerOnly" : "winterOnly") + "</b>" : ""; }
   function placeSheet(p) {
     const st = CAT_STYLE[p.cat], saved = S.saved.p.includes(p.id);
-    openSheet(placePhoto(p) + '<div class="detail-head"><div class="tile" style="background:' + st[0] + ";color:" + st[1] + '">' + icon(p.cat) + "</div><div><h2>" + esc(tx(p.name)) + '</h2><div class="muted small" style="margin-top:3px">' + esc(tx(CATS[p.cat])) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + "</div></div></div>" +
+    openSheet(placePhoto(p) + '<div class="detail-head"><div class="tile" style="background:' + st[0] + ";color:" + st[1] + '">' + icon(p.cat) + "</div><div><h2>" + esc(tx(p.name)) + '</h2><div class="muted small" style="margin-top:3px">' + esc(tx(CATS[p.cat])) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + placeStatus(p, true) + "</div></div></div>" +
       '<p style="font-size:16.5px;line-height:1.5">' + esc(tx(p.why)) + '</p><div class="chips" style="margin-top:12px">' + p.occ.split("").map((o) => '<span class="tag flame">' + esc(tx(OCC[o])) + "</span>").join("") + p.vibes.map((v) => '<span class="tag">' + esc(tx(VIBES[v])) + "</span>").join("") + "</div>" +
       (MAPS_KEY ? '<div class="map-frame"><div class="loading">' + t(navigator.onLine === false ? "mapOffline" : "loadingMap") + '</div><iframe src="' + esc(embedUrl(placeQuery(p))) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="' + esc(tx(p.name)) + '"></iframe></div>' : "") +
-      '<div class="actions"><a class="btn sea" href="' + (MAPS_KEY ? directionsUrl(placeQuery(p)) : mapsUrl(placeQuery(p))) + '">' + icon("pin") + (MAPS_KEY ? t("directions") : t("openMap")) + '</a><button class="btn ghost" data-act="save-p" data-id="' + p.id + '">' + icon("heart", saved ? ' style="fill:#F2542D;stroke:#F2542D"' : "") + (saved ? t("saved") : t("save")) + '</button><button class="btn ghost icon-only" data-act="share-p" data-id="' + p.id + '" aria-label="' + t("share") + '">' + icon("share") + "</button></div>" +
+      '<div class="actions"><a class="btn sea" href="' + (MAPS_KEY ? directionsUrl(placeQuery(p)) : placeLink(p)) + '">' + icon("pin") + (MAPS_KEY ? t("directions") : t("openMap")) + '</a><button class="btn ghost" data-act="save-p" data-id="' + p.id + '">' + icon("heart", saved ? ' style="fill:#F2542D;stroke:#F2542D"' : "") + (saved ? t("saved") : t("save")) + '</button><button class="btn ghost icon-only" data-act="share-p" data-id="' + p.id + '" aria-label="' + t("share") + '">' + icon("share") + "</button></div>" +
       '<p class="note">' + t("about") + "</p>");
   }
 
@@ -535,6 +574,7 @@
     h += '<div class="filter-label">' + t("budget") + '</div><div class="chips scroll">' + [[3, t("any")], [0, price(0)], [1, price(1)], [2, t("midUnder")]].map(([v, l]) => '<button class="chip' + (g.budget === v ? " on" : "") + '" data-act="go-budget" data-v="' + v + '">' + esc(l) + "</button>").join("") + "</div>";
     h += '<div class="filter-label">' + t("when") + '</div><div class="chips scroll">' + [["any", t("anyTime")]].concat(Object.keys(TIMES).map((k) => [k, tx(TIMES[k])])).map(([v, l]) => '<button class="chip' + (g.time === v ? " on" : "") + '" data-act="go-time" data-v="' + v + '">' + esc(l) + "</button>").join("") + "</div>";
     h += '<div class="filter-label">' + t("vibe") + '</div><div class="chips scroll">' + Object.keys(VIBES).map((v) => '<button class="chip' + (g.vibes.includes(v) ? " on" : "") + '" data-act="go-vibe" data-v="' + v + '">' + esc(tx(VIBES[v])) + "</button>").join("") + "</div>";
+    h += '<div class="filter-label">' + t("rightNow") + '</div><div class="chips scroll"><button class="chip' + (g.openNow ? " on" : "") + '" data-act="go-open">' + esc(t("openOnly")) + '</button><button class="chip' + (NEAR ? " on" : "") + '" data-act="near">' + icon("pin") + esc(t("nearFirst")) + "</button></div>";
     h += '<div class="filter-label">' + t("weather") + '</div><div class="chips scroll">' + [[0, t("anyWeather")], [1, t("indoorOnly")]].map(([v, l]) => '<button class="chip' + (!!g.indoor === !!v ? " on" : "") + '" data-act="go-indoor" data-v="' + v + '">' + esc(l) + "</button>").join("") + "</div>";
     // Plan
     if (!currentPlan) currentPlan = buildPlan();
@@ -637,6 +677,12 @@
       case "shuffle-plan": currentPlan = buildPlan(); rerender(); break;
       case "share-plan": sharePlan(); break;
       case "share-p": sharePlace(getPlace(d.id)); break;
+      case "go-open": S.go.openNow = !S.go.openNow; delete S.go.fromQuiz; currentPlan = null; save(); rerender(); break;
+      case "near":
+        if (NEAR) { NEAR = false; currentPlan = null; rerender(); break; }
+        toast(t("locating"));
+        locate().then((ll) => { HERE = ll; NEAR = true; currentPlan = null; rerender(); }).catch(() => toast(t("noLocation")));
+        break;
       case "go-indoor": S.go.indoor = d.v === "1"; delete S.go.fromQuiz; currentPlan = null; save(); rerender(); break;
       case "surprise": { const l = filterPlaces(S.go); const pool = l.length ? l : filterPlaces(S.go, 1).length ? filterPlaces(S.go, 1) : filterPlaces(S.go, 2); if (pool.length) placeSheet(pool[Math.floor(Math.random() * pool.length)]); break; }
       case "grow-tab": growTab = d.v; rerender(); break;

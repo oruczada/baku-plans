@@ -170,7 +170,7 @@ window.ACTIVITIES = [
     name: ["Day trips around Baku", "Bakı ətrafına günlük səfərlər"],
     desc: ["Mud volcanoes, ancient rock art and eternal flames are all an hour or two away.", "Palçıq vulkanları, qədim qaya rəsmləri və sönməyən alov bir-iki saatlıq yoldadır."],
     tip: ["Do Ateshgah and Yanar Dag in one evening; keep Gobustan for a separate day.", "Atəşgahla Yanar Dağı bir axşama sığışdır, Qobustana isə ayrıca gün ayır."] },
-  { id: "cinema", grp: "dn", club: 0, talk: 0, soc: 0, when: "en", s: "sm", e: 0, o: "i", c: 1, t: 1, i: ["arts"], g: ["fun", "relax"], q: "cinema Baku", p: ["park-cinema-flame", "park-cinema-bulvar", "cinemaplus-azerbaijan"],
+  { id: "cinema", grp: "dn", club: 0, talk: 0, soc: 0, when: "en", s: "sm", e: 0, o: "i", c: 1, t: 1, i: ["arts"], g: ["fun", "relax"], q: "cinema Baku", p: ["park-cinema-flame", "park-cinema-bulvar"],
     name: ["Movie nights", "Kino axşamları"],
     desc: ["The simplest plan there is. Make it a ritual: one new film every week.", "Ən sadə plan. Vərdiş et: hər həftə bir yeni film."],
     tip: ["Weekday morning and early shows are usually cheaper.", "İş günlərində səhər və erkən seanslar adətən ucuz olur."] },

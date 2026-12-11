@@ -83,9 +83,9 @@ Other scripts:
 
 ## Still open
 
-- Exact location and hours: 60 of 128 places done (the ones with `ll`), in `places.js` order up to maiden-tower. The rest: look them up in batches of about 30 in the built-in browser (Maps place page → `!1s` id, `!3d`/`!4d` coordinates; click "See more hours" and read the weekday aria-labels). Ask the owner for a Maps link only for chains or vague names.
+- Exact location and hours: 120 of 127 places done (the ones with `ll`). Still without a pin: ezraider, demir-yumruq-yb, demir-yumruq-boxing, old-city-workshop, yoga-academy, dancefloor-baku (not found on Maps by name; ask the owner for links) and quiet-beaches (owner will decide later). Mado uses the Nizami Street branch (owner, 11 Dec 2026).
 
-- 90 of 128 places have no photo. The owner can send photos.
+- 89 of 127 places have no photo. The owner can send photos.
 - **Before production (not the closed test):** these photos came from Google Maps listings and must be replaced with the owner's own or removed: selfieland, calipso-pub, myrrhbearers-cathedral, united-coffee, ramana-castle (restore the Wikimedia one by Röyal Babayev from git history), gala-museum, waste-to-art, natural-history-museum, restaurant-13, alp-climbing, coffeebear.
 - For Play Store release:
   - Signing: upload key made 7 Dec 2026 (alias `needek-upload`); the owner keeps `needek-upload-key.jks` + `SIGNING-KEY-SECRETS.txt`; the 4 secrets are in GitHub. Each push also builds the signed `needek-play-store-aab` artifact.
@@ -99,3 +99,4 @@ Other scripts:
 - St Gregory the Illuminator's Church: closed to visitors.
 - Palace of Happiness: a wedding venue with no visitor hours.
 - Questomania (escape rooms): closed, removed 7 Dec 2026.
+- CinemaPlus "Azerbaijan" cinema: removed for now by the owner, 11 Dec 2026.

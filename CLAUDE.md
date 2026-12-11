@@ -83,7 +83,8 @@ Other scripts:
 
 ## Still open
 
-- Exact location and hours: 120 of 127 places done (the ones with `ll`). Still without a pin: ezraider, demir-yumruq-yb, demir-yumruq-boxing, old-city-workshop, yoga-academy, dancefloor-baku (not found on Maps by name; ask the owner for links) and quiet-beaches (owner will decide later). Mado uses the Nizami Street branch (owner, 11 Dec 2026).
+- Exact location and hours: 123 of 127 places done (the ones with `ll`). Still without a pin: ezraider and demir-yumruq-boxing (Gafur Rashad branch); dancefloor-baku; quiet-beaches (owner will decide later). demir-yumruq-yb has only a dropped pin from the owner (no Maps listing, so no `cid`). Mado uses the Nizami Street branch (owner, 11 Dec 2026).
+- old-city-workshop and ali-shamsi are the same place on Google Maps (Workshop Ali Shamsi, owner 11 Dec 2026), described twice: a paid class (Fun) and the artist's house (Culture). Both share one pin; ask the owner before merging or deleting.
 
 - 89 of 127 places have no photo. The owner can send photos.
 - **Before production (not the closed test):** these photos came from Google Maps listings and must be replaced with the owner's own or removed: selfieland, calipso-pub, myrrhbearers-cathedral, united-coffee, ramana-castle (restore the Wikimedia one by Röyal Babayev from git history), gala-museum, waste-to-art, natural-history-museum, restaurant-13, alp-climbing, coffeebear.

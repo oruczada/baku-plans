@@ -168,15 +168,9 @@ window.PLACES = [
     why: ["Elegant live jazz and cocktails high up in the Flame Towers. For a special night.", "Alov qüllələrinin yuxarısında canlı caz və kokteyllər. Xüsusi axşam üçün."] },
 
   // ---------- Food ----------
-  { id: "telequlle", ll: [40.3525948,49.8237719], cid: "0x40307de397fe65bf:0xa3b264f9f9614955", cuisine: "world", q: "Teleqüllə Restaurant, Baku TV Tower", cat: "food", area: ["TV Tower", "Teleqüllə"], occ: "dk", budget: 3, time: "e", vibes: ["view", "fancy", "romantic"],
-    name: ["Teleqüllə Restaurant", "Teleqüllə restoranı"],
-    why: ["On the 27th floor of the TV tower, slowly rotating 360°. Book ahead and dress smart.", "Teleqüllənin 27-ci mərtəbəsində, yavaş-yavaş fırlanan restoran. Əvvəlcədən yer sifariş et."] },
   { id: "sky-grill", ll: [40.3725603,49.8507971], cid: "0x40307d0037ccbac7:0x2ca205c9777ce127", cuisine: "grill", q: "Sky Grill, 1B Azadlig Avenue, Baku", cat: "food", area: ["Azadlig Avenue", "Azadlıq prospekti"], occ: "d", budget: 3, time: "e", vibes: ["view", "fancy", "romantic"],
     name: ["Sky Grill", "Sky Grill"],
     why: ["A romantic panoramic restaurant for anniversaries and big dates.", "İldönümü və xüsusi görüş üçün panoramik, romantik restoran."] },
-  { id: "gate-25", ll: [40.3829413,49.8712962], cid: "0x40307d1be2c47de1:0xa455d15b6a85ad61", cuisine: "world", q: "Gate 25 restaurant, Demirchi Tower, Baku", cat: "food", area: ["Boulevard", "Bulvar"], occ: "df", budget: 3, time: "e", vibes: ["view", "fancy"],
-    name: ["Gate 25", "Gate 25"],
-    why: ["On the 25th floor, looking down on the Boulevard and the Caspian.", "25-ci mərtəbədən Bulvara və Xəzərə baxan restoran."] },
   { id: "sahil", cuisine: "az", ll: [40.3696781,49.845538], cid: "0x40307db267ab0e9d:0x8d605cb2879b91c6", h: ["12:00-00:00", "12:00-00:00", "12:00-00:00", "12:00-00:00", "12:00-00:00", "10:00-00:00", "10:00-00:00"], q: "SAHiL Bar & Restaurant, Baku", cat: "food", area: ["Boulevard", "Bulvar"], occ: "dfk", budget: 2, time: "e", vibes: ["view", "romantic"],
     name: ["SAHiL Bar & Restaurant", "SAHiL Bar & Restoran"],
     why: ["Right by the sea with a great view. Good for dinner with a date or friends.", "Düz dənizin kənarında, gözəl mənzərə. Sevgilinlə və ya dostlarla şam yeməyi üçün."] },

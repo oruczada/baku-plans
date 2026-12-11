@@ -83,11 +83,11 @@ Other scripts:
 
 ## Still open
 
-- Exact location and hours: 123 of 127 places done (the ones with `ll`). Still without a pin: ezraider and demir-yumruq-boxing (Gafur Rashad branch); dancefloor-baku; quiet-beaches (owner will decide later). demir-yumruq-yb has only a dropped pin from the owner (no Maps listing, so no `cid`). Mado uses the Nizami Street branch (owner, 11 Dec 2026).
+- Exact location and hours: 121 of 125 places done (the ones with `ll`). Still without a pin: ezraider and demir-yumruq-boxing (Gafur Rashad branch); dancefloor-baku; quiet-beaches (owner will decide later). demir-yumruq-yb has only a dropped pin from the owner (no Maps listing, so no `cid`). Mado uses the Nizami Street branch (owner, 11 Dec 2026).
 - bina-horse is "Bakı Atçılıq Mərkəzi" (owner's link, 11 Dec 2026). Its Google listing is currently mislabelled "Ağıllı Bala montessori mərkəzi" with garbled hours, so the app keeps its own name and no `h`.
 - old-city-workshop and ali-shamsi are the same place on Google Maps (Workshop Ali Shamsi, owner 11 Dec 2026), described twice: a paid class (Fun) and the artist's house (Culture). Both share one pin; ask the owner before merging or deleting.
 
-- 89 of 127 places have no photo. The owner can send photos.
+- 87 of 125 places have no photo. The owner can send photos.
 - **Before production (not the closed test):** these photos came from Google Maps listings and must be replaced with the owner's own or removed: selfieland, calipso-pub, myrrhbearers-cathedral, united-coffee, ramana-castle (restore the Wikimedia one by Röyal Babayev from git history), gala-museum, waste-to-art, natural-history-museum, restaurant-13, alp-climbing, coffeebear.
 - For Play Store release:
   - Signing: upload key made 7 Dec 2026 (alias `needek-upload`); the owner keeps `needek-upload-key.jks` + `SIGNING-KEY-SECRETS.txt`; the 4 secrets are in GitHub. Each push also builds the signed `needek-play-store-aab` artifact.
@@ -102,3 +102,4 @@ Other scripts:
 - Palace of Happiness: a wedding venue with no visitor hours.
 - Questomania (escape rooms): closed, removed 7 Dec 2026.
 - CinemaPlus "Azerbaijan" cinema: removed for now by the owner, 11 Dec 2026.
+- Teleqüllə restaurant and Gate 25: permanently closed on Google, removed 11 Dec 2026.

@@ -62,6 +62,11 @@ with sync_playwright() as p:
     answer(page, ["f", "az", "cozy", "m", 1]); names = page.locator(".item h3").all_inner_texts(); print("Eat (friends, Azerbaijani, cheap lunch):", names)
     assert names and names[0] == "Sehrli Təndir"
     assert not any(n in names for n in ["Teleqüllə Restaurant", "Sky Grill", "Gate 25", "13 Restaurant", "Sumakh"]), names
+    calm = ["Barakat Uzbek Taste", "Rustaveli Georgian Restaurant"]
+    for ans, want in [(["d", "world", "any", "e", 3], True), (["d", "world", "any", "n", 3], False), (["d", "world", "lively", "e", 3], False)]:
+        page.click('.tabbar a[data-tab="foryou"]'); page.click('[data-act="start-intent"][data-i="eat"]')
+        answer(page, ans); names = page.locator(".item h3").all_inner_texts(); print("Eat", ans, names[:5])
+        assert all(c in names[:3] for c in calm) if want else not any(c in names for c in calm), names
 
     # 4) Habit
     page.click('.tabbar a[data-tab="foryou"]'); page.click('[data-act="start-intent"][data-i="habit"]')

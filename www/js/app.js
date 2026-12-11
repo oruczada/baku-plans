@@ -280,6 +280,7 @@
     mode = mode || 0;
     return PLACES.map((p) => {
       if (!p.occ.includes(g.occ)) return null;
+      if (p.calm && (g.time === "n" || g.vibes.includes("lively"))) return null;
       if (g.indoor && isOutdoor(p)) return null;
       if (g.openNow) { const o = openState(p); if (o && !o.open) return null; }
       if (mode < 2 && p.budget > g.budget) return null;
@@ -498,10 +499,10 @@
   // "Where to eat?": restaurants scored by cuisine, company, mood, time and budget
   const CUISINE = { az: ["Azerbaijani", "Azərbaycan"], it: ["Italian", "İtalyan"], grill: ["Steak & grill", "Steyk və manqal"], world: ["International", "Beynəlxalq"] };
   function rankEat(x) {
-    const out = PLACES.filter((p) => (p.cat === "food" || (p.also || []).includes("food")) && p.budget <= x.budget).map((p) => {
+    const out = PLACES.filter((p) => (p.cat === "food" || (p.also || []).includes("food")) && p.budget <= x.budget && p.occ.includes(x.occ) && !(p.calm && (x.time === "n" || x.mood === "lively"))).map((p) => {
       let s = 0; const why = [];
+      if (p.calm && x.occ === "d" && x.cuisine === "world") s += 1;
       if (x.cuisine && x.cuisine !== "any") { if (p.cuisine === x.cuisine) { s += 4; why.push(tx(CUISINE[p.cuisine])); } else s -= 3; } else if (p.cuisine) why.push(tx(CUISINE[p.cuisine]));
-      s += p.occ.includes(x.occ) ? 2 : -2;
       s += p.time.includes(x.time) ? 2 : -3;
       if (x.mood && x.mood !== "any") { if (p.vibes.includes(x.mood) || (x.mood === "fancy" && p.vibes.includes("romantic"))) { s += 3; why.push(tx(VIBES[x.mood])); } else s -= 1; }
       if (p.gem) s += 0.3;

@@ -210,10 +210,10 @@ window.PLACES = [
   { id: "ozdad-lahmacun", cuisine: "world", ll: [40.396951,49.8795362], cid: "0x40307d3717c43891:0xc4edfd7ceadd5704", h: "09:00-03:00", q: "Özdad Lahmacun, Baku", cat: "food", area: ["Narimanov", "Nərimanov"], occ: "fs", budget: 1, time: "men", vibes: ["lively"],
     name: ["Özdad Lahmacun", "Özdad Lahmacun"],
     why: ["Cheap, filling lahmacun and pizza, about ₼1–10 per person. A casual spot to grab a bite with friends or on your own, open until 3 AM.", "Ucuz və doyumlu lahmacun və pizza, adambaşı təxminən 1–10 ₼. Dostlarla və ya tək tez qəlyanaltı üçün sadə yer, gecə saat 3-ə qədər açıqdır."] },
-  { id: "barakat-uzbek", cuisine: "world", ll: [40.4050669,49.8759864], cid: "0x40307deac9b28e03:0x598bd1b1c565d554", h: "09:00-22:00", q: "Barakat Uzbek Taste, 214 Tabriz St, Baku", cat: "food", area: ["Narimanov", "Nərimanov"], occ: "dfsk", budget: 2, time: "me", vibes: ["cozy"],
+  { id: "barakat-uzbek", cuisine: "world", calm: 1, ll: [40.4050669,49.8759864], cid: "0x40307deac9b28e03:0x598bd1b1c565d554", h: "09:00-22:00", q: "Barakat Uzbek Taste, 214 Tabriz St, Baku", cat: "food", area: ["Narimanov", "Nərimanov"], occ: "dfsk", budget: 2, time: "me", vibes: ["cozy"],
     name: ["Barakat Uzbek Taste", "Barakat Uzbek Taste"],
     why: ["Uzbek cooking on Tabriz Street, about ₼10–50 per person and one of the best-rated places nearby. Open every day from 9:00, so it works for lunch as well as dinner.", "Təbriz küçəsində özbək mətbəxi, adambaşı təxminən 10–50 ₼ və ətrafda ən yüksək qiymətləndirilən yerlərdən biri. Hər gün saat 9:00-dan açıqdır, nahar üçün də, şam yeməyi üçün də uyğundur."] },
-  { id: "rustaveli-georgian", cuisine: "world", ll: [40.4022994,49.8752276], cid: "0x40307deb7c984ff9:0x2ace0db0a9fe544e", h: "10:00-23:00", q: "Rustaveli Georgian Restaurant, 20 Nazim Hajiyev St, Baku", cat: "food", area: ["Narimanov", "Nərimanov"], occ: "dfsk", budget: 2, time: "me", vibes: ["cozy"],
+  { id: "rustaveli-georgian", cuisine: "world", calm: 1, ll: [40.4022994,49.8752276], cid: "0x40307deb7c984ff9:0x2ace0db0a9fe544e", h: "10:00-23:00", q: "Rustaveli Georgian Restaurant, 20 Nazim Hajiyev St, Baku", cat: "food", area: ["Narimanov", "Nərimanov"], occ: "dfsk", budget: 2, time: "me", vibes: ["cozy"],
     name: ["Rustaveli Georgian Restaurant", "Rustaveli Gürcü Restoranı"],
     why: ["Georgian food near Tabriz Street, about ₼10–40 per person. Open every day 10:00–23:00.", "Təbriz küçəsinin yaxınlığında gürcü mətbəxi, adambaşı təxminən 10–40 ₼. Hər gün 10:00–23:00 açıqdır."] },
 

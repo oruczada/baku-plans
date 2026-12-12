@@ -87,16 +87,14 @@ Other scripts:
 
 Waiting on the owner:
 
-- **Teleqüllə and Gate 25**: Google shows both as permanently closed. They were removed on 11 Dec 2026, then put back at the owner's request; keep or remove is still his decision. Don't touch them until he says.
-- **Taza Bazaar** shows "Temporarily closed" on Google (11 Dec 2026). Left in. Taza Bazaar and Green Market (Yashil Bazaar) may be removed later because they don't fit any section; ask before removing.
-- **Duplicate:** old-city-workshop and ali-shamsi are the same Google listing (Workshop Ali Shamsi, owner 11 Dec 2026), described twice: a paid plate-painting/clay class (Fun) and the artist's house, free to drop in (Culture). Both share one pin; ask the owner whether to merge and which text to keep.
+- **Teleqüllə**: Google shows it as permanently closed, but the owner says it will reopen: keep it (12 Dec 2026).
 - **Category review:** places 1–60 in `places.js` order are checked; continue from #61, 10 at a time. #61–70 were proposed on 7 Dec 2026 (all looked right; Nar & Sharab might be Food rather than Café) and the owner said "later".
-- **Missing pins:** ezraider, demir-yumruq-boxing (Gafur Rashad branch), dancefloor-baku: not found on Maps by name, ask the owner for links. quiet-beaches: the owner will decide later.
-- **Photos:** 88 of 127 places have no photo; the owner can send photos. Before production (not the closed test), these photos came from Google Maps listings and must be replaced with the owner's own or removed: selfieland, calipso-pub, myrrhbearers-cathedral, united-coffee, ramana-castle (restore the Wikimedia one by Röyal Babayev from git history), gala-museum, waste-to-art, natural-history-museum, restaurant-13, alp-climbing, coffeebear.
+- **Missing pins:** demir-yumruq-boxing (second branch is in Globus Center, owner 12 Dec 2026; no Maps listing found yet, ask for a link), dancefloor-baku: ask the owner for a link. quiet-beaches: the owner will decide later.
+- **Photos:** 83 of 122 places have no photo; the owner can send photos. Before production (not the closed test), these photos came from Google Maps listings and must be replaced with the owner's own or removed: selfieland, calipso-pub, myrrhbearers-cathedral, united-coffee, ramana-castle (restore the Wikimedia one by Röyal Babayev from git history), gala-museum, waste-to-art, natural-history-museum, restaurant-13, alp-climbing, coffeebear.
 
 Data notes:
 
-- Exact location: 123 of 127 places have `ll`; 83 have hours. Hours were left out where Google's looked wrong (e.g. "open 24 hours" for Sehrli Təndir, Malacannes, Ulduz paintball, Archangel Michael church; Mugham Center, Hayal Kahvesi).
+- Exact location: 119 of 122 places have `ll`; 82 have hours. Hours were left out where Google's looked wrong (e.g. "open 24 hours" for Sehrli Təndir, Malacannes, Ulduz paintball, Archangel Michael church; Mugham Center, Hayal Kahvesi).
 - demir-yumruq-yb has only a dropped pin from the owner (no Maps listing, so no `cid`).
 - Mado uses the Nizami Street branch (owner, 11 Dec 2026).
 - bina-horse is "Bakı Atçılıq Mərkəzi" (owner's link, 11 Dec 2026). Its Google listing is mislabelled "Ağıllı Bala montessori mərkəzi" with garbled hours, so the app keeps its own name and no `h`.
@@ -129,3 +127,5 @@ For Play Store release:
 - Palace of Happiness: a wedding venue with no visitor hours.
 - Questomania (escape rooms): closed, removed 7 Dec 2026.
 - CinemaPlus "Azerbaijan" cinema: removed for now by the owner, 11 Dec 2026.
+- Gate 25 (closed), Ezraider (closed), all bazaars and markets (Taza Bazaar, Green Market) and the "Explore the bazaars" activity: removed by the owner, 12 Dec 2026.
+- old-city-workshop: merged into ali-shamsi (owner kept the Culture listing, 12 Dec 2026).

@@ -256,7 +256,7 @@
   }
   // Explore the city: score places by the kinds of things the person wants to discover
   const KIND_CATS = { history: ["culture"], nature: ["view", "walk", "trip"], food: ["food", "cafe"], gems: [], thrill: ["fun", "active"], arts: ["music"] };
-  const KIND_IDS = { food: ["taza-bazaar", "yashil-bazaar"], arts: ["yarat", "teatr-o2", "platforma", "old-city-workshop", "gilli"], nature: ["korgoz", "absheron-park", "quiet-beaches"], history: ["gala-museum", "ramana-castle", "mardakan-castle", "ateshgah", "gobustan"] };
+  const KIND_IDS = { arts: ["yarat", "teatr-o2", "platforma", "gilli"], nature: ["korgoz", "absheron-park", "quiet-beaches"], history: ["gala-museum", "ramana-castle", "mardakan-castle", "ateshgah", "gobustan"] };
   function kindLabel(k) { const q = QUIZZES.explore[0]; const o = q.opts.find((x) => x[0] === k); return o ? o[1 + L()] : k; }
   function rankExplore(e) {
     const scored = PLACES.filter((p) => p.occ.includes(e.occ) && p.budget <= e.budget).map((p) => {
@@ -419,7 +419,7 @@
     match: P_("Here's your match", "Budur, sənə uyğun olanlar", "Picked from your answers. Start with the first one.", "Cavablarına görə seçdik. Birincidən başla."),
     gems: P_("A hidden-corner hunter", "Gizli guşələrin ovçususan", "Skip the crowds: these are spots most people walk straight past.", "İzdihamdan uzaq dur: bunlar çoxlarının fərqinə varmadan yanından keçdiyi yerlərdir."),
     history: P_("A history buff", "Tarix həvəskarısan", "Baku has centuries of stories. Start here.", "Bakının əsrlik hekayələri var. Buradan başla."),
-    food: P_("A true foodie", "Əsl dadbilənsən", "Bazaars, tandir bread and cosy tables. Let's eat.", "Bazarlar, təndir çörəyi və rahat süfrələr. Gəl, dadına baxaq."),
+    food: P_("A true foodie", "Əsl dadbilənsən", "Tandir bread, local dishes and cosy tables. Let's eat.", "Təndir çörəyi, yerli yeməklər və rahat süfrələr. Gəl, dadına baxaq."),
     nature: P_("A view hunter", "Mənzərə ovçususan", "Sea, hills and sunsets: the best views in and around Baku.", "Dəniz, təpələr və gün batımı: Bakının ən gözəl mənzərələri."),
     xthrill: P_("A thrill seeker", "Həyəcan axtaransan", "Here's where Baku gets your heart racing.", "Bakıda ürəyini döyündürəcək yerlər bunlardır."),
     arts: P_("An art lover", "İncəsənət vurğunusan", "Galleries, stages and studios worth your evening.", "Axşamına dəyən qalereyalar, səhnələr və emalatxanalar."),

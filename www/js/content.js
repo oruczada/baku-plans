@@ -122,7 +122,7 @@ window.ACTIVITIES = [
     name: ["Birdwatching & seals", "Quşlara və suitilərə tamaşa et"],
     desc: ["A slow, peaceful hobby. Huge bird migrations pass the Absheron coast in spring and autumn.", "Yavaş və sakit hobbi. Yazda və payızda Abşeron sahilindən çoxlu köçəri quş keçir."],
     tip: ["Bring binoculars and go early in the morning, when birds are most active.", "Durbin götür və səhər tezdən get, quşlar o vaxt daha aktiv olur."] },
-  { id: "dance", grp: "h", club: 1, talk: 0, soc: 3, when: "en", s: "mg", e: 2, o: "i", c: 2, t: 2, i: ["music", "social"], g: ["fit", "friends", "fun"], q: "dance school salsa Baku", p: ["dancefloor-baku"],
+  { id: "dance", grp: "h", club: 1, talk: 0, soc: 3, when: "en", s: "mg", e: 2, o: "i", c: 2, t: 2, i: ["music", "social"], g: ["fit", "friends", "fun"], q: "dance school salsa Baku", p: [],
     name: ["Learn to dance", "Rəqs öyrən"],
     desc: ["Salsa, bachata or modern dance: fitness, music and new friends in one.", "Salsa, baçata və ya müasir rəqs: həm idman, həm musiqi, həm də yeni dostlar."],
     tip: ["You don't need a partner: classes rotate partners.", "Partnyor lazım deyil, dərsdə partnyorlar dəyişir."] },

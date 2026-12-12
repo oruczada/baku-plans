@@ -89,12 +89,12 @@ Waiting on the owner:
 
 - **Teleqüllə**: Google shows it as permanently closed, but the owner says it will reopen: keep it (12 Dec 2026).
 - **Category review:** places 1–60 in `places.js` order are checked; continue from #61, 10 at a time. #61–70 were proposed on 7 Dec 2026 (all looked right; Nar & Sharab might be Food rather than Café) and the owner said "later".
-- **Missing pins:** dancefloor-baku: ask the owner for a link. quiet-beaches: the owner will decide later.
-- **Photos:** 83 of 122 places have no photo; the owner can send photos. Before production (not the closed test), these photos came from Google Maps listings and must be replaced with the owner's own or removed: selfieland, calipso-pub, myrrhbearers-cathedral, united-coffee, ramana-castle (restore the Wikimedia one by Röyal Babayev from git history), gala-museum, waste-to-art, natural-history-museum, restaurant-13, alp-climbing, coffeebear.
+- **Missing pins:** quiet-beaches: the owner will decide later.
+- **Photos:** 82 of 121 places have no photo; the owner can send photos. Before production (not the closed test), these photos came from Google Maps listings and must be replaced with the owner's own or removed: selfieland, calipso-pub, myrrhbearers-cathedral, united-coffee, ramana-castle (restore the Wikimedia one by Röyal Babayev from git history), gala-museum, waste-to-art, natural-history-museum, restaurant-13, alp-climbing, coffeebear.
 
 Data notes:
 
-- Exact location: 120 of 122 places have `ll`; 82 have hours. Hours were left out where Google's looked wrong (e.g. "open 24 hours" for Sehrli Təndir, Malacannes, Ulduz paintball, Archangel Michael church; Mugham Center, Hayal Kahvesi).
+- Exact location: 120 of 121 places have `ll`; 82 have hours. Hours were left out where Google's looked wrong (e.g. "open 24 hours" for Sehrli Təndir, Malacannes, Ulduz paintball, Archangel Michael church; Mugham Center, Hayal Kahvesi).
 - demir-yumruq-boxing is pinned on the Globus Center building itself (owner, 12 Dec 2026); the gym has no Maps listing of its own.
 - demir-yumruq-yb has only a dropped pin from the owner (no Maps listing, so no `cid`).
 - Mado uses the Nizami Street branch (owner, 11 Dec 2026).
@@ -129,4 +129,5 @@ For Play Store release:
 - Questomania (escape rooms): closed, removed 7 Dec 2026.
 - CinemaPlus "Azerbaijan" cinema: removed for now by the owner, 11 Dec 2026.
 - Gate 25 (closed), Ezraider (closed), all bazaars and markets (Taza Bazaar, Green Market) and the "Explore the bazaars" activity: removed by the owner, 12 Dec 2026.
+- Dancefloor Baku: removed by the owner, 12 Dec 2026 ("Learn to dance" now has no places).
 - old-city-workshop: merged into ali-shamsi (owner kept the Culture listing, 12 Dec 2026).

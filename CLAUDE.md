@@ -28,6 +28,8 @@ Everything is in `www/` (vanilla JS, no build step):
 - `img/places/<id>.jpg` (800 px wide) and `<id>-s.jpg` (144 px square).
 - `js/config.js`: stays empty in git. CI fills the Maps key from the `MAPS_EMBED_KEY` secret. **Never commit keys.** `signing/` is gitignored.
 
+Opening hours drive `openState`/`openLabel` in app.js: every place card shows "Open now · until 22:00" or "Closed now · opens tomorrow 10:00", the Go out tab has an "Open now only" filter, and the eat/culture/explore results pages have an "Open now only" chip (places with no `h` always stay). The results chip and the times on cards were added 12 Dec 2026 after a misunderstanding (the owner only asked what it meant); keep them unless he asks to remove them (revert commit ae8360d).
+
 The start-screen options (INTENTS) are goout, eat, fun, people, hobby, sights, and culture, plus habit. "Where to eat?" (eat) asks who, cuisine, mood, time and budget, and ranks restaurants (`cat: "food"` or `also` food) with `rankEat` in app.js.
 
 ## Adding a place
@@ -70,7 +72,7 @@ Other fields: `i` (interests, including sport and fight), `soc`, `talk`, `club`,
 
 ```sh
 export PATH=/home/claude/node24/node_modules/node/bin:$PATH   # if node is missing: install Node 22+
-python3 test/e2e.py                 # expect "ERRORS: none" (needs playwright)
+python3 test/e2e.py                 # expect "ERRORS: none" (needs playwright; if pip installs a newer playwright than the cached browser, symlink /opt/pw-browsers/chromium_headless_shell-<new> to the installed one)
 npx cap sync android
 git -c user.name="oruczada" -c user.email="oruczada@users.noreply.github.com" commit -m "..."
 git push
@@ -83,18 +85,43 @@ Other scripts:
 
 ## Still open
 
-- Exact location and hours: 123 of 127 places done (the ones with `ll`). Still without a pin: ezraider and demir-yumruq-boxing (Gafur Rashad branch); dancefloor-baku; quiet-beaches (owner will decide later). demir-yumruq-yb has only a dropped pin from the owner (no Maps listing, so no `cid`). Mado uses the Nizami Street branch (owner, 11 Dec 2026).
-- bina-horse is "Bakı Atçılıq Mərkəzi" (owner's link, 11 Dec 2026). Its Google listing is currently mislabelled "Ağıllı Bala montessori mərkəzi" with garbled hours, so the app keeps its own name and no `h`.
-- old-city-workshop and ali-shamsi are the same place on Google Maps (Workshop Ali Shamsi, owner 11 Dec 2026), described twice: a paid class (Fun) and the artist's house (Culture). Both share one pin; ask the owner before merging or deleting.
+Waiting on the owner:
 
-- 89 of 127 places have no photo. The owner can send photos.
-- **Before production (not the closed test):** these photos came from Google Maps listings and must be replaced with the owner's own or removed: selfieland, calipso-pub, myrrhbearers-cathedral, united-coffee, ramana-castle (restore the Wikimedia one by Röyal Babayev from git history), gala-museum, waste-to-art, natural-history-museum, restaurant-13, alp-climbing, coffeebear.
-- For Play Store release:
-  - Signing: upload key made 7 Dec 2026 (alias `needek-upload`); the owner keeps `needek-upload-key.jks` + `SIGNING-KEY-SECRETS.txt`; the 4 secrets are in GitHub. Each push also builds the signed `needek-play-store-aab` artifact.
-  - Play Console setup
-  - Privacy policy is live: https://oruczada.github.io/baku-plans/privacy-policy.html (GitHub Pages from main /docs)
+- **Teleqüllə and Gate 25**: Google shows both as permanently closed. They were removed on 11 Dec 2026, then put back at the owner's request; keep or remove is still his decision. Don't touch them until he says.
+- **Taza Bazaar** shows "Temporarily closed" on Google (11 Dec 2026). Left in. Taza Bazaar and Green Market (Yashil Bazaar) may be removed later because they don't fit any section; ask before removing.
+- **Duplicate:** old-city-workshop and ali-shamsi are the same Google listing (Workshop Ali Shamsi, owner 11 Dec 2026), described twice: a paid plate-painting/clay class (Fun) and the artist's house, free to drop in (Culture). Both share one pin; ask the owner whether to merge and which text to keep.
+- **Category review:** places 1–60 in `places.js` order are checked; continue from #61, 10 at a time. #61–70 were proposed on 7 Dec 2026 (all looked right; Nar & Sharab might be Food rather than Café) and the owner said "later".
+- **Missing pins:** ezraider, demir-yumruq-boxing (Gafur Rashad branch), dancefloor-baku: not found on Maps by name, ask the owner for links. quiet-beaches: the owner will decide later.
+- **Photos:** 88 of 127 places have no photo; the owner can send photos. Before production (not the closed test), these photos came from Google Maps listings and must be replaced with the owner's own or removed: selfieland, calipso-pub, myrrhbearers-cathedral, united-coffee, ramana-castle (restore the Wikimedia one by Röyal Babayev from git history), gala-museum, waste-to-art, natural-history-museum, restaurant-13, alp-climbing, coffeebear.
 
-- Taza Bazaar and Green Market (Yashil Bazaar): the owner may remove them later (they don't fit any section). Left as they are for now; ask before removing.
+Data notes:
+
+- Exact location: 123 of 127 places have `ll`; 83 have hours. Hours were left out where Google's looked wrong (e.g. "open 24 hours" for Sehrli Təndir, Malacannes, Ulduz paintball, Archangel Michael church; Mugham Center, Hayal Kahvesi).
+- demir-yumruq-yb has only a dropped pin from the owner (no Maps listing, so no `cid`).
+- Mado uses the Nizami Street branch (owner, 11 Dec 2026).
+- bina-horse is "Bakı Atçılıq Mərkəzi" (owner's link, 11 Dec 2026). Its Google listing is mislabelled "Ağıllı Bala montessori mərkəzi" with garbled hours, so the app keeps its own name and no `h`.
+- Submachine JJ's Google listing is now at Shafayat Mehdiyev St; the pin follows Google.
+- Blueplanet kitesurfing is outside Baku (Shuraabad, Khizi); its area and text say so.
+
+For Play Store release:
+
+- Signing: upload key made 7 Dec 2026 (alias `needek-upload`); the owner keeps `needek-upload-key.jks` + `SIGNING-KEY-SECRETS.txt`; the 4 secrets are in GitHub. Each push also builds the signed `needek-play-store-aab` artifact.
+- Play Console setup
+- Privacy policy is live: https://oruczada.github.io/baku-plans/privacy-policy.html (GitHub Pages from main /docs)
+
+## Recent changes (7–12 Dec 2026)
+
+- "Where to eat?" quiz (who, cuisine, mood, time, budget). Budget and company are hard filters: nothing over budget, nothing for the wrong company.
+- Restaurants added: Özdad Lahmacun (cheap, friends or solo only, not dates), Barakat Uzbek Taste and Rustaveli Georgian Restaurant (mid-range, `calm`: fine for dates, never for nightlife, top picks for "Something different" dates).
+- Pins and hours for almost every place; CinemaPlus removed.
+- "Open now only" chip on results and opening/closing times on cards (see Layout).
+
+## Improvement ideas (proposed to the owner 12 Dec 2026, not approved yet)
+
+1. Data: more restaurants (only 17, with 3 cheap, 2 Italian, 2 grill; ask the owner for names or Maps links), photos, the open items above.
+2. Features: search by place name; a map view of results; more "Where to eat?" options (vegetarian, outdoor seating, kid-friendly).
+3. UX: when only 1–2 results match, say so and suggest loosening one answer; split "Something different" into real cuisines once there are enough restaurants.
+4. Performance: place photos total 3.4 MB; compress them further for a lighter APK.
 
 ## Decided, don't add
 

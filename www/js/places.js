@@ -388,5 +388,17 @@ window.PLACES = [
     why: ["A beautiful mosque on the coast road south of the city. Dress modestly.", "Şəhərin cənubunda, sahil yolunda gözəl məscid. Təvazökar geyin."] },
   { id: "korgoz", ll: [40.2892477,49.632462], cid: "0x403a80d2a9895517:0xd87a94c92465dcdf", gem: 1, q: "Korgoz Baku Ears climbing area, Garadagh", cat: "active", area: ["Garadagh", "Qaradağ"], occ: "f", budget: 0, time: "m", vibes: ["active", "outdoors"],
     name: ["Korgoz \"Baku Ears\" climbing", "Körgöz (\"Bakı qulaqları\") dırmanma"],
-    why: ["Outdoor climbing and bouldering near Baku. Go with an experienced group or a guide.", "Bakının yaxınlığında açıq havada dırmanma. Təcrübəli qrupla və ya bələdçi ilə get."] }
+    why: ["Outdoor climbing and bouldering near Baku. Go with an experienced group or a guide.", "Bakının yaxınlığında açıq havada dırmanma. Təcrübəli qrupla və ya bələdçi ilə get."] },
+  { id: "unity-dance", ll: [40.3820521,49.8581633], cid: "0x40307d005d405361:0x8f509ec35927d699", h: "09:00-22:00", q: "Школа танцев UNITY, 28 May, Ələddin Quliyev küçəsi, Bakı", cat: "active", area: ["28 May", "28 May"], occ: "fsk", budget: 2, time: "me", vibes: ["lively", "active"],
+    name: ["UNITY Dance School (hip-hop, K-pop)", "UNITY rəqs məktəbi (hip-hop, K-pop)"],
+    why: ["Hip-hop, breakdance, jazz-funk, K-pop and more, for kids from 4 and adults. Beginners welcome.", "Hip-hop, breakdance, jazz-funk, K-pop və başqa üslublar, 4 yaşdan uşaqlar və böyüklər üçün. Yeni başlayanlar da gələ bilər."] },
+  { id: "bachata-baku", ll: [40.3831516,49.8412866], cid: "0x40307d535da2f057:0xeae822f38d14631f", h: ["19:00-22:30", "19:00-22:30", "", "19:00-22:30", "19:00-22:30", "18:00-23:00", ""], q: "Bachata Baku Dance School, AF City, 66 Bulbul Ave, Baku", cat: "active", area: ["Bulbul Ave. (AF City)", "Bülbül pr. (AF City)"], occ: "dfs", budget: 2, time: "e", vibes: ["lively", "active", "romantic"],
+    name: ["Bachata Baku Dance School", "Bachata Baku rəqs məktəbi"],
+    why: ["Evening bachata classes on the 3rd floor of AF City. Come alone or as a couple; beginners welcome.", "AF City-nin 3-cü mərtəbəsində axşam baçata dərsləri. Tək və ya cütlüklə gəl; yeni başlayanlar da qəbul olunur."] },
+  { id: "baila-baku", ll: [40.3658767,49.8307437], cid: "0x40307dc98288b4a3:0x99e3f00462696759", q: "Baila Baku Salsa Dance Studio, 35 Istiglaliyyat St, Baku", cat: "active", area: ["Istiglaliyyat St.", "İstiqlaliyyət küç."], occ: "dfs", budget: 2, time: "e", vibes: ["lively", "active", "romantic"],
+    name: ["Baila Baku Salsa Dance Studio", "Baila Baku salsa rəqs studiyası"],
+    why: ["Salsa classes in the centre, next to the Old City. A fun way to meet people; no partner needed.", "Mərkəzdə, İçərişəhərin yanında salsa dərsləri. İnsanlarla tanış olmağın əyləncəli yolu; partnyor lazım deyil."] },
+  { id: "tango-embrace", ll: [40.376373,49.8453424], cid: "0x40307d00592207dd:0xad8ae6e8781c63b4", gem: 1, q: "Baku Tango Embrace, 15 Rashid Behbudov St, Baku", cat: "active", area: ["Rashid Behbudov St.", "Rəşid Behbudov küç."], occ: "ds", budget: 2, time: "e", vibes: ["romantic", "creative"],
+    name: ["Baku Tango Embrace (Argentine tango)", "Baku Tango Embrace (Argentina tanqosu)"],
+    why: ["Argentine tango classes in the centre. A calm, elegant hobby to start alone or as a couple.", "Mərkəzdə Argentina tanqosu dərsləri. Tək və ya cütlüklə başlamaq üçün sakit, zərif hobbi."] },
 ];

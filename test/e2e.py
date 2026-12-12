@@ -62,6 +62,11 @@ with sync_playwright() as p:
     answer(page, ["f", "az", "cozy", "m", 1]); names = page.locator(".item h3").all_inner_texts(); print("Eat (friends, Azerbaijani, cheap lunch):", names)
     assert names and names[0] == "Sehrli Təndir"
     assert not any(n in names for n in ["Teleqüllə Restaurant", "Sky Grill", "Gate 25", "13 Restaurant", "Sumakh"]), names
+    # "Open now only" on results: toggles, never adds places, and every card left is open or has no hours
+    before = page.locator(".item").count(); page.click('[data-act="res-open"]'); page.wait_for_timeout(200)
+    assert page.locator('[data-act="res-open"].on').count() == 1 and page.locator(".item").count() <= before
+    assert page.locator(".item .closed-now").count() == 0
+    page.click('[data-act="res-open"]'); page.wait_for_timeout(200); assert page.locator(".item").count() == before
     calm = ["Barakat Uzbek Taste", "Rustaveli Georgian Restaurant"]
     for ans, want in [(["d", "world", "any", "e", 3], True), (["d", "world", "any", "n", 3], False), (["d", "world", "lively", "e", 3], False)]:
         page.click('.tabbar a[data-tab="foryou"]'); page.click('[data-act="start-intent"][data-i="eat"]')

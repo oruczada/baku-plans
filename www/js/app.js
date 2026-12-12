@@ -32,7 +32,7 @@
     soloOk: ["Great solo", "Tək də olar"], smallOk: ["Good for 1–2 people", "1–2 nəfərlə ideal"], groupOk: ["Great in a group", "Kompaniya ilə əla"],
     outdoors: ["Outdoors", "Açıq hava"], indoors: ["Indoors", "Qapalı yer"], lowCost: ["Low cost", "Ucuz"],
     directions: ["Directions", "Marşrut"], share: ["Share", "Paylaş"], copied: ["Copied. Paste it in a chat", "Kopyalandı. Söhbətə yapışdır"], sharePlanHead: ["My plan for today", "Bu günkü planım"], sharedVia: ["From the Nə Edək? app", "Nə Edək? tətbiqindən"],
-    rightNow: ["Right now", "Hal-hazırda"], openOnly: ["Open now only", "Yalnız açıq olanlar"], nearFirst: ["Nearest first", "Ən yaxın əvvəl"], locating: ["Finding your location…", "Yerin müəyyənləşdirilir…"], noLocation: ["Couldn't get your location. Turn on location and try again.", "Yerini tapmaq olmadı. Məkanı (location) aç və yenidən yoxla."],
+    rightNow: ["Right now", "Hal-hazırda"], openOnly: ["Open now only", "Yalnız açıq olanlar"], noneOpen: ["Nothing that matches is open right now. Turn off \"Open now only\" to see all.", "Uyğun yerlərdən heç biri hazırda açıq deyil. Hamısını görmək üçün \"Yalnız açıq olanlar\"ı söndür."], nearFirst: ["Nearest first", "Ən yaxın əvvəl"], locating: ["Finding your location…", "Yerin müəyyənləşdirilir…"], noLocation: ["Couldn't get your location. Turn on location and try again.", "Yerini tapmaq olmadı. Məkanı (location) aç və yenidən yoxla."],
     openNow: ["Open now", "İndi açıqdır"], closedNow: ["Closed now", "İndi bağlıdır"], untilT: ["until {t}", "{t}-dək"], opensT: ["opens {d}{t}", "açılır: {d}{t}"], allDay: ["24 hours", "24 saat"], tomorrow: ["tomorrow ", "sabah "],
     placesToSee: ["Places to see", "Görməli yerlər"], suggestedRoute: ["Suggested route", "Tövsiyə olunan marşrut"],
     weather: ["Weather", "Hava"], anyWeather: ["Any weather", "İstənilən hava"], indoorOnly: ["Indoor only (wind or rain)", "Yalnız qapalı (külək və ya yağış)"], photo: ["Photo", "Foto"], routeOnMap: ["Open the whole route in Maps", "Bütün marşrutu xəritədə aç"], thrillTag: ["Adrenaline", "Adrenalin"], chillTag: ["Calm and easy", "Sakit və rahat"], createTag: ["Creative", "Yaradıcı"], tipTitle: ["Tip for you", "Sənə məsləhət"], shyOk: ["Easy to join if you're shy", "Utancaqlar üçün də rahat"],
@@ -542,11 +542,14 @@
     if (!it || !have) { go("#/foryou", true); return ""; }
     topbar(esc(tx(it.name)), { back: true });
     let h = personaBox(intent, have), items = "";
+    const hasToggle = ["eat", "culture", "explore"].includes(intent);
+    if (hasToggle) h += '<div class="chips scroll" style="margin:2px 0 10px"><button class="chip' + (resOpen ? " on" : "") + '" data-act="res-open">' + esc(t("openOnly")) + "</button></div>";
+    const openOk = (r) => { if (!resOpen) return true; const o = openState(r.p); return !o || o.open; };
     if (intent === "hobby" || intent === "people") items = rankActivities(have, intent === "people").slice(0, 8).map(actItem).join("");
-    if (intent === "explore") items = rankExplore(have).slice(0, 12).map((r) => placeItem(r.p, r.why)).join("");
+    if (intent === "explore") items = rankExplore(have).filter(openOk).slice(0, 12).map((r) => placeItem(r.p, r.why)).join("");
     if (intent === "fun") items = rankFun(have).slice(0, 8).map(actItem).join("");
-    if (intent === "eat") items = rankEat(have).slice(0, 8).map((r) => placeItem(r.p, r.why)).join("");
-    if (intent === "culture") items = rankCulture(have).slice(0, 14).map((r) => placeItem(r.p, r.why)).join("");
+    if (intent === "eat") items = rankEat(have).filter(openOk).slice(0, 8).map((r) => placeItem(r.p, r.why)).join("");
+    if (intent === "culture") items = rankCulture(have).filter(openOk).slice(0, 14).map((r) => placeItem(r.p, r.why)).join("");
     if (intent === "sights") {
       const see = sightsPlaces(have), list = sightsRoute(have);
       if (see.length) items += '<div class="section-title">' + t("placesToSee") + " · " + see.length + "</div>" + see.map((p) => placeItem(p)).join("");
@@ -558,7 +561,7 @@
     }
     if (intent === "habit") items = tipBox(TIPS[have.block]) + rankHabits().slice(0, 6).map(habitCard).join("");
     if (intent === "people" && have.comfort === "shy") items = tipBox(TIPS.shy) + items;
-    h += items || '<div class="empty">' + t("noMatches") + "</div>";
+    h += items || '<div class="empty">' + (hasToggle && resOpen ? t("noneOpen") : t("noMatches")) + "</div>";
     h += '<button class="btn ghost block" style="margin-top:16px" data-act="start-intent" data-i="' + intent + '">' + t("answerAgain") + "</button>";
     return h;
   }
@@ -581,7 +584,7 @@
     if (!Array.isArray(why)) why = null;
     const st = CAT_STYLE[p.cat], saved = S.saved.p.includes(p.id);
     return '<div class="item" data-act="place" data-id="' + p.id + '" role="button" tabindex="0">' + placeTile(p) + '<div class="grow-1"><h3>' + esc(tx(p.name)) + '</h3><div class="meta">' +
-      esc(catLabel(p)) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + seasonTag(p) + placeStatus(p) + '</div><div class="why">' + esc(tx(p.why)) + "</div>" +
+      esc(catLabel(p)) + " · " + esc(tx(p.area)) + " · " + price(p.budget) + seasonTag(p) + placeStatus(p, true) + '</div><div class="why">' + esc(tx(p.why)) + "</div>" +
       ((why && why.length) || p.gem ? '<div class="chips">' + (p.gem ? '<span class="tag flame">' + t("gemTag") + "</span>" : "") + (why || []).slice(0, 2).map((w) => '<span class="tag sea">' + esc(w) + "</span>").join("") + "</div>" : "") + '</div><button class="heart' + (saved ? " on" : "") + '" data-act="save-p" data-id="' + p.id + '" aria-label="' + t("save") + '">' + icon("heart") + "</button></div>";
   }
   // Photos: bundled. Wikimedia Commons ones carry a credit; owner-sent ones have an empty author and show no caption. window.PHOTOS[id] = {a: author, l: licence, u: source page}
@@ -627,7 +630,7 @@
     return h;
   }
 
-  let growTab = "habits";
+  let growTab = "habits", resOpen = false;
   function vGrow(tab) {
     if (tab) growTab = tab;
     topbar(t("tabGrow"));
@@ -723,6 +726,7 @@
         break;
       case "go-indoor": S.go.indoor = d.v === "1"; delete S.go.fromQuiz; currentPlan = null; save(); rerender(); break;
       case "surprise": { const l = filterPlaces(S.go); const pool = l.length ? l : filterPlaces(S.go, 1).length ? filterPlaces(S.go, 1) : filterPlaces(S.go, 2); if (pool.length) placeSheet(pool[Math.floor(Math.random() * pool.length)]); break; }
+      case "res-open": resOpen = !resOpen; rerender(); break;
       case "grow-tab": growTab = d.v; rerender(); break;
       case "add-habit": S.habits.push({ id: d.id, log: {} }); save(); toast("✓ " + t("added")); rerender(); break;
       case "add-hobby": S.habits.push({ id: "hobby-" + d.id, log: {} }); save(); toast("✓ " + t("added")); rerender(); break;

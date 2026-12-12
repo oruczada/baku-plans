@@ -272,7 +272,7 @@ window.PLACES = [
   { id: "demir-yumruq-yb", ll: [40.398753,49.861509], q: "Dəmir Yumruq Boxing, Yəhya Bakuvi küçəsi, Nərimanov, Bakı", cat: "active", area: ["Narimanov (Yahya Bakuvi St.)", "Nərimanov (Yəhya Bakuvi küç.)"], occ: "sf", budget: 2, time: "me", vibes: ["active"],
     name: ["Dəmir Yumruq Boxing (Yahya Bakuvi)", "Dəmir Yumruq Boxing (Yəhya Bakuvi)"],
     why: ["The Nərimanov branch of Dəmir Yumruq. Boxing classes with coaches whose fighters compete in national tournaments; beginners welcome.", "Dəmir Yumruğun Nərimanovdakı filialı. Boksçuları ölkə turnirlərində yarışan məşqçilərlə boks dərsləri; yeni başlayanlar da qəbul olunur."] },
-  { id: "demir-yumruq-boxing", q: "Dəmir Yumruq Boxing, Globus Center, Bakı", cat: "active", area: ["Globus Center", "Globus Center"], occ: "sf", budget: 2, time: "me", vibes: ["active"],
+  { id: "demir-yumruq-boxing", ll: [40.3852588,49.8282448], cid: "0x40307d9beac62069:0x1f8d693f61e3667b", q: "Dəmir Yumruq Boxing, Globus Center, Bakı", cat: "active", area: ["Globus Center", "Globus Center"], occ: "sf", budget: 2, time: "me", vibes: ["active"],
     name: ["Dəmir Yumruq Boxing (Globus Center)", "Dəmir Yumruq Boxing (Globus Center)"],
     why: ["A boxing and martial-arts club whose fighters compete in national tournaments. Serious training, beginners welcome.", "Boksçuları ölkə turnirlərində yarışan boks və döyüş sənətləri klubu. Ciddi məşqlər, yeni başlayanlar da qəbul olunur."] },
   { id: "paintball-ulduz", ll: [40.4168815,49.8890208], cid: "0x403062a3f7ac2ad7:0xeb549931db0f2146", q: "Ulduz Paintball Klubu, 7 Araz St, Baku", cat: "fun", area: ["Narimanov (Ulduz)", "Nərimanov (Ulduz)"], occ: "f", budget: 2, time: "me", vibes: ["active", "lively"],
